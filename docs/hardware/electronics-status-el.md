@@ -1,6 +1,6 @@
 # Tennis robot — Ηλεκτρονικά: κατάσταση δοκιμών (bench bring-up, χωρίς μοτέρ)
 
-Τελευταία ενημέρωση: 2026-11-22 · branch `codex/shared-flywheel-intake-launcher`.
+Τελευταία ενημέρωση: 2026-11-29 · branch `codex/shared-flywheel-intake-launcher`.
 Ενημερώνεται μετά από κάθε συνεδρία πάγκου. Διαδικασία σταδίων 0/A/B/Γ:
 [bench-bringup-no-motors-el.md](bench-bringup-no-motors-el.md). Καλωδίωση:
 [drive-test-wiring-el.md](drive-test-wiring-el.md).
@@ -74,9 +74,9 @@
 | 2026-11-11 | START D32 | ✅ `EVENT,START_PRESSED` → `OK,ARMED,BUTTON`· E-stop σε ARMED → ESTOPPED |
 | 2026-11-11 | Firmware CMD/CFG/LIMIT | ✅ διορθώθηκε (a342ce1c, ανεβασμένο): το avr-libc `sscanf("%f")` δεν υποστηρίζεται, όλες έδιναν ERR,UNKNOWN· τώρα `parseFloats` με strtod. Επαληθεύτηκαν CFG CPR/PWM/ACCEL, LIMIT, CMD |
 | 2026-11-11 | Scripts πάγκου | ✅ διορθώθηκαν: κολλούσαν στην πρώτη εντολή (μη διαβασμένη τηλεμετρία γέμιζε το 16U2) → `reset_input_buffer` + `write_timeout` |
-| 2026-11-29 | Perfboard (as-built v5) — συνέχεια | ✅ 5V–GND χωρίς βραχυκύκλωμα, γειτονικά pins J1 χωρίς γεφυρώσεις, συνέχεια μόνο όπου πρέπει (έλεγχος χρήστη με πολύμετρο). Layout: `as-built/perfboard-drive-test-v5.json` |
 | 2026-11-21 | Serial transport | ✅ 115200 baud + telemetry 20 Hz σε firmware/panel/CLI. `OK,CPR`, `OK,PWM`, 20 Hz, max loop gap 12,968 ms· παρατεταμένο heartbeat χωρίς `ERR` ή `FAULT`. Το `ERR,UNKNOWN` πλέον επιστρέφει και το άγνωστο payload. |
 | 2026-11-22 | Ψευδές `HOST_TIMEOUT` μετά το ARM | ✅ διορθώθηκε underflow: το loop κρατούσε `nowMs` πριν από `serviceSerial()`/START, ενώ οι handlers μπορούσαν να γράψουν νεότερο `lastHostMs`. Νέο firmware επαναδιαβάζει `millis()` πριν τον έλεγχο timeout. ARM >15 s με πραγματικό browser polling, 20 Hz, χωρίς `FAULT`/`ERR`· τελικό `DISARMED`. |
+| 2026-11-29 | Perfboard (as-built v5) — συνέχεια | ✅ 5V–GND χωρίς βραχυκύκλωμα, γειτονικά pins J1 χωρίς γεφυρώσεις, συνέχεια μόνο όπου πρέπει (έλεγχος χρήστη με πολύμετρο). Layout: `as-built/perfboard-drive-test-v5.json` |
 
 ## Ανοιχτά (σειρά προτεραιότητας)
 
