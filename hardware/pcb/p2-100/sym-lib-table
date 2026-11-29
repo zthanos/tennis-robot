@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "P2100")(type "KiCad")(uri "${KIPRJMOD}/p2-100.kicad_sym")(options "")(descr "P2-100 local symbols"))
+)
