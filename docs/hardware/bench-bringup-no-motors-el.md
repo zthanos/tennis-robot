@@ -9,7 +9,8 @@ E-stop, encoders, MPU6050, BTS7960) από το Pi **πριν συνδεθεί �
 - `docs/mechanism/physical-drive-test-protocol-el.md` — η επόμενη φάση
   (μοτέρ, τροχοί στον αέρα, μετά πάτωμα).
 
-Firmware: `arduino/motion/drive_test_mega/drive_test_mega.ino` (500000 baud).
+Firmware: `arduino/motion/drive_test_mega/drive_test_mega.ino` (115200 baud,
+telemetry 20 Hz).
 Βοηθητικό script στο Pi: `scripts/bench_check_mega.py`. Χρειάζεται επειδή
 το firmware κάνει `FAULT,HOST_TIMEOUT` αν περάσουν 300 ms χωρίς μήνυμα, άρα
 ένα απλό serial terminal δεν μπορεί να το κρατήσει ARMED. Για όλες τις
@@ -113,7 +114,7 @@ telemetry του Mega. Όταν κάτι αποτύχει, γίνονται κό
 
 | Σύνδεση | Τι κάνεις | Περνά όταν | Αν αποτύχει |
 |---|---|---|---|
-| USB | άνοιγμα σελίδας | `READY,…` και telemetry ≥ 40 Hz | καλώδιο/θύρα, λάθος firmware |
+| USB | άνοιγμα σελίδας | `READY,…` και telemetry ≈ 20 Hz (≥ 15 Hz) | καλώδιο/θύρα, λάθος firmware |
 | E-stop D33 | απάτητο | `ESTOP=OK` | OPEN: NO επαφή ή κομμένο καλώδιο |
 | E-stop D33 | πάτημα | E-stop OPEN | δεν αλλάζει: D33 βραχυκυκλωμένο στο GND |
 | E-stop D33 | ξεκλείδωμα | E-stop OK ξανά | |

@@ -69,6 +69,8 @@ class MegaButtonsController:
         self._telemetry_times: deque[float] = deque(maxlen=200)
         self._heartbeat_paused = False
         self._last_poll = 0.0
+        self._last_heartbeat_tx = 0.0
+        self._heartbeat_tx_count = 0
         self._last_error = ""
         self._ready_line = ""
         self._started_at = time.time()
@@ -206,6 +208,9 @@ class MegaButtonsController:
                 continue
             try:
                 self._write("PING", log=False)
+                with self._state_lock:
+                    self._last_heartbeat_tx = time.monotonic()
+                    self._heartbeat_tx_count += 1
             except Exception:
                 pass
 
@@ -222,6 +227,9 @@ class MegaButtonsController:
     def snapshot(self, since: int = 0) -> dict[str, Any]:
         with self._state_lock:
             now = time.monotonic()
+            browser_poll_age_s = (
+                round(now - self._last_poll, 3) if self._last_poll > 0.0 else None
+            )
             self._last_poll = now
             times = self._telemetry_times
             telemetry_hz = sum(1 for at in times if now - at <= 1.0)
@@ -238,6 +246,12 @@ class MegaButtonsController:
                 "telemetry_hz": telemetry_hz,
                 "telemetry_age_s": round(now - times[-1], 3) if times else None,
                 "heartbeat_paused": self._heartbeat_paused,
+                "browser_poll_age_s": browser_poll_age_s,
+                "heartbeat_tx_count": self._heartbeat_tx_count,
+                "heartbeat_tx_age_s": (
+                    round(now - self._last_heartbeat_tx, 3)
+                    if self._last_heartbeat_tx > 0.0 else None
+                ),
                 "ready": self._ready_line,
                 "last_error": self._last_error,
                 "seq": self._seq,
@@ -245,6 +259,11 @@ class MegaButtonsController:
             }
 
     def action(self, name: str) -> None:
+        # A button press proves that the browser is alive even before the next
+        # status poll completes.  In particular, ARM gets the full grace
+        # period instead of inheriting the age of the previous GET request.
+        with self._state_lock:
+            self._last_poll = time.monotonic()
         if name in ("pause_heartbeat", "resume_heartbeat"):
             with self._state_lock:
                 self._heartbeat_paused = name == "pause_heartbeat"
@@ -323,7 +342,7 @@ def main() -> int:
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8083)
     parser.add_argument("--serial-port", default="/dev/ttyACM0")
-    parser.add_argument("--baud", type=int, default=500000)
+    parser.add_argument("--baud", type=int, default=115200)
     parser.add_argument("--html", type=Path, default=DEFAULT_HTML)
     args = parser.parse_args()
 

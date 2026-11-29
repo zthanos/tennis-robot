@@ -49,6 +49,7 @@
     <button class="btn" id="wiggle">Δοκιμή καλωδίων 10 s</button>
     <button class="btn alt" data-a="pause_heartbeat">Παύση heartbeat</button>
     <button class="btn alt" data-a="resume_heartbeat">Συνέχιση heartbeat</button>
+    <button class="btn alt" id="clearLog">Καθαρισμός log</button>
     <button class="btn alt" id="reset">Μηδενισμός λίστας</button>
   </div>
 
@@ -86,7 +87,7 @@ let gzSamples = [];
 const CHECKS = [
   {g:"USB · Pi ↔ Mega", id:"link", t:"Σύνδεση USB και telemetry",
    do:"Άνοιξε τη σελίδα· το άνοιγμα της θύρας κάνει reset το Mega.",
-   exp:"READY,DRIVE_TEST_MEGA,… και telemetry ≈ 50 Hz",
+   exp:"READY,DRIVE_TEST_MEGA,… και telemetry ≈ 20 Hz",
    ok:() => R.link, note:() => R.ready || "αναμονή για READY…"},
 
   {g:"E-stop · D33 (NC προς GND)", id:"estop_idle", t:"Κλειστό κύκλωμα σε ηρεμία",
@@ -207,7 +208,7 @@ function checkEvent(e){
 }
 
 function checkTelemetry(s){
-  if (R.ready && s.telemetry_hz >= 40 && s.telemetry_age_s !== null && s.telemetry_age_s < 0.2) R.link = true;
+  if (R.ready && s.telemetry_hz >= 15 && s.telemetry_age_s !== null && s.telemetry_age_s < 0.2) R.link = true;
   // Encoders: attribute each poll's movement to a single wheel.
   if (prevEnc){
     const d = s.encoders.map((v, i) => v - prevEnc[i]);
@@ -284,7 +285,7 @@ async function poll(){
   if (snap !== lastRender){ lastRender = snap; save(); renderChecks(); }
   setText("conn", s.connected ? "OK" : (s.last_error || "αναμονή…"), s.connected ? "good" : "bad");
   const fresh = s.telemetry_age_s !== null && s.telemetry_age_s < 0.2;
-  setText("telem", fresh ? `${s.telemetry_hz} Hz · gap ${s.max_loop_gap_us} µs` : "—", fresh && s.telemetry_hz >= 40 ? "good" : "bad");
+  setText("telem", fresh ? `${s.telemetry_hz} Hz · gap ${s.max_loop_gap_us} µs` : "—", fresh && s.telemetry_hz >= 15 ? "good" : "bad");
   const st = s.state || "—";
   setText("state", st + (s.heartbeat_paused ? " · heartbeat ΠΑΥΣΗ" : ""), {ARMED:"good", DISARMED:"info", ESTOPPED:"bad", FAULTED:"warn"}[st]);
   estopOk = s.estop_open === false;
@@ -303,6 +304,9 @@ async function act(name){
 
 document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => act(b.dataset.a));
 document.getElementById("stop").onclick = () => act("disarm");
+document.getElementById("clearLog").onclick = () => {
+  document.getElementById("log").innerHTML = "";
+};
 document.getElementById("wiggle").onclick = async () => {
   if (!estopOk){ alert("Ξεκλείδωσε πρώτα το E-stop."); return; }
   await act("disarm");  // leave ESTOPPED so a glitch also shows up as ESTOP,OPEN_CIRCUIT

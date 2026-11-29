@@ -143,7 +143,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("--port", default="/dev/ttyACM0")
-    parser.add_argument("--baud", type=int, default=500000)
+    parser.add_argument("--baud", type=int, default=115200)
     sub = parser.add_subparsers(dest="action", required=True)
 
     mon = sub.add_parser("monitor")

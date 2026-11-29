@@ -36,11 +36,11 @@ const uint8_t ESTOP_PIN = 33;
 const uint8_t STATUS_LED_PIN = 34;
 
 // Timing and transport.
-const unsigned long SERIAL_BAUD = 500000UL;
+const unsigned long SERIAL_BAUD = 115200UL;
 const unsigned long HOST_TIMEOUT_MS = 300UL;
 const unsigned long CONTROL_PERIOD_US = 10000UL;
 const unsigned long SPEED_FILTER_PERIOD_US = 40000UL;
-const unsigned long TELEMETRY_PERIOD_MS = 20UL;
+const unsigned long TELEMETRY_PERIOD_MS = 50UL;
 // START/ARM button: local arming on a debounced press.  It never commands
 // motion; the host must keep sending traffic or HOST_TIMEOUT disarms again.
 const unsigned long START_DEBOUNCE_MS = 50UL;
@@ -624,7 +624,8 @@ void handleCommand(char *command) {
     return;
   }
 
-  Serial.println(F("ERR,UNKNOWN"));
+  Serial.print(F("ERR,UNKNOWN,"));
+  Serial.println(command);
 }
 
 void serviceSerial() {
@@ -719,10 +720,16 @@ void loop() {
   previousLoopUs = nowUs;
   maximumLoopGapUs = max(maximumLoopGapUs, loopGapUs);
 
-  // Service host commands first.  At 500 kbaud a ~220-character telemetry line
-  // occupies about 4.4 ms on the wire, keeping STOP below the 20 ms requirement.
+  // Service host commands first.  Telemetry is limited to 20 Hz at 115200 baud
+  // so command traffic and the host heartbeat cannot saturate the USB bridge.
   serviceSerial();
   serviceStartButton(nowMs);
+
+  // Both handlers above may set lastHostMs using a newer millis() sample.
+  // Refresh nowMs before unsigned elapsed-time arithmetic; otherwise a PING
+  // received across a millisecond boundary makes nowMs - lastHostMs underflow
+  // and produces a false HOST_TIMEOUT.
+  nowMs = millis();
 
   if (!estopHealthy() && controllerState != ESTOPPED) {
     enterEstop(F("OPEN_CIRCUIT"));
