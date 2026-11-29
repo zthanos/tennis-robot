@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">P2-97e κάτοψη κάτω tray και καλωδίων</title>
+  <desc id="desc">Κάτοψη του κοινού κάτω tray με Mega και Pi 5 δίπλα δίπλα, ροή αέρα προς lattice, πλατιά IDC λωρίδα στο ανοικτό πίσω μέρος και ξεχωριστές διαδρομές USB, Ethernet και τροφοδοσίας.</desc>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <pattern id="lat" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22 L22 0 M-6 6 L6-6 M16 28 L28 16" stroke="#94a3b8" stroke-width="4"/></pattern>
+    <style>
+      .t{font-family:Arial,sans-serif;font-size:28px;font-weight:700;fill:#172033}.h{font-family:Arial,sans-serif;font-size:20px;font-weight:700;fill:#172033}.l{font-family:Arial,sans-serif;font-size:16px;fill:#243044}.s{font-family:Arial,sans-serif;font-size:14px;fill:#475569}.box{fill:#f8fafc;stroke:#334155;stroke-width:4}.wall{fill:#e2e8f0;stroke:#64748b;stroke-width:2}.tray{fill:#e2e8f0;stroke:#334155;stroke-width:2}.mega{fill:#bfdbfe;stroke:#1d4ed8;stroke-width:3}.pi{fill:#bbf7d0;stroke:#15803d;stroke-width:3}.cool{fill:#86efac;stroke:#166534;stroke-width:2}.route-idc{fill:none;stroke:#7c3aed;stroke-width:18;marker-end:url(#a)}.route-usb{fill:none;stroke:#0284c7;stroke-width:7;marker-end:url(#a)}.route-power{fill:none;stroke:#dc2626;stroke-width:7;marker-end:url(#a)}.route-net{fill:none;stroke:#d97706;stroke-width:7;marker-end:url(#a)}.air{fill:none;stroke:#16a34a;stroke-width:6;stroke-dasharray:10 7;marker-end:url(#a)}.dim{stroke:#334155;stroke-width:2;marker-start:url(#a);marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1200" height="780" fill="#f8fafc"/>
+  <text x="55" y="50" class="t">P2-97e — κάτω κοινό tray και rear-service routes</text>
+  <text x="55" y="80" class="s">Εγκεκριμένη κατεύθυνση packaging · CAD μόνο μετά από μετρήσεις και πρώτο drive test</text>
+
+  <g transform="translate(80 125)">
+    <rect x="0" y="0" width="760" height="570" rx="8" class="box"/>
+    <rect x="0" y="0" width="760" height="35" class="wall"/><rect x="0" y="535" width="760" height="35" class="wall"/>
+    <rect x="0" y="0" width="35" height="570" class="wall"/><rect x="725" y="0" width="35" height="570" class="wall"/>
+    <rect x="55" y="55" width="650" height="460" rx="8" class="tray"/>
+    <text x="380" y="500" text-anchor="middle" class="s">p297e_mega_pi_carrier · rear-removable</text>
+
+    <rect x="80" y="95" width="300" height="370" rx="8" class="mega"/>
+    <text x="230" y="130" text-anchor="middle" class="h">Mega + acrylic case</text>
+    <rect x="115" y="165" width="230" height="230" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="230" y="270" text-anchor="middle" class="h">adapter</text>
+    <text x="230" y="296" text-anchor="middle" class="s">right-angle IDC</text>
+    <rect x="80" y="418" width="70" height="32" rx="4" fill="#94a3b8"/><text x="115" y="440" text-anchor="middle" class="s">USB-B</text>
+
+    <rect x="415" y="125" width="260" height="340" rx="8" class="pi"/>
+    <text x="545" y="160" text-anchor="middle" class="h">Raspberry Pi 5</text>
+    <rect x="455" y="200" width="180" height="150" rx="12" class="cool"/>
+    <text x="545" y="270" text-anchor="middle" class="h">cooler</text>
+    <text x="545" y="295" text-anchor="middle" class="s">intake / exhaust orientation gate</text>
+    <rect x="442" y="418" width="65" height="32" rx="4" fill="#94a3b8"/><text x="474" y="440" text-anchor="middle" class="s">USB</text>
+    <rect x="525" y="418" width="65" height="32" rx="4" fill="#94a3b8"/><text x="557" y="440" text-anchor="middle" class="s">RJ45</text>
+    <rect x="608" y="418" width="52" height="32" rx="4" fill="#94a3b8"/><text x="634" y="440" text-anchor="middle" class="s">5V</text>
+
+    <path d="M345 280 C420 280 420 80 545 80 L545 -75" class="route-idc"/>
+    <path d="M150 434 C260 525 400 515 474 450" class="route-usb"/>
+    <text x="245" y="535" class="s" fill="#0369a1">κοντό Pi↔Mega USB</text>
+    <path d="M634 450 C700 470 700 520 805 520" class="route-power"/>
+    <path d="M557 450 C680 445 720 420 805 420" class="route-net"/>
+    <path d="M545 205 C660 170 690 145 735 145" class="air"/>
+    <path d="M545 330 C660 350 690 365 735 365" class="air"/>
+    <text x="645" y="128" class="s" fill="#15803d">air → lattice</text>
+
+    <line x1="80" y1="55" x2="675" y2="55" class="dim"/>
+    <text x="378" y="45" text-anchor="middle" class="h">116 mm components μέσα σε ~128 mm</text>
+  </g>
+
+  <g transform="translate(885 150)">
+    <text x="0" y="0" class="h">Rear service lanes</text>
+    <line x1="0" y1="35" x2="45" y2="35" stroke="#7c3aed" stroke-width="12"/><text x="60" y="41" class="l">wide IDC</text>
+    <line x1="0" y1="75" x2="45" y2="75" stroke="#0284c7" stroke-width="6"/><text x="60" y="81" class="l">Pi↔Mega USB</text>
+    <line x1="0" y1="115" x2="45" y2="115" stroke="#dc2626" stroke-width="6"/><text x="60" y="121" class="l">Pi 5V</text>
+    <line x1="0" y1="155" x2="45" y2="155" stroke="#d97706" stroke-width="6"/><text x="60" y="161" class="l">Ethernet</text>
+    <line x1="0" y1="195" x2="45" y2="195" stroke="#16a34a" stroke-width="6" stroke-dasharray="8 6"/><text x="60" y="201" class="l">airflow</text>
+
+    <rect x="0" y="245" width="250" height="195" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+    <text x="16" y="277" class="h">Fit gates</text>
+    <text x="16" y="310" class="l">• Pi H + mass</text>
+    <text x="16" y="340" class="l">• Mega stack + rail datums</text>
+    <text x="16" y="370" class="l">• PA side-entry keep-out</text>
+    <text x="16" y="400" class="l">• 1:1 physical mock-up</text>
+    <text x="16" y="430" class="l">• bench + drive test</text>
+  </g>
+</svg>

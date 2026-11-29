@@ -96,7 +96,7 @@ Installed datums are measured from ground/chassis coordinates:
   40 x 40 patterns.  PCB undersides are at Z167.70; heatsink bottoms at
   Z147.70, 2.0 mm above the floor-grid top; the 15 mm top envelope ends at
   Z183.70.  Fuse/DC-DC use the general M3 grid after their bodies are measured;
-- logic box: Z212.75..294.75, three rear-removable horizontal trays at Z+10/+36/+62;
+- logic box: Z212.75..294.75, three rear-removable horizontal trays at Z+10/+38/+66;
 - unified panel/collar: Z295.00..323.00; E-stop mushroom top: approximately Z344;
 - C1 pedestal: Z323.00..390.00; C1 scan plane: Z419.80.
 

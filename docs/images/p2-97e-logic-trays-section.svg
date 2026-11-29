@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">P2-97e τομή προτεινόμενων logic trays</title>
+  <desc id="desc">Τομή του logic box με κάτω κοινό tray Mega και Pi, κενή μεσαία ράγα, επάνω PCB P2-100 με JST PA side-entry, panel collar keep-out και σύγκριση CAD rail datums με το παλιό README.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334155"/></marker>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#b45309" stroke-width="3"/></pattern>
+    <style>
+      .t{font-family:Arial,sans-serif;font-size:28px;font-weight:700;fill:#172033}.h{font-family:Arial,sans-serif;font-size:20px;font-weight:700;fill:#172033}.l{font-family:Arial,sans-serif;font-size:16px;fill:#243044}.s{font-family:Arial,sans-serif;font-size:14px;fill:#475569}.dim{stroke:#334155;stroke-width:2;marker-start:url(#arrow);marker-end:url(#arrow)}.wall{fill:#e2e8f0;stroke:#475569;stroke-width:3}.rail{fill:#64748b}.tray{fill:#cbd5e1;stroke:#334155;stroke-width:2}.mega{fill:#bfdbfe;stroke:#1d4ed8;stroke-width:2}.pi{fill:#bbf7d0;stroke:#15803d;stroke-width:2}.pcb{fill:#fde68a;stroke:#a16207;stroke-width:2}.ghost{fill:none;stroke:#dc2626;stroke-width:2;stroke-dasharray:8 7}.route{fill:none;stroke:#7c3aed;stroke-width:8}.keep{fill:#ffedd5;stroke:#b45309;stroke-width:2}.ok{fill:#166534}.warn{fill:#b45309}.bad{fill:#b91c1c}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="55" y="50" class="t">P2-97e — τομή ύψους (πρόταση, όχι CAD release)</text>
+  <text x="55" y="80" class="s">Planning source-of-truth: CAD/STL rails +10 / +38 / +66 mm · φυσική μέτρηση εκκρεμεί</text>
+
+  <g transform="translate(90 120)">
+    <rect x="0" y="0" width="500" height="560" rx="5" fill="#fff" stroke="#334155" stroke-width="3"/>
+    <rect x="0" y="0" width="500" height="44" class="keep"/>
+    <text x="250" y="27" text-anchor="middle" class="h">panel_collar / ribs / L-beam keep-out</text>
+    <rect x="0" y="44" width="18" height="516" class="wall"/><rect x="482" y="44" width="18" height="516" class="wall"/>
+    <line x1="18" y1="44" x2="482" y2="44" stroke="#334155" stroke-width="3"/>
+    <text x="395" y="67" class="s">Z+82 roof</text>
+
+    <!-- CAD/STL rail datums: +10/+38/+66, schematic equal pitch -->
+    <rect x="18" y="150" width="464" height="14" class="rail"/>
+    <rect x="18" y="306" width="464" height="14" class="rail" opacity=".45"/>
+    <rect x="18" y="462" width="464" height="14" class="rail"/>
+    <rect x="28" y="144" width="444" height="18" class="tray"/>
+    <rect x="72" y="83" width="356" height="61" class="pcb"/>
+    <text x="250" y="109" text-anchor="middle" class="h">P2-100 80×120</text>
+    <text x="250" y="132" text-anchor="middle" class="s">JST PA side-entry approved · exact keep-out required</text>
+
+    <text x="250" y="300" text-anchor="middle" class="h" opacity=".65">μεσαία ράγα κενή</text>
+
+    <rect x="28" y="456" width="444" height="18" class="tray"/>
+    <rect x="60" y="366" width="205" height="90" class="mega"/>
+    <text x="162" y="395" text-anchor="middle" class="h">Mega + adapter</text>
+    <text x="162" y="420" text-anchor="middle" class="s">29–31 mm envelope</text>
+    <rect x="282" y="385" width="150" height="71" class="pi"/>
+    <text x="357" y="414" text-anchor="middle" class="h">Pi 5</text>
+    <text x="357" y="438" text-anchor="middle" class="s">H να μετρηθεί</text>
+    <path d="M250 365 C250 315 360 300 360 165" class="route"/>
+    <text x="270" y="260" class="s" fill="#6d28d9">wide IDC rear lane</text>
+
+    <line x1="520" y1="470" x2="520" y2="158" class="dim"/>
+    <text x="535" y="320" class="h">56 mm</text>
+    <text x="535" y="342" class="s">+10 → +66</text>
+    <line x1="570" y1="158" x2="570" y2="44" class="dim"/>
+    <text x="585" y="105" class="h">16 mm</text>
+    <text x="585" y="126" class="s">top → roof</text>
+
+    <text x="-58" y="472" class="l">+10</text><text x="-58" y="316" class="l">+38</text><text x="-58" y="160" class="l">+66</text>
+  </g>
+
+  <g transform="translate(730 135)">
+    <text x="0" y="0" class="h">Ιεραρχία datums</text>
+    <line x1="30" y1="50" x2="30" y2="430" stroke="#475569" stroke-width="3"/>
+    <g class="l">
+      <line x1="15" y1="390" x2="220" y2="390" stroke="#166534" stroke-width="6"/><text x="235" y="396">CAD/STL +10</text>
+      <line x1="15" y1="250" x2="220" y2="250" stroke="#166534" stroke-width="6"/><text x="235" y="256">CAD/STL +38</text>
+      <line x1="15" y1="110" x2="220" y2="110" stroke="#166534" stroke-width="6"/><text x="235" y="116">CAD/STL +66</text>
+      <line x1="15" y1="260" x2="220" y2="260" class="ghost"/><text x="235" y="282" class="bad">old README +36</text>
+      <line x1="15" y1="130" x2="220" y2="130" class="ghost"/><text x="235" y="152" class="bad">old README +62</text>
+    </g>
+    <text x="0" y="430" class="h warn">Physical-fit gate πριν από CAD</text>
+    <text x="0" y="462" class="l">Μέτρηση rail centers / seating planes</text>
+    <text x="0" y="486" class="l">και ταυτοποίηση του τυπωμένου STL.</text>
+  </g>
+
+  <g transform="translate(710 625)">
+    <rect x="0" y="0" width="430" height="80" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+    <text x="18" y="28" class="h warn">Upper tray: approved direction</text>
+    <text x="18" y="53" class="l">JST PA side-entry προς service edge· exact</text>
+    <text x="18" y="73" class="l">collar/rib keep-out παραμένει CAD gate.</text>
+  </g>
+</svg>
