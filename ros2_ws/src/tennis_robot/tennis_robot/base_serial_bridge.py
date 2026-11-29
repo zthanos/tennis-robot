@@ -26,7 +26,7 @@ class BaseSerialBridge(Node):
 
         defaults = (
             ("port", "/dev/ttyACM0"),
-            ("baud", 500000),
+            ("baud", 115200),
             ("counts_per_rev", 0.0),
             ("wheel_radius_m", 0.085),
             ("track_m", 0.585),

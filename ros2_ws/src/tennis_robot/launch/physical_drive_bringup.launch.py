@@ -69,7 +69,7 @@ def generate_launch_description():
         output="screen",
         parameters=[{
             "port": os.getenv("DRIVE_SERIAL_PORT", "/dev/ttyACM0"),
-            "baud": int(os.getenv("DRIVE_SERIAL_BAUD", "500000")),
+            "baud": int(os.getenv("DRIVE_SERIAL_BAUD", "115200")),
             "counts_per_rev": float(os.environ["DRIVE_COUNTS_PER_REV"]),
             "wheel_radius_m": float(os.getenv("DRIVE_WHEEL_RADIUS_M", "0.085")),
             "track_m": 0.585,
