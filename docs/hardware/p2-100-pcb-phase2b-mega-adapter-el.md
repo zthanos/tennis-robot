@@ -200,3 +200,17 @@ clipping ή επικαλύψεις. Η κύρια P2-100 και η adapter πα�
 **ΣΤΑΜΑΤΑ εδώ:** κανένα layout, panel, Gerber, upload ή παραγγελία. PCB και
 connectors παραγγέλλονται μόνο μετά από continuity/polarity bench validation,
 φυσικό fit check και επιτυχές πρώτο drive test.
+
+## 8. Μετρήσεις χρήστη (2026-11-29, παχύμετρο)
+
+| Μέγεθος | Τιμή | Σχόλιο |
+|---|---:|---|
+| Mega με ακρυλική θήκη, συνολικό ύψος | 16 mm | το παλιό CAD envelope είχε 22 mm |
+| Ίδιο, στο σημείο του USB-B | 18 mm | τοπικό μέγιστο |
+| Headers του Mega | 7 mm | ύψος θηλυκών headers |
+| Ελεύθερο ύψος ανάμεσα σε trays στο τυπωμένο logic box | ~15 mm | μικρότερο από το Mega+θήκη (16/18) → να ελεγχθεί πώς χωρά σήμερα |
+
+Εκτίμηση για τη φάση layout: adapter πάνω από τα headers ≈ 2,5 mm (spacer male header) + 1,6 mm PCB + ~9 mm
+right-angle latching IDC ≈ **~13 mm** → συνολικά ~29–31 mm από το carrier. Δεν χωρά σε ένα διάστημα (~15 mm)·
+χωρά σε δύο διαστήματα (~15 + 26 mm) ή στο **επάνω tray με χρήση του όγκου του panel_collar** — να ελεγχθεί
+στο CAD (ribs/L-beam του panel, καλώδιο USB-B).
