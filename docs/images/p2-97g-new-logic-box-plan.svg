@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+  <title id="title">P2-97g κάτοψη νέου logic box</title>
+  <desc id="desc">Κάτοψη κάτω tray με Mega και Pi σε μεταλλική θήκη δίπλα κατά Y, επάνω κοινό tray perfboard/P2-100, ανοικτό πίσω μέρος, πλευρικές διαδρομές καλωδίων και airflow lattice προς lattice.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#334155"/></marker>
+    <style>
+      .t{font-family:Arial,sans-serif;font-size:28px;font-weight:700;fill:#172033}.h{font-family:Arial,sans-serif;font-size:19px;font-weight:700;fill:#172033}.l{font-family:Arial,sans-serif;font-size:16px;fill:#243044}.s{font-family:Arial,sans-serif;font-size:14px;fill:#475569}.box{fill:#f8fafc;stroke:#334155;stroke-width:4}.wall{fill:#cbd5e1;stroke:#64748b;stroke-width:2}.tray{fill:#e2e8f0;stroke:#334155;stroke-width:2}.mega{fill:#bfdbfe;stroke:#1d4ed8;stroke-width:3}.pi{fill:#bbf7d0;stroke:#15803d;stroke-width:3}.pcb{fill:#fde68a;stroke:#a16207;stroke-width:3}.route{fill:none;stroke:#7c3aed;stroke-width:12;marker-end:url(#arrow)}.usb{fill:none;stroke:#0284c7;stroke-width:6;marker-end:url(#arrow)}.power{fill:none;stroke:#dc2626;stroke-width:6;marker-end:url(#arrow)}.air{fill:none;stroke:#16a34a;stroke-width:7;stroke-dasharray:12 8;marker-end:url(#arrow)}.dim{stroke:#334155;stroke-width:2;marker-start:url(#arrow);marker-end:url(#arrow)}.tie{fill:#fff;stroke:#7c3aed;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="1280" height="820" fill="#f8fafc"/>
+  <text x="48" y="45" class="t">P2-97g — νέο box, δύο trays, καθαρό open −X service edge</text>
+  <text x="48" y="73" class="s">Πρόταση πριν από CAD · εξωτερικό 138×190×82 mm · παλιά 3 carriers και κεντρικό channel καταργούνται</text>
+
+  <g transform="translate(65 130)">
+    <text x="330" y="-20" text-anchor="middle" class="h">Κάτω επίπεδο — p297g_mega_pi_tray</text>
+    <rect x="0" y="0" width="660" height="570" rx="8" class="box"/>
+    <rect x="0" y="0" width="22" height="570" class="wall" opacity=".35"/>
+    <rect x="638" y="0" width="22" height="570" class="wall"/>
+    <rect x="0" y="0" width="660" height="22" class="wall"/><rect x="0" y="548" width="660" height="22" class="wall"/>
+    <text x="5" y="610" class="h">−X OPEN / SERVICE</text>
+    <path d="M55 285L-25 285" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="568" y="44" class="s">+X front wall</text>
+
+    <rect x="40" y="45" width="570" height="475" rx="8" class="tray"/>
+    <text x="325" y="505" text-anchor="middle" class="s">open-frame tray ~126×150 · 2× captive M3 at rear edge</text>
+
+    <rect x="90" y="95" width="430" height="155" rx="8" class="mega"/>
+    <text x="305" y="145" text-anchor="middle" class="h">Mega acrylic case 110×60</text>
+    <text x="305" y="175" text-anchor="middle" class="l">future adapter above · IDC exits rear/side</text>
+    <rect x="52" y="135" width="38" height="66" rx="4" fill="#94a3b8"/><text x="70" y="225" text-anchor="middle" class="s">USB-B</text>
+
+    <rect x="165" y="310" width="355" height="180" rx="8" class="pi"/>
+    <text x="342" y="350" text-anchor="middle" class="h">Pi metal case 90×70×42</text>
+    <text x="342" y="377" text-anchor="middle" class="s">ports προς −X · clamps στη θήκη</text>
+    <rect x="92" y="347" width="73" height="96" rx="4" fill="#94a3b8"/>
+    <text x="128" y="400" text-anchor="middle" class="s">ports</text>
+    <rect x="35" y="370" width="57" height="50" rx="4" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+    <text x="63" y="400" text-anchor="middle" class="s">+25</text>
+
+    <path d="M342 308C342 275 342 265 342 250" class="air"/>
+    <path d="M165 402C115 402 82 402 24 402" class="air"/>
+    <path d="M520 402C570 402 595 402 636 402" class="air"/>
+    <text x="525" y="435" class="s" fill="#15803d">lattice ↔ lattice</text>
+
+    <path d="M250 185C120 245 90 275 30 280" class="route"/>
+    <text x="55" y="267" class="s" fill="#6d28d9">63,5 mm IDC side lane</text>
+    <path d="M90 170C45 170 35 155 18 155" class="usb"/>
+    <path d="M165 380C105 330 70 325 18 325" class="usb"/>
+    <path d="M165 430C100 465 60 475 18 475" class="power"/>
+
+    <g>
+      <circle cx="45" cy="75" r="7" class="tie"/><circle cx="45" cy="495" r="7" class="tie"/>
+      <circle cx="615" cy="75" r="7" class="tie"/><circle cx="615" cy="495" r="7" class="tie"/>
+      <text x="535" y="520" class="s">side tie points</text>
+    </g>
+  </g>
+
+  <g transform="translate(790 130)">
+    <text x="200" y="-20" text-anchor="middle" class="h">Επάνω επίπεδο — κοινό tray</text>
+    <rect x="0" y="0" width="400" height="570" rx="8" class="box"/>
+    <text x="20" y="35" class="s">same 138×190 outline, shown simplified</text>
+    <rect x="55" y="80" width="290" height="405" rx="8" fill="none" stroke="#334155" stroke-width="16"/>
+    <rect x="85" y="105" width="230" height="355" rx="5" class="pcb"/>
+    <text x="200" y="210" text-anchor="middle" class="h">perfboard τώρα</text>
+    <text x="200" y="238" text-anchor="middle" class="l">ή P2-100 80×120</text>
+    <text x="200" y="267" text-anchor="middle" class="s">holes 75×115</text>
+    <rect x="68" y="300" width="52" height="110" rx="4" fill="#fbbf24" stroke="#a16207" stroke-width="2"/>
+    <text x="128" y="350" class="s">PA side-entry</text>
+    <text x="128" y="372" class="s">προς service edge</text>
+    <path d="M85 355C50 355 30 355 5 355" class="route"/>
+    <text x="25" y="520" class="s">open frame: perf wires pass below</text>
+    <rect x="5" y="535" width="390" height="28" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+    <text x="200" y="555" text-anchor="middle" class="s">NO central channel/post in either tray sweep</text>
+  </g>
+</svg>
