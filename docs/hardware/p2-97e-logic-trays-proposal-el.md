@@ -51,14 +51,14 @@
 
 ## 2. Ύψη και clearances
 
-Οι τιμές `16/18/7/~15 mm` είναι μετρήσεις χρήστη. Το `~13 mm` της adapter
+Οι τιμές `16/18/7 mm` είναι μετρήσεις χρήστη. **Το `~15 mm` ακυρώθηκε από τον χρήστη (2026-11-30): μετρήθηκε χωρίς τυπωμένους carriers**· ισχύει το CAD μέχρι φυσικό fit. Το `~13 mm` της adapter
 είναι planning envelope της Φάσης 2b. Τα στοιχεία Pi/JST/ribbon προέρχονται
 από τα αντίστοιχα drawings· όπου το πραγματικό accessory ή cable δεν είναι
 γνωστό, η τιμή μένει gate.
 
 | Στοιχείο | Envelope από carrier / PCB | Διαθέσιμο | Αποτέλεσμα |
 |---|---:|---:|---|
-| Mega + ακρυλική θήκη | 16 mm, 18 mm τοπικά στο USB-B | χρήστης: ~15 mm σε ένα tray interval | δεν χωρά αξιόπιστα σε ένα interval, όπως ήδη μετρήθηκε |
+| Mega + ακρυλική θήκη | 16 mm, 18 mm τοπικά στο USB-B | CAD: ~18 mm πάνω από τον carrier ως τη μεσαία ράγα (το ~15 mm του χρήστη ακυρώθηκε) | δεν χωρά αξιόπιστα σε ένα interval, όπως ήδη μετρήθηκε |
 | Mega female headers | 7 mm | περιλαμβάνονται στη φυσική μέτρηση, αλλά ο ακριβής datum της κορυφής να σημειωθεί | input για το adapter stack |
 | Mega + adapter + right-angle latching IDC | ~29–31 mm συνολικά | `+10 → +66 = 56 mm` έως το επάνω datum | **25–27 mm nominal υπόλοιπο**· PASS ως envelope, πριν από cable bend/fasteners |
 | Pi 5 bare board | 85×56 mm, component heights στο official drawing | κάτω volume έως `+66` | κάτοψη PASS· πραγματικό συνολικό ύψος όχι ακόμη γνωστό |

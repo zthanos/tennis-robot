@@ -208,9 +208,9 @@ connectors παραγγέλλονται μόνο μετά από continuity/pola
 | Mega με ακρυλική θήκη, συνολικό ύψος | 16 mm | το παλιό CAD envelope είχε 22 mm |
 | Ίδιο, στο σημείο του USB-B | 18 mm | τοπικό μέγιστο |
 | Headers του Mega | 7 mm | ύψος θηλυκών headers |
-| Ελεύθερο ύψος ανάμεσα σε trays στο τυπωμένο logic box | ~15 mm | μικρότερο από το Mega+θήκη (16/18) → να ελεγχθεί πώς χωρά σήμερα |
+| ~~Ελεύθερο ύψος ανάμεσα σε trays στο τυπωμένο logic box~~ | ~~~15 mm~~ | **ΑΚΥΡΟ (χρήστης, 2026-11-30):** μετρήθηκε χωρίς τυπωμένους carriers, δεν αντιστοιχεί σε tray interval. Ισχύει το CAD (ράγες +10/+38/+66) μέχρι φυσικό fit με τυπωμένο `p297_mega_carrier` |
 
 Εκτίμηση για τη φάση layout: adapter πάνω από τα headers ≈ 2,5 mm (spacer male header) + 1,6 mm PCB + ~9 mm
-right-angle latching IDC ≈ **~13 mm** → συνολικά ~29–31 mm από το carrier. Δεν χωρά σε ένα διάστημα (~15 mm)·
+right-angle latching IDC ≈ **~13 mm** → συνολικά ~29–31 mm από το carrier. Δεν χωρά σε ένα διάστημα (CAD: ράγα +10 → σώμα μεσαίας ράγας ~Z34,5, δηλ. ~18 mm πάνω από carrier)·
 χωρά σε δύο διαστήματα (~15 + 26 mm) ή στο **επάνω tray με χρήση του όγκου του panel_collar** — να ελεγχθεί
 στο CAD (ribs/L-beam του panel, καλώδιο USB-B).
