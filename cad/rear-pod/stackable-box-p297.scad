@@ -110,6 +110,25 @@ p297_perf_pattern = [75,115];
 p297_mega_holes = [[-25,52], [25,52], [-18.5,-10], [18.5,-10]];
 p297_pi_pattern = [58,49];
 
+// P2-97g replacement logic box.  The old P2-97 box/carriers remain below as
+// historical exports.  These datums retain the frozen 82 mm box height while
+// providing the measured Pi metal-case plenum and the measured perfboard
+// component envelopes.
+p297g_tray_t = 3.2;
+p297g_lower_z = 4.0;
+p297g_lower_size = [122,148];
+p297g_upper_z = 59.2;
+p297g_upper_size = [86.4,126.4];
+p297g_board_standoff = 6.0;
+p297g_perf_t = 2.0;
+p297g_perf_top = 9.0;
+p297g_perf_bottom = 5.0;
+p297g_pi_case = [90,70,42];
+p297g_pi_plenum = p297g_upper_z-(p297g_lower_z+p297g_tray_t+p297g_pi_case[2]);
+p297g_mega_case = [110,60,18];
+p297g_mega_adapter_top = 31;
+p297g_sweep_start_dx = -132;
+
 module p297_capsule_2d(length,width) {
     hull() for (x=[-(length-width)/2,(length-width)/2])
         translate([x,0]) circle(d=width,$fn=24);
@@ -741,6 +760,229 @@ module p297_pi5_carrier() {
         [[-29,-24.5],[29,-24.5],[-29,24.5],[29,24.5]],false,"PI5");
 }
 
+// Exact P2-97g lower rail profile.  Its groove is the same 3.4 mm-high
+// channel used by the proven P2-97 rails, with 0.4 mm nominal vertical and
+// lateral running clearance around the 3.2 mm tray edge.  The 45-degree
+// underside grows from the existing floor grid without support.
+module p297g_bottom_v_notch(x) {
+    translate([x,0,-3.51]) rotate([90,0,0])
+        linear_extrude(height=12,center=true)
+            polygon([[-0.8,0],[0.8,0],[0,0.8]]);
+}
+
+module p297g_rail_profile(side=1,length=118) {
+    difference() {
+        p297_beam_x(length,8,7);
+        translate([0,-side*2.7,2.1]) cube([length+2,5.2,3.8],center=true);
+        // Shallow 45-degree scallops split the 1.6 mm starter ridge into
+        // <=16 mm printable bridges while retaining a continuous rail above.
+        for (x=[-length/2+16:16:length/2-16]) p297g_bottom_v_notch(x);
+    }
+}
+
+module p297g_lower_rail(y) {
+    translate([0,y,3.5]) p297g_rail_profile(sign(y),118);
+}
+
+module p297g_upper_rail(y) {
+    translate([0,y,p297g_upper_z-0.4]) p297g_rail_profile(sign(y),84);
+    // Three 45-degree-or-steeper webs rise from existing side-wall posts.
+    // Their complete inner ends remain above the measured Pi/Mega envelopes,
+    // unlike the old full-height braces that blocked tray insertion.
+    for (x=[-34.5,-18,0,14,34.5]) {
+        translate([x,sign(y)*91.3,15]) cube([9,9,30],center=true);
+        hull() {
+            translate([x,sign(y)*91.3,30]) cube([5,5,5],center=true);
+            translate([x,sign(y)*68,p297g_upper_z-3.7]) cube([5,5,5],center=true);
+        }
+    }
+}
+
+module p297g_receiver_block(x,y,z,upper=false) {
+    difference() {
+        union() {
+            translate([x,y,z]) cube([16,8,12],center=true);
+            if (upper)
+                hull() {
+                    translate([x+2,y,z-4]) cube([8,8,4],center=true);
+                    translate([x+2,sign(y)*67.5,z-4]) cube([8,5,4],center=true);
+                }
+            else
+                translate([x,y,2]) cube([8,8,4],center=true);
+        }
+        // Rear-facing RX-M3x5.7 seat.  The screw remains captive in the tray
+        // tab; the heat-set insert is installed before the box is stacked.
+        translate([x-9,y,z]) rotate([0,90,0])
+            cylinder(d=p297_insert_hole,h=p297_insert_depth+0.4,$fn=28);
+    }
+}
+
+module p297g_wall_rings() {
+    // The historical open lattice predates the permanent tower-stability
+    // gate.  Five V-underside rings tie every 5 mm lattice post back into
+    // the bed-connected shell while preserving lattice-to-lattice airflow.
+    for (z=[15,30,45,60,75]) {
+        for (y=[-92.5,92.5])
+            translate([0,y,z]) p297_beam_x(138,5,5);
+        translate([66.4,0,z]) rotate([0,0,90]) p297_beam_x(190,5,5);
+    }
+}
+
+module p297g_rear_tab(y,z_h=10,edge_y=76,tab_x=-65,edge_x=-63) {
+    difference() {
+        union() {
+            translate([tab_x,y,z_h/2]) cube([10,10,z_h],center=true);
+            // The bridge stays behind the rail entrance at the seated pose.
+            hull() {
+                translate([edge_x,sign(y)*edge_y,z_h/2]) cube([6,6,z_h],center=true);
+                translate([tab_x,y,z_h/2]) cube([6,6,z_h],center=true);
+            }
+        }
+        translate([tab_x-5,y,z_h/2+1]) rotate([0,90,0])
+            cylinder(d=p297_m3_clear,h=12,$fn=28);
+    }
+}
+
+module p297g_mega_pi_tray() {
+    difference() {
+        union() {
+            translate([0,0,p297g_tray_t/2])
+                cube([p297g_lower_size[0],p297g_lower_size[1],p297g_tray_t],center=true);
+            // Positive front/side case stops; clamps use the adjacent M3
+            // slots after the real assemblies are weighed.
+            translate([58,-40,5.1]) cube([6,62,3.8],center=true);
+            translate([48,33,5.1]) cube([6,72,3.8],center=true);
+            for (y=[-82,82]) p297g_rear_tab(y,10,73);
+        }
+        // Open nests preserve airflow and keep mass below the old three-tray
+        // set.  The 8 mm central bridge separates Pi airflow from the Mega.
+        translate([0,-40,3]) cube([98,44,8],center=true);
+        translate([0,33,3]) cube([78,54,8],center=true);
+        for (x=[-48,38],y=[-68,-10,0,66])
+            translate([x,y,-1]) p297_slot(10,3.4,false,8);
+        // Cable lanes remain at the open rear edge; do not put a tangent
+        // handhold between the two nest openings (it leaves thin cusps).
+    }
+}
+
+module p297g_perf_pcb_tray() {
+    difference() {
+        union() {
+            translate([0,0,p297g_tray_t/2])
+                cube([p297g_upper_size[0],p297g_upper_size[1],p297g_tray_t],center=true);
+            for (x=[-37.5,37.5],y=[-57.5,57.5])
+                translate([x,y,p297g_tray_t])
+                    cylinder(d=9,h=p297g_board_standoff,$fn=32);
+            // One keyed rear retainer, intentionally on the Mega side.  It
+            // cannot be confused with either lower-tray retainer.
+            p297g_rear_tab(-70,10,62,-50,-45.8);
+        }
+        // Two large wire reliefs.  The larger -Y opening is above the Mega,
+        // so the measured 5 mm bottom harness never steals the Pi's 10 mm
+        // plenum.  A solid centre rib and perimeter remain structural.
+        translate([0,-23,4]) cube([64,58,12],center=true);
+        translate([0,31,4]) cube([64,38,12],center=true);
+        for (x=[-37.5,37.5],y=[-57.5,57.5])
+            translate([x,y,-1]) cylinder(d=p297_m3_clear,h=14,$fn=28);
+        for (y=[-48,-16,16,48])
+            translate([0,y,-1]) p297_slot(20,5,false,8);
+    }
+}
+
+module p297g_logic_box() {
+    assert(abs(p297g_pi_plenum-10) < 0.001,
+        "P2-97g must retain exactly 10 mm above the measured Pi case");
+    assert(p297g_upper_z+p297g_tray_t+p297g_board_standoff
+           +p297g_perf_t+p297g_perf_top <= 80,
+        "P2-97g measured perfboard exceeds the Z80 keep-out datum");
+    assert(p297g_board_standoff-p297g_perf_bottom >= 1,
+        "P2-97g perfboard bottom harness needs >=1 mm above the upper frame");
+    difference() {
+        union() {
+            p297_open_box(p297_logic_h,true,true);
+            p297g_wall_rings();
+            for (y=[-78.5,78.5]) p297g_lower_rail(y);
+            for (y=[-64.8,64.8]) p297g_upper_rail(y);
+            for (y=[-82,82]) p297g_receiver_block(-50,y,10,false);
+            p297g_receiver_block(-32,-70,p297g_upper_z+6,true);
+        }
+        p297_socket_cavity();
+        // Preserve the released panel L-beam keep-out exactly as P2-97c.
+        for (side=[-1,1])
+            translate([-59,side*p297_seam_side_y,
+                       p297_logic_h+p297_seam_lip_h/2+0.2])
+                cube([20.4,p297_seam_band,p297_seam_lip_h+0.4],center=true);
+    }
+}
+
+// Conservative service envelopes.  Extending each occupied box from the
+// fully-out pose to the seated pose is the exact Minkowski sum with the
+// straight X insertion segment, hence a continuous sweep rather than a
+// sampled approximation.
+module p297g_swept_box(c,size,dx=p297g_sweep_start_dx) {
+    translate([c[0]+dx/2,c[1],c[2]])
+        cube([size[0]-dx,size[1],size[2]],center=true);
+}
+
+module p297g_lower_sweep_volume() {
+    p297g_swept_box([0,0,p297g_lower_z+p297g_tray_t/2],
+                    [p297g_lower_size[0],p297g_lower_size[1],p297g_tray_t]);
+    p297g_swept_box([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_adapter_top/2],
+                    [110,60,p297g_mega_adapter_top]);
+    p297g_swept_box([0,33,p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2],
+                    p297g_pi_case);
+    for (y=[-82,82])
+        p297g_swept_box([-65,y,p297g_lower_z+5],[10,10,10]);
+    for (side=[-1,1])
+        p297g_swept_box([-64,side*77.5,p297g_lower_z+5],[8,13,10]);
+}
+
+module p297g_upper_sweep_volume() {
+    p297g_swept_box([0,0,p297g_upper_z+p297g_tray_t/2],
+                    [p297g_upper_size[0],p297g_upper_size[1],p297g_tray_t]);
+    p297g_swept_box([0,0,p297g_upper_z+p297g_tray_t+p297g_board_standoff
+                         +(p297g_perf_t+p297g_perf_top)/2],
+                    [80,120,p297g_perf_t+p297g_perf_top]);
+    p297g_swept_box([-50,-70,p297g_upper_z+5],[10,10,10]);
+    p297g_swept_box([-47.9,-66,p297g_upper_z+5],[10.2,12,10]);
+}
+
+module p297g_lower_installed_envelope() {
+    translate([0,0,p297g_lower_z]) p297g_mega_pi_tray();
+    translate([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_adapter_top/2])
+        cube([110,60,p297g_mega_adapter_top],center=true);
+    translate([0,33,p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2])
+        cube(p297g_pi_case,center=true);
+}
+
+module p297g_logic_preview() {
+    color([0.72,0.72,0.75]) p297g_logic_box();
+    color([0.95,0.55,0.08])
+        translate([0,0,p297g_lower_z]) p297g_mega_pi_tray();
+    color([0.16,0.55,0.88])
+        translate([0,0,p297g_upper_z]) p297g_perf_pcb_tray();
+    color([0.10,0.45,0.18,0.55])
+        translate([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_adapter_top/2])
+            cube([110,60,p297g_mega_adapter_top],center=true);
+    color([0.18,0.18,0.20,0.65])
+        translate([0,33,p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2])
+            cube(p297g_pi_case,center=true);
+    color([0.60,0.28,0.08,0.6])
+        translate([0,0,p297g_upper_z+p297g_tray_t+p297g_board_standoff
+                         +(p297g_perf_t+p297g_perf_top)/2])
+            cube([80,120,p297g_perf_t+p297g_perf_top],center=true);
+}
+
+module p297g_rail_corner_coupon() {
+    // Two disconnected pieces in one small print: exact lower channel and an
+    // exact 30 mm tray corner.  Separate them, then slide together by hand.
+    translate([0,-15,3.5]) p297g_rail_profile(1,30);
+    translate([-45,-50,0]) intersection() {
+        p297g_mega_pi_tray();
+        translate([45,65,5]) cube([30,24,10],center=true);
+    }
+}
+
 module p297_collar() {
     assert(p297_insert_depth >= 5.7+1,
         "RX-M3x5.7 collar pocket needs at least 1 mm bottom allowance");
@@ -1043,7 +1285,11 @@ module p297_stack_only(ghosts=false) {
     translate([0,0,p297_base_z]) p297_base_adapter();
     translate([0,0,p297_energy_z]) p297_energy_spacer();
     translate([0,0,p297_power_z]) p297_power_box();
-    translate([0,0,p297_logic_z]) p297_logic_box();
+    translate([0,0,p297_logic_z]) {
+        p297g_logic_box();
+        translate([0,0,p297g_lower_z]) p297g_mega_pi_tray();
+        translate([0,0,p297g_upper_z]) p297g_perf_pcb_tray();
+    }
     translate([0,0,p297_collar_z]) p299_panel_collar();
     translate([0,0,p297_panel_z+plate_t]) p299_c1_pedestal_installed();
     if (ghosts) {
@@ -1075,6 +1321,25 @@ else if (part=="p297_corner_after_section") p297_corner_after_section();
 else if (part=="p297_seam_coupon_lower") p297_seam_coupon_lower();
 else if (part=="p297_seam_coupon_upper") p297_seam_coupon_upper();
 else if (part=="p297_logic_box") p297_logic_box();
+else if (part=="p297g_logic_box") p297g_logic_box();
+else if (part=="p297g_mega_pi_tray") p297g_mega_pi_tray();
+else if (part=="p297g_perf_pcb_tray") p297g_perf_pcb_tray();
+else if (part=="p297g_rail_corner_coupon") p297g_rail_corner_coupon();
+else if (part=="p297g_logic_preview") p297g_logic_preview();
+else if (part=="p297g_sweep_obstacles_lower") p297g_logic_box();
+else if (part=="p297g_sweep_obstacles_upper") {
+    p297g_logic_box();
+    p297g_lower_installed_envelope();
+}
+else if (part=="p297g_sweep_volume_lower") p297g_lower_sweep_volume();
+else if (part=="p297g_sweep_volume_upper") p297g_upper_sweep_volume();
+else if (part=="p297g_sweep_intersection_lower")
+    intersection() { p297g_logic_box(); p297g_lower_sweep_volume(); }
+else if (part=="p297g_sweep_intersection_upper")
+    intersection() {
+        union() { p297g_logic_box(); p297g_lower_installed_envelope(); }
+        p297g_upper_sweep_volume();
+    }
 else if (part=="p297_collar") p297_collar();
 else if (part=="p299_collar_core") p299_collar_core();
 else if (part=="p299_panel_collar")

@@ -1,5 +1,33 @@
 # P2-97 Phase 1 — FIT-CHECK stackable electronics tower
 
+## P2-97g — replacement logic box; coupon-only physical gate
+
+The installed CAD now uses `p297g_logic_box.stl`,
+`p297g_mega_pi_tray.stl` and `p297g_perf_pcb_tray.stl` instead of the old
+logic box and three carriers. The external installed height remains 82 mm;
+the common lower/power and upper/panel seams, Ruthex axes and
+`p299_panel_collar` keep-outs are unchanged. The rear remains fully open and
+there is no central cable channel.
+
+The measured perfboard release envelope is 2.0 mm board + 9.0 mm above +
+5.0 mm below. Two upper-frame wire reliefs place the busier lower harness over
+the Mega side. The measured 90×70×42 mm Pi case retains exactly 10.0 mm clear
+plenum. Both exact continuous insertion sweeps are 0.000000000 mm³. All four
+new STL files pass component, floating-island, tower, downward-face and slice
+gates. The full scene remains the same named 48 historical pairs with no new
+pair and no `p297g_* × p299_panel_collar` collision.
+
+**Print only `p297g_rail_corner_coupon.stl` now.** It contains the exact rail
+and exact tray corner as two bodies. Do not print the box or either tray until
+the user confirms full hand insertion, no visible rattle and tool-free
+removal. Reproduce exports and gates with:
+
+```bash
+OPENSCAD_BIN=/snap/bin/openscad-nightly bash cad/rear-pod/export-p297g.sh
+```
+
+Full report: [P2-97g CAD + coupon](../../../docs/hardware/p2-97g-cad-coupon-el.md).
+
 ## P2-99f — corrected RPLIDAR C1 pedestal; panel/collar unchanged
 
 The active top of the P2-97 stack is now `p299_panel_collar.stl`; the former

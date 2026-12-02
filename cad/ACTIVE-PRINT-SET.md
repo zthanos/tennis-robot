@@ -1,5 +1,16 @@
 # Ενεργό σύνολο εκτύπωσης — P2-93e / P2-95 gate
 
+## P2-97g — νέο logic box, coupon gate
+
+| STL | Ποσότητα | Κατάσταση / blocker |
+| --- | ---: | --- |
+| `rear-pod/print-stack/p297g_rail_corner_coupon.stl` | 1 | **ΤΥΠΩΣΕ ΠΡΩΤΑ ΜΟΝΟ ΑΥΤΟ**. Δύο αναμενόμενα σώματα (ακριβές rail + ακριβής γωνία tray), όλα τα printability gates PASS. Αποδοχή μόνο με πλήρη είσοδο με το χέρι, χωρίς ορατό rattle και αφαίρεση χωρίς μοχλό. |
+| `rear-pod/print-stack/p297g_logic_box.stl` | 1 | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ πριν περάσει το coupon.** CAD/printability/sweep/scene gates PASS· installed ύψος 82 mm και p299 keep-out αμετάβλητα. |
+| `rear-pod/print-stack/p297g_mega_pi_tray.stl` | 1 | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ πριν coupon + πραγματικό 1:1 mock-up.** Lower continuous sweep 0,000000000 mm³ με Mega/adapter και Pi case envelopes. |
+| `rear-pod/print-stack/p297g_perf_pcb_tray.stl` | 1 | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ πριν περάσει το coupon.** Perfboard 2+9+5 mm και upper continuous sweep 0,000000000 mm³. |
+
+[Αναφορά P2-97g CAD/coupon](../docs/hardware/p2-97g-cad-coupon-el.md).
+
 ## P2-99f — επάνω μέρος P2-97 + διορθωμένο RPLIDAR C1 pedestal
 
 Το `rear-pod/print-stack/p299_panel_collar.stl` αντικαθιστά **και** το
