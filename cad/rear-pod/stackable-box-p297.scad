@@ -128,6 +128,23 @@ p297g_pi_plenum = p297g_upper_z-(p297g_lower_z+p297g_tray_t+p297g_pi_case[2]);
 p297g_mega_case = [110,60,18];
 p297g_mega_adapter_top = 31;
 p297g_sweep_start_dx = -132;
+p297g_mega_center = [0,-40];
+// The proven P2-97 Mega-case pattern had its 110 mm direction along Y.
+// Rotate +90 degrees so that old +Y becomes rear -X and the USB-B/jack end
+// faces the open rear.  The case front (+X) then seats against the X=55 stop.
+p297g_mega_holes_rot = [for (p=p297_mega_holes)
+    [p297g_mega_center[0]-p[1],p297g_mega_center[1]+p[0]]];
+p297g_pi_center = [0,30];
+p297g_pi_clamp_holes_x = [-50,50];
+p297g_pi_clamp_l = 108;
+p297g_pi_clamp_w = 8;
+p297g_pi_clamp_t = 4;
+// Bars sit 1 mm inboard of each top rim.  This keeps the upper bar below
+// Y=64, clear of the fixed diagonal upper-rail webs throughout insertion.
+p297g_pi_clamp_y = [p297g_pi_center[1]-p297g_pi_case[1]/2
+                        +p297g_pi_clamp_w/2+1,
+                    p297g_pi_center[1]+p297g_pi_case[1]/2
+                        -p297g_pi_clamp_w/2-1];
 
 module p297_capsule_2d(length,width) {
     hull() for (x=[-(length-width)/2,(length-width)/2])
@@ -848,21 +865,50 @@ module p297g_mega_pi_tray() {
         union() {
             translate([0,0,p297g_tray_t/2])
                 cube([p297g_lower_size[0],p297g_lower_size[1],p297g_tray_t],center=true);
-            // Positive front/side case stops; clamps use the adjacent M3
-            // slots after the real assemblies are weighed.
+            // Positive front stops.  The Mega case front edge X=55 and Pi
+            // case front edge X=45 both seat directly against these faces.
             translate([58,-40,5.1]) cube([6,62,3.8],center=true);
-            translate([48,33,5.1]) cube([6,72,3.8],center=true);
+            // Wider outer land also carries the +X clamp screws without the
+            // sub-1.6 mm crescent left by the former 6 mm stop.
+            translate([52,p297g_pi_center[1],5.1]) cube([14,72,3.8],center=true);
             for (y=[-82,82]) p297g_rear_tab(y,10,73);
         }
-        // Open nests preserve airflow and keep mass below the old three-tray
-        // set.  The 8 mm central bridge separates Pi airflow from the Mega.
-        translate([0,-40,3]) cube([98,44,8],center=true);
-        translate([0,33,3]) cube([78,54,8],center=true);
-        for (x=[-48,38],y=[-68,-10,0,66])
-            translate([x,y,-1]) p297_slot(10,3.4,false,8);
+        // Two Mega windows retain a 12 mm X=10 mounting rib.  The outer
+        // frame carries the other two rotated holes; all four therefore have
+        // real nut/washer land instead of falling into the old large opening.
+        translate([-21,-40,3]) cube([46,38,8],center=true);
+        translate([33,-40,3]) cube([30,38,8],center=true);
+        translate([p297g_pi_center[0],p297g_pi_center[1],3])
+            cube([78,54,8],center=true);
+        // P2-97 case-proven pattern, rotated 90 degrees for long-axis X.
+        for (p=p297g_mega_holes_rot) translate([p[0],p[1],-1]) {
+            p297_slot(8,3.4,false,8);
+            rotate([0,0,90]) p297_slot(8,3.4,false,8);
+        }
+        // Two identical edge bars use M3 through-bolts and nyloc nuts.  Their
+        // contact strips overlap only the top rim; neither side vents nor the
+        // central diagonal top vents are covered.
+        for (x=p297g_pi_clamp_holes_x,y=p297g_pi_clamp_y)
+            translate([x,y,-1]) cylinder(d=p297_m3_clear,h=9,$fn=28);
         // Cable lanes remain at the open rear edge; do not put a tangent
         // handhold between the two nest openings (it leaves thin cusps).
     }
+}
+
+module p297g_pi_clamp_bar() {
+    difference() {
+        translate([0,0,p297g_pi_clamp_t/2])
+            cube([p297g_pi_clamp_l,p297g_pi_clamp_w,
+                  p297g_pi_clamp_t],center=true);
+        for (x=p297g_pi_clamp_holes_x)
+            translate([x,0,-1]) cylinder(d=p297_m3_clear,h=7,$fn=28);
+    }
+}
+
+module p297g_pi_clamps_installed() {
+    for (y=p297g_pi_clamp_y)
+        translate([0,y,p297g_tray_t+p297g_pi_case[2]])
+            p297g_pi_clamp_bar();
 }
 
 module p297g_perf_pcb_tray() {
@@ -929,8 +975,14 @@ module p297g_lower_sweep_volume() {
                     [p297g_lower_size[0],p297g_lower_size[1],p297g_tray_t]);
     p297g_swept_box([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_adapter_top/2],
                     [110,60,p297g_mega_adapter_top]);
-    p297g_swept_box([0,33,p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2],
+    p297g_swept_box([p297g_pi_center[0],p297g_pi_center[1],
+                     p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2],
                     p297g_pi_case);
+    for (y=p297g_pi_clamp_y)
+        p297g_swept_box([0,y,p297g_lower_z+p297g_tray_t+p297g_pi_case[2]
+                              +p297g_pi_clamp_t/2],
+                        [p297g_pi_clamp_l,p297g_pi_clamp_w,
+                         p297g_pi_clamp_t]);
     for (y=[-82,82])
         p297g_swept_box([-65,y,p297g_lower_z+5],[10,10,10]);
     for (side=[-1,1])
@@ -951,8 +1003,10 @@ module p297g_lower_installed_envelope() {
     translate([0,0,p297g_lower_z]) p297g_mega_pi_tray();
     translate([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_adapter_top/2])
         cube([110,60,p297g_mega_adapter_top],center=true);
-    translate([0,33,p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2])
+    translate([p297g_pi_center[0],p297g_pi_center[1],
+               p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2])
         cube(p297g_pi_case,center=true);
+    translate([0,0,p297g_lower_z]) p297g_pi_clamps_installed();
 }
 
 module p297g_logic_preview() {
@@ -965,12 +1019,62 @@ module p297g_logic_preview() {
         translate([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_adapter_top/2])
             cube([110,60,p297g_mega_adapter_top],center=true);
     color([0.18,0.18,0.20,0.65])
-        translate([0,33,p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2])
+        translate([p297g_pi_center[0],p297g_pi_center[1],
+                   p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2])
             cube(p297g_pi_case,center=true);
+    color([0.92,0.74,0.12])
+        translate([0,0,p297g_lower_z]) p297g_pi_clamps_installed();
     color([0.60,0.28,0.08,0.6])
         translate([0,0,p297g_upper_z+p297g_tray_t+p297g_board_standoff
                          +(p297g_perf_t+p297g_perf_top)/2])
             cube([80,120,p297g_perf_t+p297g_perf_top],center=true);
+}
+
+module p297g_lower_fastening_preview() {
+    color([0.82,0.82,0.84]) p297g_mega_pi_tray();
+    // Thin outlines keep all four physical cross-slots visible in top view.
+    color([0.10,0.55,0.22])
+        translate([p297g_mega_center[0],p297g_mega_center[1],8])
+            difference() {
+                cube([p297g_mega_case[0],p297g_mega_case[1],1],center=true);
+                cube([p297g_mega_case[0]-3,p297g_mega_case[1]-3,2],center=true);
+            }
+    color([0.85,0.08,0.08])
+        for (p=p297g_mega_holes_rot)
+            translate([p[0],p[1],8.3]) cylinder(d=5.2,h=0.8,$fn=32);
+    // Rear/USB arrow points toward -X (left in the rendered top view).
+    color([0.08,0.28,0.85]) translate([-57,-40,8.4])
+        linear_extrude(height=0.8)
+            polygon([[-13,0],[-5,-5],[-5,-2],[5,-2],[5,2],[-5,2],[-5,5]]);
+    color([0.08,0.28,0.85]) translate([-57,-31,8.4])
+        linear_extrude(height=0.8)
+            text("USB-B / JACK  -X",size=4,halign="left",valign="center");
+    color([0.18,0.18,0.20,0.35])
+        translate([p297g_pi_center[0],p297g_pi_center[1],8])
+            difference() {
+                cube([p297g_pi_case[0],p297g_pi_case[1],1],center=true);
+                cube([p297g_pi_case[0]-3,p297g_pi_case[1]-3,2],center=true);
+            }
+    color([0.92,0.66,0.08]) p297g_pi_clamps_installed();
+}
+
+// Freeze the already printed/fit-checked P2-97g coupon.  P2-97g-b changes
+// only the production lower tray and adds clamps; it must not silently turn
+// the historical rail-fit coupon into a different object on the next export.
+module p297g_coupon_tray_legacy() {
+    difference() {
+        union() {
+            translate([0,0,p297g_tray_t/2])
+                cube([p297g_lower_size[0],p297g_lower_size[1],p297g_tray_t],center=true);
+            translate([58,-40,5.1]) cube([6,62,3.8],center=true);
+            translate([48,33,5.1]) cube([6,72,3.8],center=true);
+            for (y=[-82,82]) p297g_rear_tab(y,10,73);
+        }
+        translate([0,-40,3]) cube([98,44,8],center=true);
+        translate([0,33,3]) cube([78,54,8],center=true);
+        for (x=[-48,38],y=[-68,-10,0,66])
+            translate([x,y,-1]) p297_slot(10,3.4,false,8);
+    }
 }
 
 module p297g_rail_corner_coupon() {
@@ -978,7 +1082,7 @@ module p297g_rail_corner_coupon() {
     // exact 30 mm tray corner.  Separate them, then slide together by hand.
     translate([0,-15,3.5]) p297g_rail_profile(1,30);
     translate([-45,-50,0]) intersection() {
-        p297g_mega_pi_tray();
+        p297g_coupon_tray_legacy();
         translate([45,65,5]) cube([30,24,10],center=true);
     }
 }
@@ -1288,6 +1392,7 @@ module p297_stack_only(ghosts=false) {
     translate([0,0,p297_logic_z]) {
         p297g_logic_box();
         translate([0,0,p297g_lower_z]) p297g_mega_pi_tray();
+        translate([0,0,p297g_lower_z]) p297g_pi_clamps_installed();
         translate([0,0,p297g_upper_z]) p297g_perf_pcb_tray();
     }
     translate([0,0,p297_collar_z]) p299_panel_collar();
@@ -1323,9 +1428,11 @@ else if (part=="p297_seam_coupon_upper") p297_seam_coupon_upper();
 else if (part=="p297_logic_box") p297_logic_box();
 else if (part=="p297g_logic_box") p297g_logic_box();
 else if (part=="p297g_mega_pi_tray") p297g_mega_pi_tray();
+else if (part=="p297g_pi_clamp_bar") p297g_pi_clamp_bar();
 else if (part=="p297g_perf_pcb_tray") p297g_perf_pcb_tray();
 else if (part=="p297g_rail_corner_coupon") p297g_rail_corner_coupon();
 else if (part=="p297g_logic_preview") p297g_logic_preview();
+else if (part=="p297g_lower_fastening_preview") p297g_lower_fastening_preview();
 else if (part=="p297g_sweep_obstacles_lower") p297g_logic_box();
 else if (part=="p297g_sweep_obstacles_upper") {
     p297g_logic_box();

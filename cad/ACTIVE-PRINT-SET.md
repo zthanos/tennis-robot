@@ -5,11 +5,13 @@
 | STL | Ποσότητα | Κατάσταση / blocker |
 | --- | ---: | --- |
 | `rear-pod/print-stack/p297g_rail_corner_coupon.stl` | 1 | **ΤΥΠΩΣΕ ΠΡΩΤΑ ΜΟΝΟ ΑΥΤΟ**. Δύο αναμενόμενα σώματα (ακριβές rail + ακριβής γωνία tray), όλα τα printability gates PASS. Αποδοχή μόνο με πλήρη είσοδο με το χέρι, χωρίς ορατό rattle και αφαίρεση χωρίς μοχλό. |
-| `rear-pod/print-stack/p297g_logic_box.stl` | 1 | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ πριν περάσει το coupon.** CAD/printability/sweep/scene gates PASS· installed ύψος 82 mm και p299 keep-out αμετάβλητα. |
-| `rear-pod/print-stack/p297g_mega_pi_tray.stl` | 1 | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ πριν coupon + πραγματικό 1:1 mock-up.** Lower continuous sweep 0,000000000 mm³ με Mega/adapter και Pi case envelopes. |
-| `rear-pod/print-stack/p297g_perf_pcb_tray.stl` | 1 | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ πριν περάσει το coupon.** Perfboard 2+9+5 mm και upper continuous sweep 0,000000000 mm³. |
+| `rear-pod/print-stack/p297g_logic_box.stl` | 1 | **ΑΜΕΤΑΒΛΗΤΟ στην P2-97g-b — δεν χρειάζεται επανεκτύπωση.** CAD/printability/sweep/scene gates PASS· installed ύψος 82 mm και p299 keep-out αμετάβλητα. |
+| `rear-pod/print-stack/p297g_mega_pi_tray.stl` | 1 | **P2-97g-b — HOLD για 1:1 hole check.** Το φυσικό fit του πρώτου tray αποκάλυψε λάθος generic slots· τώρα έχει το επιβεβαιωμένο Mega pattern στραμμένο 90° και 4×M3 holes για τα Pi clamps. Lower continuous sweep με clamps 0,000000000 mm³. |
+| `rear-pod/print-stack/p297g_pi_clamp_bar.stl` | 2 | **P2-97g-b — νέο.** Δύο ίδια 108×8×4 bars, 4×M3×55 συνολικά, προαιρετικό foam 0,5–1 mm. Printability PASS· δεν καλύπτουν τα κεντρικά top vents ή τα side vents. |
+| `rear-pod/print-stack/p297g_perf_pcb_tray.stl` | 1 | **ΦΥΣΙΚΟ FIT ΕΠΙΒΕΒΑΙΩΜΕΝΟ.** Αμετάβλητο στην P2-97g-b. Perfboard 2+9+5 mm και upper continuous sweep 0,000000000 mm³. |
 
-[Αναφορά P2-97g CAD/coupon](../docs/hardware/p2-97g-cad-coupon-el.md).
+[Αναφορά P2-97g CAD/coupon](../docs/hardware/p2-97g-cad-coupon-el.md) ·
+[P2-97g-b lower-tray fastening](../docs/hardware/p2-97g-b-lower-tray-fastening-el.md).
 
 ## P2-99f — επάνω μέρος P2-97 + διορθωμένο RPLIDAR C1 pedestal
 

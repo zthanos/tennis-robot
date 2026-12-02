@@ -14,6 +14,7 @@ mkdir -p "$out_dir"
 parts=(
   p297g_logic_box
   p297g_mega_pi_tray
+  p297g_pi_clamp_bar
   p297g_perf_pcb_tray
   p297g_rail_corner_coupon
 )
@@ -42,4 +43,4 @@ uv run --with manifold3d --with trimesh --with numpy --with scipy \
   --upper-obstacles "$qa_dir/p297g_sweep_obstacles_upper.stl" \
   --upper-sweep "$qa_dir/p297g_sweep_volume_upper.stl"
 
-echo "P2-97g: exported four STL files; print only p297g_rail_corner_coupon.stl before physical approval."
+echo "P2-97g-b: exported five STL files; lower tray uses two copies of p297g_pi_clamp_bar.stl."
