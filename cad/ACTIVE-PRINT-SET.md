@@ -30,17 +30,17 @@ Nominal CAD: κέντρο C1 panel-local `[0,+110]`, βάση Z390, scan Z419,8,
 προς Ruthex είναι ασύμμετρο κλειδί θέσης. Το μετρημένο housing 13×10×4 mm
 περνά από το αμετάβλητο άνοιγμα XH 17×10. URDF δεν άλλαξε.
 
-## P2-99e — βραχίονας OAK-D S2, FIT-CHECK
+## P2-99e-b — βραχίονας OAK-D-Lite FF, FIT-CHECK
 
 | STL | Ποσότητα | Κατάσταση / blocker |
 | --- | ---: | --- |
-| `arch-tilt-p293/print-arch/p299e_oak_bracket.stl` | 1 | **FIT-CHECK — ΜΗΝ ΤΥΠΩΣΕΙΣ ακόμη**. One-body / floating / downward / slice PASS (3 τεκμηριωμένες ακμές), scene gate 48 ζεύγη χωρίς νέο. Εκκρεμούν: ζύγιση της κάμερας, fit της S2 και του M4 nut pocket, tap test. |
+| `arch-tilt-p293/print-arch/p299e_oak_bracket.stl` | 1 | **FIT-CHECK — ΜΗΝ ΤΥΠΩΣΕΙΣ ακόμη**. OAK-D-Lite FF 62 g· σχισμές ±2,5 mm για VESA 75· αποστάτες 3 mm· M4×14. Printability PASS, FOV 0% σώματα −3/0/+20, κανένα νέο scene pair. Εκκρεμούν hardware fit, cable/thermal και tap test. |
 
 Θέση B: φακός CAD [508, 0, 300], `oak_pitch_deg` 25° (παράμετρος στο
-`p299e-oak-s2.scad`). Στήριξη στις δύο υπάρχουσες M4 οπές της άνω δοκού
+`p299e-oak-lite.scad`). Στήριξη στις δύο υπάρχουσες M4 οπές της άνω δοκού
 ([*, ±35, 354]): M4×40 από πίσω από τη δοκό σε captive παξιμάδι. Η κάμερα
 δένει με 2× M4×12 VESA 75 από πίσω (κλειδί L). Τυπώνεται με την πλάκα στο bed,
-115 g PETG. Εκτύπωση: `bash arch-tilt-p293/export-p299e-oak.sh`. Αντικαθιστά
+~122 g συμπαγές PETG. Εκτύπωση: `bash arch-tilt-p293/export-p299e-oak.sh`. Αντικαθιστά
 το `oak_mount_x1.stl`. Το «μάτι» του body F ακολουθεί την ίδια παράμετρο.
 
 ## P2-96b — ενεργό print set αψίδας, όχι RELEASED

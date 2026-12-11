@@ -71,12 +71,13 @@ case "$(basename "$mesh")" in
     slice_args+=(--allow-z "29.7:30.5:elliptical spigot edge")
     ;;
   p299e_oak_bracket.stl)
-    # P2-99e: images and classification in
-    # docs/hardware/p2-99e-oak-d-s2-position-angle-el.md (docs/images/p2-99e-slice-*.svg).
-    # Walls around the pocket are >=3.2 mm (X), 3.8 mm (Y), 6 mm (Z).
-    slice_args+=(--allow-z "85.7:86.3:nut-pocket floor cusp at the bore after support-free rotation")
-    slice_args+=(--allow-z "93.7:94.3:bore/nut-pocket exit at the beam-contact face")
-    slice_args+=(--allow-z "98.9:99.5:oblique pad top edge after support-free rotation")
+    # P2-99e-b: classifications in docs/hardware/p2-99e-b-oak-d-lite-ff-el.md.
+    # The long first interval is a steadily widening free edge of the new
+    # 3 mm diaphragm (0.016 -> 1.59 mm), never a constant thin wall.
+    slice_args+=(--allow-z "68.1:79.1:oblique transverse-diaphragm entry edge")
+    slice_args+=(--allow-z "88.3:89.1:nut-pocket floor cusp at the bore after support-free rotation")
+    slice_args+=(--allow-z "96.3:96.9:bore/nut-pocket exit at the beam-contact face")
+    slice_args+=(--allow-z "101.5:102.1:oblique pad top edge after support-free rotation")
     ;;
   oak_mount_x1.stl)
     slice_args+=(--allow-z "0.5:0.7:rounded bed-edge tangent")

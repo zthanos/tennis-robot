@@ -1,35 +1,42 @@
-// P2-99e: OAK-D S2 bracket from the P2-93 upper (LiDAR) beam, position B.
+// P2-99e-b: OAK-D-Lite FF bracket from the P2-93 upper beam, position B.
 // Replaces p293d_oak_mount (50 deg plate at X450). Reuses the existing two
 // M4 X-axis bores of the beam at [*, +-35, 354] (pads butt at X402) - no new
 // hole in the chassis or the arch. Through-bolt M4 x 40 from behind the beam
 // into a captive nut in each pad (project rule: load-path M4 = bolt + nut). Back plate perpendicular to the optical
-// axis takes the camera's two VESA M4 (75 mm) from behind (M4 x 12, 6 mm
-// plate + ~6 mm thread engagement of the 8 mm camera bores).
+// axis takes the camera's two rear M4 (75 mm) through +/-2.5 mm longitudinal
+// slots. M4x14 gives 5 mm engagement after the 6 mm plate and 3 mm air gap,
+// below the official 6.5 mm thread depth.
 // Stiffness: per side one solid triangular web from the pad to the upper and
 // lower plate nodes (9 mm thick, depth = full plate height at the plate),
 // tapered inward in plan; the beam ties the pads, the plate ties the webs.
 // Print: plate face on the bed, struts vertical (export pose below).
-include <p299e-oak-s2.scad>
+include <p299e-oak-lite.scad>
 
 m4d = 4.6;
 plate_t = 6;
 plate_w = 96;            // along camera Y
-plate_z = [-22, 8];      // camera-local Z range (lens axis at 0)
+plate_z = [-22, 12];     // camera-local Z range (lens axis at 0)
 strut = 9;               // square strut section, mm
-strut_y = 20;            // strut landing on the plate, +-Y
+strut_y = 32;            // plate landing stays outside the USB-C cable corridor
 pad_c = [406, 35, 354];  // existing beam bore axis (p293d xhole), +-Y
 pad = [12, 16, 20];      // pad block: contact face on the beam front X402
 pad_x = 402 + 12 / 2;    // pad centre X
 
-seat_gap = 0.2;          // nominal CAD clearance camera back <-> plate, closed by the M4 clamp
-function plate_x() = -oak_size[0] - seat_gap - plate_t;   // camera-local X of the plate back face
+fin_air_gap = 3.0;       // open airflow behind fins; two discrete Ø12 spacers
+function plate_x() = -oak_size[0] - fin_air_gap - plate_t;
+
+module camera_slot(s, d=m4d, h=200, center=true) {
+  oak_frame() translate([0, s * oak_m4_y, -oak_m4_below_axis])
+    hull() for (dy = [-oak_m4_slot_adjust, oak_m4_slot_adjust])
+      translate([0, dy, 0]) rotate([0, 90, 0]) cylinder(d=d, h=h, center=center, $fn=24);
+}
 
 module p299e_plate() {
   oak_frame() difference() {
     translate([plate_x(), -plate_w / 2, plate_z[0]])
       cube([plate_t, plate_w, plate_z[1] - plate_z[0]]);
-    for (s = [-1, 1]) translate([0, s * oak_m4_y, -oak_m4_below_axis])
-      rotate([0, 90, 0]) cylinder(d=m4d, h=200, center=true, $fn=24);
+    for (s = [-1, 1]) camera_slot(s);
+    oak_usb_c_keepout(pad=2);
   }
 }
 
@@ -52,10 +59,23 @@ module pad_block(s) {
 
 module pad_node(s) { translate([pad_x, s * pad_c[1], pad_c[2]]) cube(strut, center=true); }
 
+// Thin transverse diaphragm at camera-local Z=5: ties the two tall webs on
+// every print layer so neither is a free-standing tower. It also resists yaw
+// without closing the 3 mm cooling gap or the lower USB-C corridor.
+module p299e_cross_diaphragm() {
+  oak_frame() hull() {
+    for (s = [-1, 1]) {
+      translate([plate_x() + plate_t / 2, s * strut_y, 5]) cube([plate_t, strut, 3], center=true);
+      translate(pad_cam(s)) cube([strut, strut, 3], center=true);
+    }
+  }
+}
+
 module p299e_oak_bracket() {
   difference() {
     union() {
       p299e_plate();
+      p299e_cross_diaphragm();
       for (s = [-1, 1]) {
         pad_block(s);
         // one solid triangular web per side: pad + upper + lower plate node
@@ -76,19 +96,22 @@ module p299e_oak_bracket() {
           translate(t * [-cos(oak_pitch_deg), 0, sin(oak_pitch_deg)]) rotate([0, 90, 0])
             cylinder(d=(7 + 0.3) / cos(30), h=3.6, center=true, $fn=6);
     }
-    // the camera's own envelope is never cut by the bracket
-    oak_s2_envelope();
+    for (s = [-1, 1]) camera_slot(s);
+    p299e_tool_access();
+    // Neither the camera nor the USB-C plug/cable corridor may meet the bracket.
+    oak_lite_envelope();
+    oak_usb_c_keepout(pad=2);
   }
 }
 
-// Hex-key (L) access for the two camera M4 from behind the plate: a clear
-// D10 x 25 mm cylinder on each bolt axis must not intersect the bracket.
+// Hex-key (L) access follows the complete +/-2.5 mm slot travel.
 // (A 70 mm straight screwdriver path is NOT available: the struts converge
 // to the pads at Y+-35 and cross it.)
 module p299e_tool_access() {
   oak_frame() for (s = [-1, 1])
     translate([plate_x() - 25, s * oak_m4_y, -oak_m4_below_axis])
-      rotate([0, 90, 0]) cylinder(d=10, h=25, $fn=24);
+      hull() for (dy = [-oak_m4_slot_adjust, oak_m4_slot_adjust])
+        translate([0, dy, 0]) rotate([0, 90, 0]) cylinder(d=10, h=25, $fn=24);
 }
 
 part = "assembly";

@@ -4958,7 +4958,8 @@ Setup:
 
 ### P2-99e — OAK-D S2: θέση B / 25° και βραχίονας από την αψίδα (FIT-CHECK)
 
-Μελέτη και CAD: `docs/hardware/p2-99e-oak-d-s2-position-angle-el.md`.
+Η αρχική μελέτη S2 αντικαταστάθηκε από
+`docs/hardware/p2-99e-b-oak-d-lite-ff-el.md` μετά την παραλαβή της Lite FF.
 
 - **Πηγές:** datasheet (Dec 2021) και επίσημο STEP της Luxonis
   (`010-00009-02_ASM`, sha256 στη μελέτη). Η μάζα δεν δίνεται.
@@ -4967,7 +4968,8 @@ Setup:
 - **Βραχίονας** `p299e_oak_bracket`: υπάρχουσες οπές M4 της άνω δοκού
   [*, ±35, 354], M4×40 + captive παξιμάδι· ένα τριγωνικό τοίχωμα ανά πλευρά·
   πλάκα κάθετη στον άξονα, κενό 0,2 mm· 115 g. Η γωνία είναι κοινή παράμετρος
-  βραχίονα και «ματιού» του F (`p299e-oak-s2.scad`). Το `p293d_oak_mount` /
+  βραχίονα και «ματιού» του F (το παλιό `p299e-oak-s2.scad`, πλέον
+  `p299e-oak-lite.scad`). Το `p293d_oak_mount` /
   `oak_mount_x1.stl` αντικαθίσταται (ΜΗΝ ΤΥΠΩΣΕΙΣ).
 - **Gates:** printability PASS (3 δηλωμένες ακμές μετάβασης με εικόνες)·
   scene gate 95 σώματα, 48 ζεύγη ίδια λίστα, κανένα νέο· πρόσβαση κλειδιού L
@@ -5027,3 +5029,19 @@ Setup:
 Η σύγκριση επηρεάζει τη στρατηγική αναζήτησης και τις στάσεις του 360° scan.
 
 Κατάσταση: `P2_99C_B_DONE` (Nav2 14/15 μέσω Wi-Fi).
+
+### P2-99e-b — παραληφθείσα OAK-D-Lite FF (2026-12-11)
+
+Η παραληφθείσα κάμερα είναι Lite FF, όχι S2: 62 g, 92×28×18 mm. Το επίσημο
+DM9095 drawing/STEP δίνει VESA 75 και M4 βάθος 6,5 mm. Η πλάκα έγινε για
+σχισμές ±2,5 mm, δύο αποστάτες 3 mm, M4×14, ανοικτό διάκενο πτερυγίων και
+USB-C/cable keep-out. Το RGB datum `[508,0,300]`, οι 25° και το `camera_link`
+έμειναν αμετάβλητα. Sim mass 0,062 kg και Lite envelope/inertias.
+
+Printability PASS (1 body, 0 floating, tower 2,91/3, downward 0 mm², slices
+PASS). FOV Lite RGB/stereo: 0% robot bodies στις −3/0/+20. Το canonical scene
+έδωσε 44 pairs και κανένα pair με `p299e_oak_bracket`· ο παλιός αριθμός 48
+δεν είναι πλέον ο τρέχων baseline. Πλήρης αναφορά:
+`docs/hardware/p2-99e-b-oak-d-lite-ff-el.md`.
+
+Κατάσταση: `P2_99E_B_FIT_CHECK`.

@@ -351,7 +351,7 @@ def test_nothing_on_the_robot_enters_the_c1_scan_band(tmp_path):
 
 def test_body_f_ko_lidar_ceiling(tmp_path):
     """D3: above ground 0.375 m only the C1 and its pedestal may exist
-    (the OAK-D S2 moved to the body-F front face in P2-99c step b)."""
+    (the OAK-D-Lite FF is on the body-F front face in P2-99e-b)."""
     root = _generate(tmp_path, VARIANT)
     allowed = {"lidar_link"}
     above = [f"{link}/{name} zmax={pts[:, 2].max():.3f}"
@@ -361,12 +361,21 @@ def test_body_f_ko_lidar_ceiling(tmp_path):
     assert not above, above
 
 
-def test_oak_d_s2_camera_link_is_the_p299e_pose(tmp_path):
-    """P2-99e: RGB lens at CAD [508, 0, 300] mm, 25 deg down, through D1."""
+def test_oak_d_lite_camera_link_is_the_p299e_pose(tmp_path):
+    """P2-99e-b: RGB lens remains at CAD [508, 0, 300], 25 deg down."""
     root = _generate(tmp_path, VARIANT)
     origin = _joint(root, "camera_joint").find("origin")
     assert [float(v) for v in origin.get("xyz").split()] == pytest.approx([0.3905, 0.0, 0.255], abs=1e-9)
     assert [float(v) for v in origin.get("rpy").split()] == pytest.approx([0.0, math.radians(25.0), 0.0], abs=1e-9)
+
+
+def test_oak_d_lite_mass_and_envelope_match_received_camera(tmp_path):
+    """P2-99e-b: received Lite is 62 g; visual follows the official STEP."""
+    root = _generate(tmp_path, VARIANT)
+    link = next(l for l in root.findall("link") if l.get("name") == "camera_link")
+    assert float(link.find("inertial/mass").get("value")) == pytest.approx(0.062)
+    box = link.find("visual/geometry/box")
+    assert [float(v) for v in box.get("size").split()] == pytest.approx([0.017933, 0.091105, 0.028180])
 
 
 def test_flywheels_use_the_measured_wheel(tmp_path):
@@ -377,4 +386,3 @@ def test_flywheels_use_the_measured_wheel(tmp_path):
         assert float(link.find("inertial/mass").get("value")) == pytest.approx(0.754)
         cyl = link.find("collision/geometry/cylinder")
         assert (float(cyl.get("radius")), float(cyl.get("length"))) == pytest.approx((0.100, 0.040))
-

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P2-99e: OAK-D S2 field-of-view study on the CAD scene (ray casting).
+"""P2-99e-b: OAK-D-Lite FF field-of-view study on the CAD scene.
 
 For a lens position (CAD mm, ground frame), a downward pitch and a camera FOV,
 casts one ray per pixel and reports which body group is hit first (or ground /
@@ -22,7 +22,7 @@ import trimesh
 
 FIXED = ["ski", "arch", "F_tub", "F_front", "chassis"]
 MOVING = ["module", "basket"]
-CAMERAS = {"rgb_ff": (69.0, 55.0), "rgb_af": (66.0, 54.0), "stereo": (80.0, 55.0)}
+CAMERAS = {"rgb_ff": (69.0, 54.0), "stereo": (73.0, 58.0)}
 
 
 def rays(lens, pitch_deg, hfov, vfov, nx, ny):

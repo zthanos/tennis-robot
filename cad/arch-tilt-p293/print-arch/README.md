@@ -30,5 +30,7 @@ print orientation να μην μπορούν να κρύψουν πραγματ�
 Αντικαθιστά το `oak_mount_x1.stl` (P2-93d, 50° στο X450 — **ΜΗΝ ΤΥΠΩΣΕΙΣ**).
 Έτοιμο στο bed: πλάκα κάτω, τοιχώματα προς τα πάνω· κανένα rotate στον slicer.
 Πηγή `p299e-oak-bracket.scad`, export `export-p299e-oak.sh`, μελέτη
-`docs/hardware/p2-99e-oak-d-s2-position-angle-el.md`.
+`docs/hardware/p2-99e-b-oak-d-lite-ff-el.md`.
 
+Για την παραληφθείσα OAK-D-Lite FF: VESA 75 με σχισμές ±2,5 mm, δύο
+αποστάτες Ø12×3 mm, M4×14, ανοικτό διάκενο ψύξης και USB-C keep-out.

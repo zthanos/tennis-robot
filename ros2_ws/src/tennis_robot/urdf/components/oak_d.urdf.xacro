@@ -2,18 +2,19 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="oak_d_lite_mount" params="parent link_name xyz rpy update_rate">
     <link name="${link_name}">
-      <!-- Mass unknown (S2 not purchased, not in the datasheet): placeholder. -->
+      <!-- User-weighed OAK-D-Lite FF: 0.062 kg. Box inertia uses the official
+           Luxonis STEP bounds 17.933 x 91.105 x 28.180 mm. -->
       <inertial>
-        <mass value="0.03"/>
-        <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+        <mass value="0.062"/>
+        <inertia ixx="4.70e-5" ixy="0" ixz="0" iyy="5.76e-6" iyz="0" izz="4.45e-5"/>
       </inertial>
-      <!-- OAK-D S2 enclosure 23.4 x 97.1 x 29.7 mm (official Luxonis STEP);
-           camera_link = RGB lens on the front glass, lenses 19.67 mm above
+      <!-- OAK-D-Lite enclosure 17.933 x 91.105 x 28.180 mm (Luxonis STEP);
+           camera_link = RGB lens on the front glass, lenses 19.17 mm above
            the enclosure bottom, so the box sits behind and slightly below the
            link and never enters the field of view. -->
       <visual name="cam_vis">
-        <origin xyz="-0.0117 0 ${0.0297 / 2.0 - 0.01967}" rpy="0 0 0"/>
-        <geometry><box size="0.0234 0.0971 0.0297"/></geometry>
+        <origin xyz="-0.0089665 0 ${0.028180 / 2.0 - 0.01917}" rpy="0 0 0"/>
+        <geometry><box size="0.017933 0.091105 0.028180"/></geometry>
         <material name="sensor_black"/>
       </visual>
     </link>

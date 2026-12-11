@@ -112,7 +112,7 @@ encoder sanity), ανεξάρτητα από το Pi. Ο Pi στέλνει μό�
 
 | Συσκευή | Θύρα |
 |---|---|
-| OAK-D S2 | USB3 |
+| OAK-D-Lite Fixed-Focus | USB3 C→A, 1–1,5 m |
 | RPLIDAR C1 | USB (ttyUSB0) |
 | Arduino Mega (driving) | USB (ttyACM) |
 | Arduino Nano (collector) | USB (ttyACM) |

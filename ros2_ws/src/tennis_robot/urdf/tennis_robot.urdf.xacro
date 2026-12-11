@@ -217,9 +217,9 @@
   <xacro:property name="lidar_xyz"
       value="${lidar_cad_x_mm * 0.001 + cad_to_base_x} ${lidar_cad_y_mm * 0.001} ${lidar_mount_z}"/>
   <xacro:property name="lidar_rpy" value="0 0 0"/>  <!-- level chassis: horizontal scan plane -->
-  <!-- OAK-D S2 (P2-99e, docs/hardware/p2-99e-oak-d-s2-position-angle-el.md):
+  <!-- OAK-D-Lite FF (P2-99e-b, docs/hardware/p2-99e-b-oak-d-lite-ff-el.md):
        position B, RGB lens on the body-F front face at CAD [508, 0, 300] mm,
-       25 deg down (cad/arch-tilt-p293/p299e-oak-s2.scad oak_lens /
+       25 deg down (cad/arch-tilt-p293/p299e-oak-lite.scad oak_lens /
        oak_pitch_deg), on the p299e bracket from the arch upper beam.
        camera_link = RGB optical centre at the front glass, through D1:
        base_link [0.3905, 0, 0.255], pitch 0.436332 rad. Horizon visible,
