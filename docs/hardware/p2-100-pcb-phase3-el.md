@@ -1,125 +1,157 @@
-# Τι διαφέρει από το αναμενόμενο
+# P2-100 — Φάση 3b: τελικό fabrication gate πριν από παραγγελία
 
-Η κύρια PCB ολοκληρώθηκε ως routed σχέδιο 80×120 mm και περνά ανεξάρτητο
-KiCad DRC με **0 violations / 0 unconnected pads**. Το Mega adapter όμως **δεν
-είναι κατασκευάσιμο με όλους τους ζητούμενους περιορισμούς ταυτόχρονα**: ο
-right-angle IDC 2×25 με ejectors έχει courtyard περίπου 83,96×18,78 mm και,
-μέσα στο περίγραμμα του Mega R3, συγκρούεται με τα πλήρη D0…D53/POWER/A0…A15
-headers, το κεντρικό ICSP ή τις οπές στήριξης. Το placement study καταγράφει
-7 DRC violations και 59 unrouted connections. Για αυτό **δεν δημιουργήθηκε
-Gerber ZIP του adapter και δεν επιτρέπεται παραγγελία**.
+## Τι διαφέρει από το αναμενόμενο
 
-Επιπλέον διαφορές/εκκρεμότητες πριν από παραγγελία:
+Η προτιμώμενη **Επιλογή 1** για το Mega adapter χωρά, αλλά όχι με ejectors.
+Το τελικό J1 είναι κατακόρυφο shrouded box header `Würth 61205021621`, χωρίς
+ejectors, με keyed IDC socket/strain relief `61205023021` και ανεξάρτητο
+clip ή δεματικό στο tray. Το συντηρητικό stack είναι **46,7 mm** μέσα στα
+διαθέσιμα περίπου **52 mm**, άρα μένει **5,3 mm**. Η εναλλακτική daughterboard
+δεν χρειάζεται.
 
-- το F2 του schematic είναι προκαταρκτικό 0,15 A, αλλά ο διαθέσιμος 1206
-  υποψήφιος της λίστας είναι 0,20 A (`C220145`)· χρειάζεται ηλεκτρική έγκριση,
-- η διαθεσιμότητα του `C5116450` ESD array δεν επιβεβαιώθηκε από τη δημόσια
-  LCSC σελίδα και παραμένει **HOLD**, παρότι το footprint/pin mapping έχει
-  ελεγχθεί έναντι του datasheet,
-- τα SMD parts με ένδειξη `Basic/verify` πρέπει να ξαναελεγχθούν στην ίδια την
-  JLC βιβλιοθήκη τη στιγμή του quote· η LCSC διαθεσιμότητα δεν εγγυάται JLC
-  feeder availability,
-- τα Phase 2 schematics γράφουν `BxxB-PASK-1` (top-entry), ενώ το layout
-  υλοποιεί το ζητούμενο **side-entry `SxxB-PASK-2`**. Απαιτείται σύγκριση του
-  τελικού JST drawing με τα custom footprints πριν το fabrication gate.
+Το `C5116450` δεν τεκμηριώθηκε ως διαθέσιμο JLC feeder. Το δημόσια διαθέσιμο
+`C5182057` είναι ηλεκτρικός υποψήφιος, αλλά δημόσιο LCSC stock δεν ισοδυναμεί
+με επιβεβαίωση feeder της JLC. Για αυτό τα `D101…D112` μένουν **DNP στο Rev 1**.
+Το F2/F3 κλειδώνει στο εγκεκριμένο **0,20 A `C220145`**.
 
-## Απόφαση που απαιτείται για το Mega adapter
+Τα JST PA footprints διορθώθηκαν από το επίσημο `SxxB-PASK-2` drawing:
+σήματα pitch 2,00 mm, drill 0,80 mm και δύο locating pegs drill 1,20 mm στις
+επίσημες θέσεις. Η αλλαγή απαίτησε νέο routing της κύριας PCB. Και οι δύο
+πλακέτες είναι πλέον routed, με **DRC 0 / unconnected 0** και δύο ανεξάρτητα
+Gerber ZIP.
 
-Προτείνεται κατά σειρά:
+Το τελικό συνολικό κόστος παραμένει **planning estimate, όχι δεσμευτικό
+quote**, επειδή η απαίτηση «κανένα upload» δεν επιτρέπει να επιβεβαιωθούν
+JLC feeder stock, PCB price και μεταφορικά. Τα δημόσια LCSC stocks έχουν
+καταγραφεί· η τελική feeder επιβεβαίωση είναι ρητό quote gate.
 
-1. **κατακόρυφος IDC 2×25** στον adapter, αν το πραγματικό ribbon bend χωρά
-   στο όριο των ~31 mm,
-2. μικρή ανεξάρτητη IDC daughterboard με μηχανική αντιστήριξη,
-3. μεγαλύτερος adapter/carrier έξω από το Mega outline,
-4. αφαίρεση μέρους των full-shield headers, μόνο αν αλλάξει η απαίτηση.
+## Αποφάσεις πλακετών
 
-Δεν προτείνεται panel. Οι δύο πλακέτες έχουν διαφορετικό μηχανικό ρίσκο και
-διαφορετική κατάσταση ωριμότητας· χρειάζονται ξεχωριστά σχέδια/ZIP και
-ανεξάρτητο re-order. Σήμερα μόνο η κύρια PCB έχει fabrication outputs.
+### Κύρια PCB
 
-## Κύρια PCB — αποτέλεσμα layout
+- 80×120×1,6 mm, δύο στρώσεις, χωριστή παραγγελία.
+- GND pour σε F.Cu και B.Cu, με stitching vias.
+- JST PA side-entry THT ανά προορισμό, μεγάλα labels και pin-1 marks.
+- J1 horizontal IDC 2×25 προς την πλευρά ribbon.
+- Όλα τα populated SMD στην F.Cu για Economic PCBA μίας όψης.
+- `C101…C110`, `D101…D112`, `F4`, `R120…R123` DNP.
+- BTS bodge/test pads για D5/D6/D30, D9/D10/D31 και D44/D45/D40.
 
-- 80×120 mm, 2 layers, 1,6 mm, οπές 75×115 mm.
-- J1 horizontal IDC 2×25 στη ribbon πλευρά, με pin-1 σήμανση.
-- JST PA side-entry THT ανά προορισμό, με διαφορετικό pin count.
-- Ζώνες encoders, BTS, sensors, user/5V και μεγάλα labels.
-- Test point για κάθε routed signal και GND ανά ζώνη.
-- Bodge/test pads στις BTS γραμμές D5/D6/D30, D9/D10/D31 και D44/D45/D40.
-- Όλα τα populated SMD στην F.Cu. Τα THT connectors/jumper παραμένουν για
-  χειροκόλληση.
-- `C101…C110`, `F4`, `R120…R123` έχουν σημειωθεί DNP και εξαιρούνται από CPL.
-- A0…A14 αντιστοιχούν στα ελεύθερα J1 pins 36…50. Το A15 μένει τοπικό στον
-  adapter· αυτή είναι η προτεινόμενη χρήση των reserved pins.
-- Τα τέσσερα encoder headers είναι ίδια. Η φορά RR λύνεται στο harness ή σε
-  μελλοντική firmware ρύθμιση, όχι με διαφορετικό PCB pinout.
+### Mega adapter
 
-Η αυτόματη δρομολόγηση της κύριας PCB έχει 210 vias και είναι πυκνή. Παρότι
-το KiCad DRC είναι καθαρό, απαιτείται οπτικός copper review από άνθρωπο πριν
-δοθεί για παραγωγή.
+- Mega-R3 outline, πλήρη D0…D53, POWER και A0…A15 long-tail headers.
+- Χρήση των 5V/GND της διπλής D22…D53 σειράς.
+- Και τα δύο ICSP 2×3 μένουν ανοικτά· διατηρούνται οι Mega shield M3 οπές.
+- A0…A14 στα J1 pins 36…50· A15 σε τοπικό reserved test pad.
+- Vertical keyed shrouded `61205021621` χωρίς ejectors.
+- `61205023021` socket με strain relief και εξωτερικό tray retention.
+- Συντηρητική στοίβα: case 18,0 + shield headers 12,0 + PCB 1,6 + IDC 9,1
+  + ribbon bend 6,0 = **46,7 mm**.
+- Το 12 mm shield stack κρατά την adapter PCB πάνω από το USB-B. Πριν από
+  παραγγελία απαιτείται φυσικό dry-fit 1:1, επειδή το πραγματικό Mega case και
+  το long-tail header lot έχουν ανοχές που δεν περιγράφονται πλήρως στο CAD.
 
-## DRC και κατασκευαστικά αρχεία
+## DRC, Gerbers και JLC αρχεία
 
-- Κύρια: `p2-100-drc.rpt` — 0 violations, 0 unconnected.
-- Adapter: `p2-100-mega-adapter-drc.rpt` — 7 violations, 59 unconnected,
-  placement study μόνο.
-- Κύρια Gerbers/drill: `p2-100-main-gerbers-drill.zip`.
-- JLC BOM/CPL: `p2-100-jlc-bom.csv`, `p2-100-jlc-cpl.csv`.
-- Αναλυτικό SMD snapshot: `p2-100-smd-bom-snapshot.csv`.
-- THT/harness snapshot: `p2-100-tht-harness-bom-snapshot.csv`.
-- Το `MEGA-ADAPTER-NOT-FOR-FAB.md` είναι το ρητό stop marker του adapter.
+- `p2-100-drc.rpt`: 0 violations, 0 unconnected.
+- `p2-100-mega-adapter-drc.rpt`: 0 violations, 0 unconnected.
+- `p2-100-main-gerbers-drill.zip`: κύρια PCB.
+- `p2-100-mega-adapter-gerbers-drill.zip`: Mega adapter.
+- `p2-100-jlc-bom.csv`: μόνο populated SMD.
+- `p2-100-jlc-cpl.csv`: 29 SMD placements, όλα Top.
+- `p2-100-smd-bom-snapshot.csv`: quantities, spares, public LCSC stock και
+  τιμή ανά γραμμή.
 
-## P2-97g fit και insertion gate
+Δεν προτείνεται panelization: τα δύο σχέδια έχουν διαφορετικό outline,
+διαφορετική συναρμολόγηση και διαφορετικό re-order risk. Παραμένουν δύο
+ξεχωριστά jobs/ZIP.
 
-Το υπάρχον P2-97g scene χρησιμοποιεί το ακριβές envelope 80×120 mm,
-underside Z+68,4 και top allowance 9 mm. Το ψηλότερο επιλεγμένο populated
-SMD είναι το `C4747974`, 7,7 mm, άρα μένει κάτω από το όριο 9,5 mm. Το πλήρες
-`export-p297g.sh` πέρασε:
+## JST PA fit και τοιχώματα logic box
 
-- `P297G_CONTINUOUS_SWEEP lower = 0 mm³`,
-- `P297G_CONTINUOUS_SWEEP upper = 0 mm³`,
-- όλα τα STL printability gates PASS.
+Το επίσημο drawing δίνει mated PAP envelope **13,8 mm** από το rear datum.
+Ο έλεγχος χρησιμοποιεί επιπλέον συντηρητική ακτίνα καλωδίου **8 mm**.
+Η πλήρης αριθμητική ανά connector βρίσκεται στο `p2-100-jst-clearance.csv`.
 
-Αυτό επιβεβαιώνει το εξωτερικό tray envelope, όχι το εσωτερικό collision του
-IDC με τα Mega headers. Ο πραγματικός side-entry JST mating/bend και το
-ribbon service loop παραμένουν φυσικός έλεγχος πρωτοτύπου.
+- Encoder πλευρά −Y: 34,0 − 21,8 = **12,2 mm PASS**.
+- Sensor πλευρά +Y: 34,0 − 21,8 = **12,2 mm PASS**.
+- BTS προς τον κλειστό μπροστινό τοίχο +X: 28,0 − 21,8 = **6,2 mm PASS**.
+- Τα J2/J24/J30/J31/J40 εξέρχονται προς εσωτερικό aisle/rear opening και
+  έχουν υπόλοιπο 51,4…87,4 mm.
 
-## BOM, τιμές και διαθεσιμότητα — snapshot 2026-12-13
+Το +X είναι το μικρότερο clearance. Τα καλώδια BTS πρέπει να λυγίσουν προς
+το κεντρικό aisle και να δεθούν πριν τοποθετηθεί το upper tray.
 
-Η λεπτομέρεια ανά γραμμή, ποσότητες για 2/5 boards και spares βρίσκεται στο
-`p2-100-smd-bom-snapshot.csv`. Κύριες επιλογές:
+## P2-97g fit και insertion sweep
 
-- `C49678`, 100 nF 50 V X7R 0805: 9.415.140 LCSC stock snapshot, Basic.
-- `C2297`, green LED 0805: 2.763.300 stock snapshot, Basic.
-- `C4747974`, 220 µF 25 V, Ø6,3×7,7 mm: 87.810 stock snapshot, Extended.
-- `C70070`, PTC 0,25 A/30 V 1206: 107.320 stock snapshot, Extended.
-- `C220145`, PTC 0,20 A/30 V 1206: 19.030 stock snapshot, Extended.
-- `C17802`, 68 Ω 0805: 126.200 stock snapshot, Extended.
-- `C5116450`, quad ESD SOT-353: **stock unverified — HOLD**.
+Το main-board envelope παραμένει 80×120 mm, underside Z+68,4 και populated
+height κάτω από 9,5 mm. Για το Mega χρησιμοποιήθηκε stepped envelope αντί
+ενός υπερσυντηρητικού πλήρους κουτιού: case, adapter stack και τοπικό IDC/ribbon
+envelope. Το πλήρες `export-p297g.sh` πέρασε:
 
-Οι τιμές είναι snapshot και όχι καλάθι αγοράς. Τα parts που θα τοποθετήσει η
-JLC δεν χρειάζεται να αγοραστούν στα LCSC MOQ. Για το harness, 50 τεμάχια
-`APAPA22K203` είναι €13,36 χωρίς ΦΠΑ στο break των 50. Δύο `61205023021`
-IDC sockets και ένα foot `3365/50` ribbon προσθέτουν €5,60 χωρίς ΦΠΑ. Το
-επιβεβαιωμένο μερικό σύνολο είναι **€18,96 χωρίς / €23,51 με ΦΠΑ 24%**, πριν
-από JST housings/headers, adapter headers και μεταφορικά. Δεν δίνεται ψευδές
-τελικό σύνολο THT: ο απαιτούμενος right-angle eject-latch header
-`71978-150LF` είναι active αλλά χωρίς stock στους εξουσιοδοτημένους
-διανομείς, και η τελική αρχιτεκτονική adapter δεν έχει αποφασιστεί.
+- lower continuous insertion sweep: **0,000000000 mm³**,
+- upper continuous insertion sweep: **0,000000000 mm³**,
+- όλα τα P2-97g printability/scene gates PASS.
 
-## Εκτίμηση JLCPCB Economic PCBA
+## Harness — μήκη και τερματισμοί
 
-Η εκτίμηση αφορά μόνο την κύρια PCB, μονή όψη SMD, χωρίς PCB fabrication,
-μεταφορικά και δασμούς. Χρησιμοποιεί setup $8,18, stencil $1,53,
-$3,07 ανά γνωστό Extended type, $0,0016 ανά solder joint και το LCSC material
-snapshot. Δεν έγινε upload, άρα δεν είναι δεσμευτικό quote.
+Το `p2-100-harness-map.csv` είναι η πηγή κατασκευής. Τα μήκη είναι cut lengths
+με service loop από το CAD route· πριν το τελευταίο crimp γίνεται string-fit
+πάνω στο πραγματικό robot. Δεν μειώνεται το strain-relief allowance.
 
-| Ποσότητα | Εκτίμηση χωρίς ΦΠΑ | Με ΦΠΑ 24% | Worst case αν 4 `verify` lines είναι Extended | Worst case + ΦΠΑ |
-|---:|---:|---:|---:|---:|
-| 2 | $28,16 | $34,92 | $40,44 | $50,15 |
-| 5 | $32,81 | $40,68 | $45,09 | $55,91 |
+- J2 panel: 350 mm, insulated FASTON στα πραγματικά tabs.
+- J5/J7 front encoders: 1100 mm. J6/J8 rear: 600 mm.
+- J11 MPU6050: 800 mm. J12 AS5600: 900 mm.
+- J13 IR trunk: 1100 mm και δύο τοπικά branches 250 mm.
+- J21/J22/J23 BTS: 300 mm έκαστο.
+- J31 external regulated 5 V: 300 mm, bootlace ferrules.
+- J30: 900 mm provisional, αλλά opposite end **HOLD** μέχρι να επιλεγεί ο
+  πραγματικός flywheel controller.
+- J24/J40: DNP, χωρίς harness στο Rev 1.
 
-Οι ακριβείς παραδοχές είναι στο `p2-100-pcba-estimate.csv`. Το τελικό quote
-μπορεί να γίνει μόνο μετά την απόφαση adapter και το final JLC library check.
+Στα FIT0403 χρησιμοποιείται το γνήσιο εξαπολικό JST-XH interface: οι θέσεις
+3…6 είναι GND/5V/A/B, ενώ 1…2 παραμένουν αποκλειστικά motor power. Επειδή το
+XH είναι wire-to-board, το extension χρησιμοποιεί ασφαλισμένο μικρό transition
+με `XHP-6` + `B6B-XH-A`, όχι πρόχειρο male Dupont. Στα BTS/GY-521/AS5600
+χρησιμοποιείται Molex KK-254 housing και μηχανικό clip/δεματικό. Ο RR έχει
+αντιμετάθεση A/B μόνο στο harness, όπως έδειξε το bench test.
+
+Το πλήρες procurement BOM βρίσκεται στο `p2-100-tht-harness-bom.csv`. Τα PA
+PCB ends γίνονται με genuine `APAPA22K203` pre-crimps, κομμένα στη μέση και
+ματισμένα με staggered 3:1 adhesive heat-shrink. Κάθε μάτιση περνά pull test
+και continuity/pin-map πριν από σύνδεση.
+
+## Stock και PCBA
+
+Το populated SMD BOM έχει 29 placements. Public LCSC stock snapshots υπάρχουν
+για όλες τις populated γραμμές: `C4747974`, `C49678`, `C2297`, `C70070`,
+`C220145`, `C17710`, `C17802`, `C17557`, `C17477`, `C17520`. Η JLC feeder
+κατάσταση δεν μπορεί να επιβεβαιωθεί χωρίς quote/upload· πρέπει να ανανεωθεί
+στο τελικό gate. Το ESD μένει DNP ακριβώς για να μην εξαρτάται το Rev 1 από
+μη επιβεβαιωμένο feeder.
+
+Η formula estimate για Economic PCBA είναι:
+
+- qty 2 main boards: **€19,98 χωρίς / €24,78 με ΦΠΑ**,
+- qty 5 main boards: **€21,57 χωρίς / €26,75 με ΦΠΑ**.
+
+Δεν περιλαμβάνει PCB fabrication, freight, THT ή harness.
+
+## Συνολικό κόστος
+
+Το `p2-100-final-cost-estimate.csv` έχει όλες τις γραμμές. Για ένα robot,
+με fabrication minimum 5 τεμάχια από κάθε PCB, JLC PCBA quote quantity 2,
+ένα πλήρες THT set/harness, allowance €30 για αποστολή και ΦΠΑ 24%:
+
+- PCB fabrication allowance: €18,00 χωρίς ΦΠΑ,
+- PCBA main qty 2: €19,98,
+- μεταφορικά allowance: €30,00,
+- THT connectors + spares: €45,82,
+- ένα πλήρες harness + spares: €91,90,
+- **σύνολο €205,69 χωρίς / €255,06 με ΦΠΑ**.
+
+Με PCBA qty 5 το αντίστοιχο planning total είναι **€257,04 με ΦΠΑ**. Η
+διαφορά είναι μικρή επειδή setup/stencil/extended fees κυριαρχούν. Τα €18 και
+€30 είναι ρητά allowances, όχι προσφορά κατασκευαστή.
 
 ## Renders
 
@@ -127,27 +159,28 @@ snapshot. Δεν έγινε upload, άρα δεν είναι δεσμευτικ�
 
 ![Κύρια PCB — bottom](../../hardware/pcb/p2-100/renders/p2-100-main-bottom.png)
 
-![Mega adapter placement study — NOT FOR FAB](../../hardware/pcb/p2-100/renders/p2-100-mega-adapter-placement-top-NOT-FOR-FAB.png)
+![Mega adapter — top](../../hardware/pcb/p2-100/renders/p2-100-mega-adapter-top.png)
 
-Τα custom JST footprints δεν έχουν συσχετισμένο STEP model, επομένως τα
-renders είναι αξιόπιστα για board/copper/silkscreen geometry αλλά όχι πλήρες
-photorealistic connector clearance.
+![Mega adapter — bottom](../../hardware/pcb/p2-100/renders/p2-100-mega-adapter-bottom.png)
+
+Τα custom JST footprints δεν έχουν STEP model, άρα τα renders είναι έλεγχος
+board/copper/silkscreen και όχι photorealistic connector proof.
 
 ## Τελικό gate
 
-**STOP — ΚΑΜΙΑ ΠΑΡΑΓΓΕΛΙΑ / ΚΑΝΕΝΑ UPLOAD.** Πριν επιτραπεί fabrication:
+**STOP — ΚΑΜΙΑ ΠΑΡΑΓΓΕΛΙΑ / ΚΑΝΕΝΑ UPLOAD.** Πριν δοθεί εντολή:
 
-1. επιλογή λύσης για το Mega adapter,
-2. νέο adapter layout με DRC 0 και Gerber ZIP,
-3. επιβεβαίωση F2 0,15 A ή έγκριση αλλαγής σε 0,20 A,
-4. in-stock JLC check του ESD και όλων των `Basic/verify` lines,
-5. JST footprint check με το τελικό `SxxB-PASK-2` drawing,
-6. ανθρώπινος copper review και εκτύπωση 1:1 για connector/tray fit.
+1. ανθρώπινος copper review και εκτύπωση 1:1 και των δύο boards,
+2. πραγματικό dry-fit Mega case + 12 mm headers + USB-B + IDC + ribbon,
+3. πραγματικό JST plug fit στην οριακή +X BTS πλευρά,
+4. string-fit όλων των harness routes πριν τα opposite-end crimps,
+5. JLC no-purchase quote για feeder stock, PCB price, shipping και VAT,
+6. επιλογή πραγματικού flywheel controller πριν τερματιστεί το J30.
 
-Πηγές τιμών/τεχνικών στοιχείων: [JLCPCB PCBA pricing](https://jlcpcb.com/help/article/pcb-assembly-price),
-[LCSC C49678](https://www.lcsc.com/product-detail/C49678.html),
-[LCSC C220145](https://www.lcsc.com/product-detail/C220145.html),
-[LCSC C4747974](https://www.lcsc.com/product-detail/C4747974.html),
+Πηγές: [JST PA official drawing](https://www.jst-mfg.com/product/pdf/eng/ePA-F.pdf),
+[Würth 61205021621 drawing](https://www.we-online.com/components/products/datasheet/61205021621.pdf),
+[Würth 61205023021 drawing](https://www.we-online.com/components/products/datasheet/61205023021.pdf),
 [DigiKey APAPA22K203](https://www.digikey.gr/en/products/detail/jst-sales-america-inc/APAPA22K203/9917383),
-[DigiKey 3365/50](https://www.digikey.gr/en/products/detail/3m/3365-50-300/1107240),
-[Amphenol 71978-150LF](https://www.amphenol-cs.com/product/71978150lf.html).
+[DigiKey IDC socket](https://www.digikey.gr/en/products/detail/w%C3%BCrth-elektronik/61205023021/4846956),
+[DigiKey ribbon](https://www.digikey.gr/en/products/detail/3m/3365-50-300SF/15256),
+[JLCPCB PCBA pricing](https://jlcpcb.com/help/article/pcb-assembly-price).

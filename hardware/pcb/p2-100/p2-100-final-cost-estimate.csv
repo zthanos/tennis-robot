@@ -1,0 +1,17 @@
+Scenario,Cost line,EUR ex VAT,Basis
+JLC PCBA qty 2 + one robot THT/harness (5 fab each PCB),PCB fabrication: 5 main + 5 adapter,18.00,quote allowance; two separate jobs
+JLC PCBA qty 2 + one robot THT/harness (5 fab each PCB),"Economic PCBA main, top side",19.98,formula estimate
+JLC PCBA qty 2 + one robot THT/harness (5 fab each PCB),Freight Greece,30.00,allowance until no-purchase quote
+JLC PCBA qty 2 + one robot THT/harness (5 fab each PCB),THT connectors + spares,45.82,one robot plus listed spares
+JLC PCBA qty 2 + one robot THT/harness (5 fab each PCB),One robot harness + spares,91.90,cut lengths in harness map
+JLC PCBA qty 2 + one robot THT/harness (5 fab each PCB),Subtotal ex VAT,205.69,
+JLC PCBA qty 2 + one robot THT/harness (5 fab each PCB),VAT 24%,49.37,
+JLC PCBA qty 2 + one robot THT/harness (5 fab each PCB),TOTAL incl VAT,255.06,planning ceiling; final quote may differ
+JLC PCBA qty 5 + one robot THT/harness (5 fab each PCB),PCB fabrication: 5 main + 5 adapter,18.00,quote allowance; two separate jobs
+JLC PCBA qty 5 + one robot THT/harness (5 fab each PCB),"Economic PCBA main, top side",21.57,formula estimate
+JLC PCBA qty 5 + one robot THT/harness (5 fab each PCB),Freight Greece,30.00,allowance until no-purchase quote
+JLC PCBA qty 5 + one robot THT/harness (5 fab each PCB),THT connectors + spares,45.82,one robot plus listed spares
+JLC PCBA qty 5 + one robot THT/harness (5 fab each PCB),One robot harness + spares,91.90,cut lengths in harness map
+JLC PCBA qty 5 + one robot THT/harness (5 fab each PCB),Subtotal ex VAT,207.29,
+JLC PCBA qty 5 + one robot THT/harness (5 fab each PCB),VAT 24%,49.75,
+JLC PCBA qty 5 + one robot THT/harness (5 fab each PCB),TOTAL incl VAT,257.04,planning ceiling; final quote may differ

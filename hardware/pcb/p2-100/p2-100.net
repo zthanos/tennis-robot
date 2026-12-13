@@ -532,7 +532,7 @@
       (sheetpath (names "/") (tstamps "/"))
       (tstamps "75c7017d-c83d-5abc-ae6e-ba5c3ccc3331"))
     (comp (ref "F2")
-      (value "PTC_0.15A_HOLD_PRELIM")
+      (value "PTC_0.20A_HOLD_C220145")
       (datasheet "TBD")
       (description "BTS logic 5 V branch; no motor power")
       (fields

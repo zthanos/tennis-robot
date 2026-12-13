@@ -963,7 +963,7 @@
       (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
       (uuid "27e417d7-d8bf-5a4b-9fc4-f395ab315ba0")
       (property "Reference" "F2" (at 350.52 292.10 0) (effects (font (size 1.27 1.27)) ))
-      (property "Value" "PTC_0.15A_HOLD_PRELIM" (at 350.52 287.02 0) (effects (font (size 1.27 1.27)) ))
+      (property "Value" "PTC_0.20A_HOLD_C220145" (at 350.52 287.02 0) (effects (font (size 1.27 1.27)) ))
       (property "Footprint" "" (at 350.52 289.56 0) (effects (font (size 1.27 1.27)) (hide yes) ))
       (property "Datasheet" "TBD" (at 350.52 289.56 0) (effects (font (size 1.27 1.27)) (hide yes) ))
       (property "Description" "BTS logic 5 V branch; no motor power" (at 350.52 289.56 0) (effects (font (size 1.27 1.27)) (hide yes) ))

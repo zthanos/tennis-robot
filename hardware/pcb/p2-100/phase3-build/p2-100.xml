@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/thanosz/projects/diy/tennis-robot/hardware/pcb/p2-100/p2-100.kicad_sch</source>
-    <date>2026-12-13T12:57:06+0200</date>
+    <date>2026-12-13T18:47:37+0200</date>
     <tool>Eeschema 9.0.8+dfsg-1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -606,7 +606,7 @@
       <tstamps>75c7017d-c83d-5abc-ae6e-ba5c3ccc3331</tstamps>
     </comp>
     <comp ref="F2">
-      <value>PTC_0.15A_HOLD_PRELIM</value>
+      <value>PTC_0.20A_HOLD_C220145</value>
       <datasheet>TBD</datasheet>
       <description>BTS logic 5 V branch; no motor power</description>
       <fields>

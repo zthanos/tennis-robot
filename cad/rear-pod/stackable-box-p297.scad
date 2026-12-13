@@ -126,7 +126,17 @@ p297g_perf_bottom = 5.0;
 p297g_pi_case = [90,70,42];
 p297g_pi_plenum = p297g_upper_z-(p297g_lower_z+p297g_tray_t+p297g_pi_case[2]);
 p297g_mega_case = [110,60,18];
-p297g_mega_adapter_top = 31;
+// P2-100 Phase 3b worst-case vertical stack above the lower tray:
+// 18.0 case + 12.0 shield/header stack + 1.6 adapter PCB + 9.1 low-profile
+// shrouded IDC + 6.0 ribbon bend allowance = 46.7 mm.  The 17.4-mm ejector
+// header was rejected because it exceeds the 52.0-mm lower-to-upper datum.
+p297g_mega_adapter_top = 46.7;
+p297g_mega_board_stack_top = 31.6; // 18 case + 12 headers + 1.6 PCB
+// KiCad P3b bbox: 72.21 x 10.985 mm.  Relative to the official Mega outline
+// centre it is X=-0.32, Y=+8.92; tray Mega centre is [0,-40].
+p297g_mega_idc_center = [-0.32,-31.08];
+p297g_mega_idc_size = [72.21,10.99,
+    p297g_mega_adapter_top-p297g_mega_board_stack_top];
 p297g_sweep_start_dx = -132;
 p297g_mega_center = [0,-40];
 // The proven P2-97 Mega-case pattern had its 110 mm direction along Y.
@@ -943,6 +953,8 @@ module p297g_logic_box() {
         "P2-97g measured perfboard exceeds the Z80 keep-out datum");
     assert(p297g_board_standoff-p297g_perf_bottom >= 1,
         "P2-97g perfboard bottom harness needs >=1 mm above the upper frame");
+    assert(p297g_lower_z+p297g_tray_t+p297g_mega_adapter_top <= p297g_upper_z,
+        "P2-100 Mega/IDC/ribbon stack collides with the upper tray datum");
     difference() {
         union() {
             p297_open_box(p297_logic_h,true,true);
@@ -973,8 +985,17 @@ module p297g_swept_box(c,size,dx=p297g_sweep_start_dx) {
 module p297g_lower_sweep_volume() {
     p297g_swept_box([0,0,p297g_lower_z+p297g_tray_t/2],
                     [p297g_lower_size[0],p297g_lower_size[1],p297g_tray_t]);
-    p297g_swept_box([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_adapter_top/2],
-                    [110,60,p297g_mega_adapter_top]);
+    // Actual stepped envelope: the case reaches the tray edge only at low Z;
+    // the adapter is narrower, and only the IDC/ribbon bend reaches 46.7 mm.
+    p297g_swept_box([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_case[2]/2],
+                    p297g_mega_case);
+    p297g_swept_box([0,-40,p297g_lower_z+p297g_tray_t
+                           +p297g_mega_board_stack_top/2],
+                    [102,54,p297g_mega_board_stack_top]);
+    p297g_swept_box([p297g_mega_idc_center[0],p297g_mega_idc_center[1],
+                     p297g_lower_z+p297g_tray_t+p297g_mega_board_stack_top
+                       +p297g_mega_idc_size[2]/2],
+                    p297g_mega_idc_size);
     p297g_swept_box([p297g_pi_center[0],p297g_pi_center[1],
                      p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2],
                     p297g_pi_case);
@@ -1001,8 +1022,14 @@ module p297g_upper_sweep_volume() {
 
 module p297g_lower_installed_envelope() {
     translate([0,0,p297g_lower_z]) p297g_mega_pi_tray();
-    translate([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_adapter_top/2])
-        cube([110,60,p297g_mega_adapter_top],center=true);
+    translate([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_case[2]/2])
+        cube(p297g_mega_case,center=true);
+    translate([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_board_stack_top/2])
+        cube([102,54,p297g_mega_board_stack_top],center=true);
+    translate([p297g_mega_idc_center[0],p297g_mega_idc_center[1],
+               p297g_lower_z+p297g_tray_t+p297g_mega_board_stack_top
+                 +p297g_mega_idc_size[2]/2])
+        cube(p297g_mega_idc_size,center=true);
     translate([p297g_pi_center[0],p297g_pi_center[1],
                p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2])
         cube(p297g_pi_case,center=true);
@@ -1015,9 +1042,16 @@ module p297g_logic_preview() {
         translate([0,0,p297g_lower_z]) p297g_mega_pi_tray();
     color([0.16,0.55,0.88])
         translate([0,0,p297g_upper_z]) p297g_perf_pcb_tray();
-    color([0.10,0.45,0.18,0.55])
-        translate([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_adapter_top/2])
-            cube([110,60,p297g_mega_adapter_top],center=true);
+    color([0.10,0.45,0.18,0.55]) {
+        translate([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_case[2]/2])
+            cube(p297g_mega_case,center=true);
+        translate([0,-40,p297g_lower_z+p297g_tray_t+p297g_mega_board_stack_top/2])
+            cube([102,54,p297g_mega_board_stack_top],center=true);
+        translate([p297g_mega_idc_center[0],p297g_mega_idc_center[1],
+                   p297g_lower_z+p297g_tray_t+p297g_mega_board_stack_top
+                     +p297g_mega_idc_size[2]/2])
+            cube(p297g_mega_idc_size,center=true);
+    }
     color([0.18,0.18,0.20,0.65])
         translate([p297g_pi_center[0],p297g_pi_center[1],
                    p297g_lower_z+p297g_tray_t+p297g_pi_case[2]/2])

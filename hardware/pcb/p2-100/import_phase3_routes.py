@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Import recorded Freerouting SES results into fabrication-capable boards.
-
-Only the main board has a valid routing session.  The Mega adapter is a
-placement-only NOT-FOR-FAB study until its IDC collision is resolved.
-"""
+"""Import the recorded Freerouting SES results for both P2-100 boards."""
 
 from pathlib import Path
 
@@ -25,6 +21,7 @@ def import_one(stem: str) -> None:
 
 def main() -> int:
     import_one("p2-100")
+    import_one("p2-100-mega-adapter")
     return 0
 
 

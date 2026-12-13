@@ -115,12 +115,29 @@ def make_pa_side_entry(ref: str, value: str, pins: int) -> pcbnew.FOOTPRINT:
         pad = pcbnew.PAD(fp)
         pad.SetNumber(str(index + 1))
         pad.SetPosition(vec(index * 2.0, 0))
-        pad.SetSize(vec(1.7, 1.7))
-        pad.SetDrillSize(vec(0.9, 0.9))
+        # JST drawing ePA-F, side-entry PCB layout: finished signal holes
+        # dia 0.7..0.8 mm on an exact 2.00-mm pitch.  A 1.6-mm land leaves a
+        # robust 0.4-mm annulus with the 0.8-mm finished drill.
+        pad.SetSize(vec(1.6, 1.6))
+        pad.SetDrillSize(vec(0.8, 0.8))
         pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
         pad.SetShape(pcbnew.PAD_SHAPE_RECT if index == 0 else pcbnew.PAD_SHAPE_CIRCLE)
         pad.SetLayerSet(pcbnew.PAD.PTHMask())
         fp.Add(pad)
+
+    # The moulded locating pegs are not electrical pins.  The official
+    # mounting-surface view locates dia-1.1 +0.1/0 holes 2.0 mm before pin 1
+    # and 1.5 mm after the last pin, both 2.1 mm behind the signal row.
+    for index, x in enumerate((-2.0, 2.0 * (pins - 1) + 1.5), start=1):
+        peg = pcbnew.PAD(fp)
+        peg.SetNumber("")
+        peg.SetPosition(vec(x, 2.1))
+        peg.SetSize(vec(1.2, 1.2))
+        peg.SetDrillSize(vec(1.2, 1.2))
+        peg.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
+        peg.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
+        peg.SetLayerSet(pcbnew.PAD.UnplatedHoleMask())
+        fp.Add(peg)
 
     body_x1, body_x2 = -2.0, 2.0 * (pins - 1) + 2.0
     for x1, y1, x2, y2 in (
@@ -231,14 +248,14 @@ def build_main() -> Path:
 
     placements: dict[str, tuple[float, float, float]] = {
         # Encoder bank, cable exits to -Y.
-        "J5": (22, 4, 0), "J6": (34, 4, 0), "J7": (48, 4, 0),
+        "J5": (20, 4, 0), "J6": (32, 4, 0), "J7": (46, 4, 0),
         "J8": (62, 4, 0), "J31": (72, 101, 0),
         # Sensor bank, cable exits to +Y.
         "J11": (22, 116, 180), "J12": (48, 116, 180),
-        "J13": (72, 116, 180),
+        "J13": (74, 116, 180),
         # Active motor/expansion bank, cable exits to +X.
-        "J21": (76, 7, 270), "J22": (76, 38, 270),
-        "J23": (76, 72, 270), "J30": (18, 101, 0),
+        "J21": (76, 12, 270), "J22": (76, 40, 270),
+        "J23": (76, 70, 270), "J30": (18, 101, 0),
         # User and explicit DNP reserves; side entry faces a tray opening.
         "J2": (52, 101, 0), "J24": (25, 92, 0), "J40": (24, 65, 0),
     }
@@ -368,11 +385,9 @@ def build_adapter() -> Path:
     board.GetDesignSettings().m_CopperEdgeClearance = mm(0.30)
 
     refs = {fp.GetReference(): fp for fp in board.GetFootprints()}
-    # The long right-angle IDC occupies the central corridor.  The four outer
-    # standard shield holes remain; the two central Mega-template holes (MH3,
-    # MH4) cannot coexist with the connector body and are deliberately omitted.
-    for ref in ("MH3", "MH4"):
-        board.Delete(refs.pop(ref))
+    # Keep every mechanical feature from the official Mega template.  The
+    # Phase-3b vertical IDC fits the low corridor between the lower shield
+    # headers and the central ICSP opening, so no mounting hole is sacrificed.
     rename = {"J1": "J106", "J2": "J102", "J3": "J107", "J4": "J101",
               "J5": "J108", "J6": "J103", "J7": "J104"}
     for old, new in rename.items():
@@ -433,11 +448,14 @@ def build_adapter() -> Path:
         33: "D46", 34: "D11", 35: "D42",
         **{pin: f"A{pin - 36}_RSV" for pin in range(36, 51)},
     }
-    idc = load_fp("Connector_IDC", "IDC-Header_2x25-1MP_P2.54mm_Latch_Horizontal")
+    idc = load_fp("Connector_IDC", "IDC-Header_2x25_P2.54mm_Vertical")
     set_reference_value(idc, "J1", "MAIN_RIBBON_2x25")
-    # Across the long Mega axis, in the only corridor between the lower and
-    # upper shield headers.  The body remains clear of the main ICSP opening.
-    place(idc, 4.0, 48.0, 90)
+    # Across the long Mega axis, above the central ICSP cut-out and below the
+    # A0..A15/POWER headers.  Phase-3b deliberately uses the low 9.1-mm
+    # shrouded box header without ejectors: the 17.4-mm ejector version breaks
+    # the conservative 52-mm tray stack.  The mating socket has strain relief;
+    # a tray clip/tie provides the separate mechanical retention.
+    place(idc, 10.0, 37.0, 90)
     for pad in idc.Pads():
         if pad.GetNumber().isdigit():
             pad.SetNet(nets[idc_pin_to_net[int(pad.GetNumber())]])
@@ -446,7 +464,7 @@ def build_adapter() -> Path:
     # A15 remains available locally as an explicit reserved probe pad.
     tp = load_fp("TestPoint", "TestPoint_THTPad_D1.5mm_Drill0.7mm")
     set_reference_value(tp, "TPA15", "A15_RSV_LOCAL")
-    place(tp, 90.0, 20.0)
+    place(tp, 75.0, 23.0)
     tp.Pads()[0].SetNet(nets["A15_RSV"])
     board.Add(tp)
 
@@ -473,9 +491,9 @@ def build_adapter() -> Path:
         for graphic in fp.GraphicalItems():
             if graphic.GetLayer() == pcbnew.F_SilkS:
                 graphic.SetLayer(pcbnew.F_Fab)
-    add_text(board, "P2-100 MEGA ADAPTER P3", 47, 15.0, 1.2)
-    add_text(board, "J1 PIN 1 / KEY", 4, 46, 0.85, 90)
-    add_text(board, "A15 LOCAL", 87, 17.0, 0.8, 90)
+    add_text(board, "P2-100 MEGA ADAPTER P3B", 47, 23.0, 1.1)
+    add_text(board, "J1 PIN 1 / KEY", 70, 43.5, 0.8)
+    add_text(board, "A15 LOCAL", 75, 20.5, 0.8)
     add_text(board, "USB-B  <-  -X", 16, 45, 0.85)
 
     output = HERE / "p2-100-mega-adapter.kicad_pcb"

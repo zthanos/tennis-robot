@@ -1,0 +1,16 @@
+PCB ref,Destination,PA circuits,Used conductors,Cut length mm,Opposite termination,Build instruction,Status
+J2,control panel: START / NC E-stop / LED,8,6,350,insulated 2.8 mm FASTON females (measure actual tabs first),1/2 START/GND; 3/4 NC E-stop/GND; 5/6 LED+/GND; 7/8 blank; clip to panel post,BUILD
+J5,LF FIT0403 encoder,4,4,1100,"genuine FIT0403 6-way JST-XH interface, positions 3..6",PA1->XH5 A; PA2->XH6 B; PA3->XH4 5V; PA4->XH3 GND; XH1/2 motor only,BUILD
+J6,LR FIT0403 encoder,5,4,600,"genuine FIT0403 6-way JST-XH interface, positions 3..6",PA1->XH5 A; PA2->XH6 B; PA3->XH4 5V; PA4->XH3 GND; PA5 blank,BUILD
+J7,RF FIT0403 encoder,6,4,1100,"genuine FIT0403 6-way JST-XH interface, positions 3..6",PA1->XH5 A; PA2->XH6 B; PA3->XH4 5V; PA4->XH3 GND; PA5/6 blank,BUILD
+J8,RR FIT0403 encoder,7,4,600,"genuine FIT0403 6-way JST-XH interface, positions 3..6",bench swap: PA1->XH6 B; PA2->XH5 A; PA3->XH4 5V; PA4->XH3 GND; rest blank,BUILD
+J11,GY-521 / MPU6050 on P2-77 rail mount,9,4,800,Molex KK-254 1x8 22-01-3087 + 08-50-0032 contacts,PA1 5V; PA2 GND; PA3 SCL; PA4 SDA; 5..9 blank; verify module labels,BUILD
+J12,AS5600 hinge module,10,5,900,Molex KK-254 1x7 22-01-3077 + 08-50-0032 contacts,PA1 DIR->GND; PA2 blank; PA3 VCC; PA4 GND; PA5 SCL; PA6 SDA; rest blank,BUILD
+J13,entry + exit IR break beams,11,10,1100,JST-XH 2-way emitter + 3-way receiver housings at each sensor bracket,1/2 entry emitter; 3/4/5 entry receiver 5V/GND/signal; 7/8 exit emitter; 9/10/6 exit receiver 5V/GND/signal; 11 blank,BUILD
+J21,BTS7960 #1 drive-left in power box,12,6,300,Molex KK-254 1x8 22-01-3087 + 08-50-0032 contacts,PA1 RPWM; 2 LPWM; 3 R_EN; 4 L_EN; 5 VCC; 6 GND; BTS R_IS/L_IS blank; printed clip/tie,BUILD
+J22,BTS7960 #2 drive-right in power box,13,6,300,Molex KK-254 1x8 22-01-3087 + 08-50-0032 contacts,PA1 RPWM; 2 LPWM; 3 R_EN; 4 L_EN; 5 VCC; 6 GND; remaining PA/BTS IS blank,BUILD
+J23,BTS7960 #3 tilt in power box,14,6,300,Molex KK-254 1x8 22-01-3087 + 08-50-0032 contacts,PA1 RPWM; 2 LPWM; 3 R_EN after limit; 4 L_EN after limit; 5 VCC; 6 GND; IS blank,BUILD
+J24,BTS7960 #4 reserve,16,0,0,none,header and harness DNP Rev1,DNP
+J30,future flywheel controller,15,8,900,device connector TBD after controller selection,prepare PA pigtail only; do not terminate opposite end,HOLD
+J31,regulated external 5V source,3,2,300,bootlace ferrules E0508 into converter screw terminals,PA1 regulated +5V; PA2 GND; PA3 blank; 22 AWG red/black; strain relief,BUILD
+J40,tilt limit/IS/encoder reserve,10,0,0,none,header and harness DNP Rev1,DNP
