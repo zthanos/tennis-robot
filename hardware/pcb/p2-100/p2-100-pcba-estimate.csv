@@ -1,0 +1,3 @@
+Quantity,Setup USD,Stencil USD,Extended feeder USD,SMT placement USD,Parts USD,PCBA subtotal USD,Subtotal plus 24% VAT USD,Worst case if 4 verify lines are Extended USD,Worst case plus 24% VAT USD
+2,8.18,1.53,15.35,0.38,2.72,28.16,34.92,40.44,50.15
+5,8.18,1.53,15.35,0.94,6.80,32.81,40.68,45.09,55.91
