@@ -176,6 +176,24 @@ Motion control board + safety chain + drive mechanics. Σύνολο: `€56.20` 
 > **Επιπτώσεις (μόνο καταγραφή):** ο βραχίονας P2-99e σχεδιάστηκε για τις 2×M4 της S2 → νέα πλάκα για τη Lite
 > μετά την παραλαβή (ζύγιση + σημεία στήριξης)· στο sim μικρή αλλαγή `camera_link` και βάθος 640×480.
 
+## Παραγγελία JLCPCB — 2026-12-15 (P2-100 PCB)
+
+Αριθμός παραγγελίας **W2026121515355474** (PCB/PCBA), υποβλήθηκε 2026-12-15 09:35 με **Review Before Payment**.
+
+| # | Part | Ποσότητα | Σύνολο | Σημείωση |
+|---:|---|---:|---:|---|
+| J1 | P2-100 κύρια πλακέτα 80×120, 2 layers, 1,6 mm, Green, LeadFree HASL (Y2-12866021A) | 5 | $10,00 | Gerber `hardware/pcb/p2-100/p2-100-main-gerbers-drill.zip` |
+| J2 | Economic PCBA top side για τις 2 από τις 5 κύριες (SMD: R/C/F/LED· D101–D112 ESD DNP) | 2 | $22,15 | BOM/CPL `p2-100-jlc-bom.csv` / `p2-100-jlc-cpl.csv`· Confirm Parts Placement: Yes |
+| J3 | P2-100 Mega adapter 101,6×53,34, 2 layers, 1,6 mm, Green, LeadFree HASL (Y3-12866021A), χωρίς assembly | 5 | $5,20 | Gerber `p2-100-mega-adapter-gerbers-drill.zip` |
+| | DHL Express **DDP** (4–5 εργάσιμες) | | $26,88 | + $28,87 δασμοί/ΦΠΑ + $8,27 disbursement fee· τίποτα στην πόρτα |
+| | **Σύνολο** | | **$101,37** | πριν από το κουπόνι PCBA $9 στην πληρωμή |
+
+> **Fit gate:** πρότυπο 1:1 του adapter τυπωμένο σε 3D (`hardware/pcb/p2-100/fit-template/`) ελέγχθηκε πάνω στο
+> πραγματικό Mega 2560 R3 στις 2026-12-15: τρύπες στήριξης, σειρές headers και τα δύο ανοίγματα ICSP ταιριάζουν.
+> **Εκκρεμεί:** έγκριση DFM/θέσεων εξαρτημάτων (έλεγχος πολικότητας C2 και D10) και πληρωμή.
+> Κονέκτορες/harness: Mouser `p2-100-mouser-import.csv` (~€94 με ΦΠΑ, DDP)· `PAP-15V-S` (J30) αναβάλλεται για τον
+> Ιανουάριο μαζί με τα υλικά flywheel.
+
 ## Parts To Order
 
 ### P2-93h — PARKED, επιβεβαιωμένες επιλογές μόνο — **δεν παραγγέλνεται τίποτα**
