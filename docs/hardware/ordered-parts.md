@@ -194,6 +194,33 @@ Motion control board + safety chain + drive mechanics. Σύνολο: `€56.20` 
 > Κονέκτορες/harness: Mouser `p2-100-mouser-import.csv` (~€94 με ΦΠΑ, DDP)· `PAP-15V-S` (J30) αναβάλλεται για τον
 > Ιανουάριο μαζί με τα υλικά flywheel.
 
+## Παραγγελία Mouser — 2026-12-15 (P2-100 κονέκτορες / harness)
+
+Αριθμός παραγγελίας **41438800**. 41 γραμμές από `hardware/pcb/p2-100/p2-100-mouser-import.csv`
+(αναλυτικά: `p2-100-mouser-cart.csv`, αναφορά `docs/hardware/p2-100f-mouser-cart-el.md`).
+Merchandise **€75,78** χωρίς ΦΠΑ (~€94 με ΦΠΑ 24%), FedEx International Priority δωρεάν, **DDP**.
+
+- Περιεχόμενο: JST PA headers S03B–S15B ×2, PAP-03…14V-S ×2, 70× pre-crimp `APAPA22K203`, Würth IDC
+  `61205022121` ×3 / `61205021621` ×3 / `61205023021` ×5, Molex KK 8/7-pos + 60 contacts, JST XH 6/3/2-pos
+  housings/headers + 100 contacts, jumper 1×3 + shunt.
+- **Backorders κατά την παραγγελία:** `S14B-PASK-2` (J23 tilt), `PAP-07V-S` (J8 RR encoder), `PAP-08V-S`
+  (J2 κουμπιά), `PAP-11V-S` (J13 IR). Μόνο τα PAP-07/08 χρειάζονται για το drive test.
+- **Δεν περιλαμβάνεται:** `PAP-15V-S` (J30 FLYWHEEL_EXP) — Ιανουάριος με τα υλικά flywheel.
+
+## Παραγγελία Amazon.de — 2026-12-15 (P2-100 εργαλεία / generic)
+
+Αριθμός παραγγελίας **305-1853287-1564354**. Σύνολο ~€91,27 με ΦΠΑ.
+
+| # | Part | Ποσότητα | Τιμή | Παράδοση | Χρήση |
+|---:|---|---:|---:|---|---|
+| A1 | Oderra θερμοσυστελλόμενο 3:1, 400 τεμ., 7 μεγέθη | 1 | 16,05 € | 18/12 | splices harness |
+| A2 | Kitnelw 128 stackable female headers 2,54 mm (4…40 pin), πόδι 11 mm | 1 | 11,25 € | 21/12 | Mega adapter J101–J103, J106–J108 (5×8 + 1×10) |
+| A3 | Paradisetronic stackable 2×20 (συσκευασία 2), πόδι ~12 mm | 1 | 6,24 € | 7/1 | κόβεται σε **2×18** για J104 (D22–D53)· μέτρηση ποδιού στην παραλαβή |
+| A4 | QUARKZMAN IDC ribbon 50 pin, 1,27 mm, A-type, 30 cm | 2 | 19,76 € + 6,73 € μεταφορικά | 7/1 | J1↔J1 (adapter ↔ κύρια) + εφεδρικό |
+| A5 | Someline crimping pliers 0,05–0,5 mm², ratchet, σετ XH/Dupont | 1 | 31,24 € | 22/12 | crimp KK-254 / JST XH / Dupont |
+
+> Πριν από κόλληση: στεγνή δοκιμή adapter πάνω στο Mega (οριζόντιος, ≥1 mm από USB-B, ICSP ελεύθερα).
+
 ## Parts To Order
 
 ### P2-93h — PARKED, επιβεβαιωμένες επιλογές μόνο — **δεν παραγγέλνεται τίποτα**
