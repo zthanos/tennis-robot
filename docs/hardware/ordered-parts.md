@@ -190,7 +190,13 @@ Motion control board + safety chain + drive mechanics. Σύνολο: `€56.20` 
 
 > **Fit gate:** πρότυπο 1:1 του adapter τυπωμένο σε 3D (`hardware/pcb/p2-100/fit-template/`) ελέγχθηκε πάνω στο
 > πραγματικό Mega 2560 R3 στις 2026-12-15: τρύπες στήριξης, σειρές headers και τα δύο ανοίγματα ICSP ταιριάζουν.
-> **Εκκρεμεί:** έγκριση DFM/θέσεων εξαρτημάτων (έλεγχος πολικότητας C2 και D10) και πληρωμή.
+> **Review 2026-12-15:** και τα τρία αντικείμενα Approved· BOM 10/10 σωστό, κανένα unselected part.
+> Placement: **C2 σωστός** (+ κάτω = pad 1 LOGIC_5V_IN). **D10 ανάποδα** στο corrected placement της JLC
+> (άνοδος πάνω = pad 2 GND). Αιτία: το D10 χρησιμοποιεί το γενικό σύμβολο `P2100:Passive2`, pad 1 = PWR_LED_A
+> (άνοδος μέσω R130) ενώ στο footprint `LED_0805_2012Metric` το pad 1 είναι κάθοδος. Ζητήθηκε μέσω
+> **Assembly remark** (status Added) περιστροφή D10 κατά 180° και νέα εικόνα πριν από το Confirm Parts Placement.
+> Συνέπεια αν μείνει: απλώς δεν ανάβει το LED 5V (2,2 kΩ), επισκευή με το χέρι.
+> **Για Rev 2:** σύμβολο LED με A/K και έλεγχος πολικότητας όλων των πολωμένων εξαρτημάτων απέναντι στο footprint.
 > Κονέκτορες/harness: Mouser `p2-100-mouser-import.csv` (~€94 με ΦΠΑ, DDP)· `PAP-15V-S` (J30) αναβάλλεται για τον
 > Ιανουάριο μαζί με τα υλικά flywheel.
 
