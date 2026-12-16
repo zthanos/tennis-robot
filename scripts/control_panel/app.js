@@ -4,7 +4,8 @@
       survey: ["Survey Workspace", "Run Map Court with the native live survey map, camera feed, survey metrics, and boundary status in one operational view."],
       collection: ["Collection Workspace", "Run collection with the court map and half-court mapping grid visible together."],
       throwing: ["Throwing Mode", "Position the robot, raise the basket, prepare the flywheels, and run a controlled training session."],
-      sensors: ["Diagnostics", "Inspect raw sensor feeds and lower-level debug data without mixing them into the mission workspaces."],
+      diagnostics: ["Diagnostics", "Open bench tools and inspect which host services and TCP ports are available."],
+      sensors: ["Sensors", "Inspect raw sensor feeds and lower-level debug data without mixing them into the mission workspaces."],
       telemetry: ["Telemetry", "Inspect live robot pose, detection, command output, survey data, and raw status."],
       stats: ["Command Stats", "Review per-mode command counts and recent command usage."],
       history: ["History", "Audit the local command stream written by this console and controller startup."],
@@ -14,6 +15,7 @@
     };
     let diagnostics = { command: {}, robot: {}, history: [], stats: {} };
     let sensors = {};
+    let systemDiagnostics = { links: [], services: [] };
     let _refreshInFlight = false;
     const SENSOR_VIEWS = new Set(["survey", "collection", "sensors"]);
     let _lastCollectionEvents = [];
@@ -384,6 +386,109 @@
     }
     document.querySelectorAll("nav button").forEach(btn => btn.addEventListener("click", () => setView(btn.dataset.view)));
 
+    function diagnosticUrl(link) {
+      const url = new URL(window.location.href);
+      url.pathname = link.path || "/";
+      url.search = "";
+      url.hash = "";
+      url.port = String(link.port);
+      return url.toString();
+    }
+    function renderSystemDiagnostics() {
+      const linksTarget = document.getElementById("diagnosticLinks");
+      if (linksTarget) {
+        linksTarget.innerHTML = (systemDiagnostics.links || []).map(link => {
+          if (link.same_origin && link.view) {
+            return `<button type="button" class="diagnostic-link" data-console-view="${escapeHtml(link.view)}"><strong>${escapeHtml(link.label)}</strong><span>this console</span></button>`;
+          }
+          const href = diagnosticUrl(link);
+          return `<a class="diagnostic-link" href="${escapeHtml(href)}"><strong>${escapeHtml(link.label)}</strong><span>${escapeHtml(window.location.hostname)}:${Number(link.port)}</span></a>`;
+        }).join("") || `<div class="diagnostic-empty">No diagnostic links configured.</div>`;
+        linksTarget.querySelectorAll("[data-console-view]").forEach(button => {
+          button.addEventListener("click", () => setView(button.dataset.consoleView));
+        });
+      }
+      const servicesTarget = document.getElementById("diagnosticServices");
+      if (servicesTarget) {
+        servicesTarget.innerHTML = (systemDiagnostics.services || []).map(service => {
+          const running = !!service.active && (service.port == null || !!service.port_listening);
+          const manual = !service.active && !!service.port_listening;
+          const state = service.state || (manual ? "RUNNING (manual)" : !service.installed ? "NOT INSTALLED" : running ? "RUNNING" : service.active ? "PORT CLOSED" : "STOPPED");
+          const stateClass = running || manual ? "service-ok" : "service-off";
+          return `<div class="service-row">
+            <span class="service-state ${stateClass}">${state}</span>
+            <div><strong>${escapeHtml(service.label)}${service.legacy ? " · legacy" : ""}</strong><small>${escapeHtml(service.unit)}${service.port == null ? "" : ` · port ${Number(service.port)}`} · ${escapeHtml(service.active_state)}/${escapeHtml(service.sub_state)}</small></div>
+          </div>`;
+        }).join("") || `<div class="diagnostic-empty">No monitored services.</div>`;
+      }
+      const ownerTarget = document.getElementById("megaSerialOwnership");
+      if (ownerTarget) {
+        const serial = systemDiagnostics.mega_serial || {};
+        ownerTarget.textContent = `${serial.device || "/dev/ttyACM0"}: ${serial.state || "UNKNOWN"} · owners ${serial.owner_count ?? "?"}${(serial.owners || []).map(owner => ` · PID ${owner.pid}: ${owner.command}`).join("")}`;
+      }
+      renderSensorServiceControl();
+    }
+    let sensorServicePending = false;
+    function renderSensorServiceControl() {
+      const state = document.getElementById("sensorServiceState");
+      const detail = document.getElementById("sensorServiceDetail");
+      const button = document.getElementById("sensorServiceToggle");
+      if (!state || !detail || !button) return;
+      const service = (systemDiagnostics.services || []).find(item => item.id === "sensors");
+      if (!service || !service.installed) {
+        state.textContent = "NOT INSTALLED";
+        state.className = "service-state service-off";
+        detail.textContent = "tennis-robot-sensors.service is unavailable";
+        button.disabled = true;
+        return;
+      }
+      state.textContent = service.active ? "RUNNING" : "STOPPED";
+      state.className = `service-state ${service.active ? "service-ok" : "service-off"}`;
+      detail.textContent = `${service.unit} · ${service.active_state}/${service.sub_state} · boot: ${service.unit_file_state}`;
+      if (sensorServicePending) return;
+      button.textContent = service.active ? "Stop sensors" : "Start sensors";
+      button.dataset.action = service.active ? "stop" : "start";
+      button.disabled = false;
+    }
+    async function controlSensorService() {
+      const button = document.getElementById("sensorServiceToggle");
+      if (!button || button.disabled) return;
+      const action = button.dataset.action;
+      sensorServicePending = true;
+      button.disabled = true;
+      button.textContent = action === "start" ? "Starting…" : "Stopping…";
+      try {
+        const response = await fetch("/api/sensors/service", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action }),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.message || "systemctl failed");
+        sensorServicePending = false;
+        await refreshSystemDiagnostics();
+      } catch (error) {
+        sensorServicePending = false;
+        const detail = document.getElementById("sensorServiceDetail");
+        if (detail) detail.textContent = `Start/Stop failed: ${error.message}`;
+        button.disabled = false;
+      }
+    }
+    document.addEventListener("click", event => {
+      if (event.target?.id === "sensorServiceToggle") controlSensorService();
+    });
+    async function refreshSystemDiagnostics() {
+      try {
+        const response = await fetch("/api/system-diagnostics", { cache: "no-store" });
+        systemDiagnostics = await response.json();
+        renderSystemDiagnostics();
+      } catch (_) {
+        const target = document.getElementById("diagnosticServices");
+        if (target) target.innerHTML = `<div class="diagnostic-empty service-off">SERVICE STATUS UNAVAILABLE</div>`;
+      }
+    }
+    VIEW_INIT.diagnostics = refreshSystemDiagnostics;
+
     let _wcInterval = null;
     let _wcRequestInFlight = false;
     let _wcVisibleFrameId = "wcFrame";
@@ -712,6 +817,7 @@
           const sensorResponse = await fetch("/api/sensors", { cache: "no-store" });
           sensors = await sensorResponse.json();
         }
+        if (activeView === "diagnostics" || activeView === "sensors") await refreshSystemDiagnostics();
         render();
       } catch (err) {
         // Transient fetch failures — a fetch aborted by navigation, or the
@@ -2036,7 +2142,7 @@
         frames.forEach(image => image.classList.remove("active"));
         target.dataset.activeFrame = "-1";
         placeholder.hidden = false;
-        placeholder.textContent = "not available";
+        placeholder.textContent = sensor?.error || "ΔΕΝ ΣΥΝΔΕΘΗΚΕ — δεν υπάρχουν δεδομένα";
         return;
       }
       const activeIndex = Number(target.dataset.activeFrame || -1);
@@ -2187,10 +2293,63 @@
       }
     }
     function renderSensors() {
-      renderSensor("sensorsCameraView", sensors.front_camera);
-      renderSensor("sensorsDepthView", sensors.front_depth);
-      renderLidarSensorFull("lidarScanView", sensors.front_lidar, sensors.lidar_candidates || []);
+      const physicalSource = sensors.source === "physical";
+      const rejectedSource = sensors.source || "unknown";
+      const rejected = label => ({
+        connected: false,
+        state: "disconnected",
+        source: rejectedSource,
+        error: `ΔΕΝ ΣΥΝΔΕΘΗΚΕ — ${label}: απορρίφθηκε πηγή ${rejectedSource} (απαιτείται physical)`,
+      });
+      const rgb = physicalSource
+        ? browserSensorLiveness(sensors.front_camera, "OAK-D RGB")
+        : rejected("OAK-D RGB");
+      const depth = physicalSource
+        ? browserSensorLiveness(sensors.front_depth, "OAK-D depth")
+        : rejected("OAK-D depth");
+      const lidar = physicalSource ? sensors.front_lidar : rejected("RPLIDAR C1");
+      renderSensor("sensorsCameraView", rgb);
+      renderSensor("sensorsDepthView", depth);
+      renderCameraSensorMeta("sensorsCameraMeta", "rgbLiveBadge", rgb);
+      renderCameraSensorMeta("sensorsDepthMeta", "depthLiveBadge", depth);
+      renderLidarSensorFull("lidarScanView", lidar, physicalSource ? (sensors.lidar_candidates || []) : []);
       renderIrIntake(sensors.ir_intake);
+    }
+    function browserSensorLiveness(sensor, label, staleAfterS = 2.5) {
+      if (!sensor) return sensor;
+      const receivedAt = Number(sensor.last_message_at_s);
+      if (!Number.isFinite(receivedAt)) return sensor;
+      const age = Math.max(0, Date.now() / 1000 - receivedAt);
+      if (age <= staleAfterS) return { ...sensor, last_message_age_s: age };
+      const stale = { ...sensor, connected: false, state: "disconnected", last_message_age_s: age };
+      delete stale.data_url;
+      stale.error = `ΔΕΝ ΣΥΝΔΕΘΗΚΕ — ${label}: τελευταίο frame πριν από ${age.toFixed(1)}s`;
+      return stale;
+    }
+    function renderCameraSensorMeta(metaId, badgeId, sensor) {
+      const meta = document.getElementById(metaId);
+      const badge = document.getElementById(badgeId);
+      const connected = sensor?.connected === true && sensor?.state === "live";
+      if (badge) {
+        badge.textContent = connected ? "LIVE" : "ΔΕΝ ΣΥΝΔΕΘΗΚΕ";
+        badge.style.color = connected ? "#2fd08f" : "#ff6b5f";
+        badge.style.background = connected ? "rgba(47,208,143,0.14)" : "rgba(255,107,95,0.14)";
+      }
+      if (!meta) return;
+      if (!connected) {
+        meta.innerHTML = `<div style="grid-column:1/-1;color:var(--danger);">${escapeHtml(sensor?.error || "ΔΕΝ ΣΥΝΔΕΘΗΚΕ — άγνωστη αιτία")}</div>`;
+        return;
+      }
+      const nativeSize = Number.isFinite(sensor.native_width) && Number.isFinite(sensor.native_height)
+        ? `${sensor.native_width}×${sensor.native_height}` : "—";
+      meta.innerHTML = [
+        ["rate", `${fmt(sensor.frame_rate_hz, " Hz")}`],
+        ["resolution", nativeSize],
+        ["encoding", sensor.encoding || "—"],
+        ["frame", sensor.frame_id || "—"],
+        ["source", sensor.source || "—"],
+        ["age", fmt(sensor.last_message_age_s, "s")],
+      ].map(([label, value]) => `<div>${escapeHtml(label)}<strong>${escapeHtml(value)}</strong></div>`).join("");
     }
     function renderIrIntake(ir) {
       const threshold = ir?.threshold ?? 500;
@@ -2233,14 +2392,18 @@
       const summary = window.LidarView.derive(sensor, Date.now());
       const badge = document.getElementById("lidarLiveBadge");
       if (badge) {
-        badge.textContent = summary.state.toUpperCase();
-        badge.style.color = summary.state === "live" ? "#2fd08f" : (summary.state === "stale" ? "#ffbd5a" : "var(--muted)");
-        badge.style.background = summary.state === "live" ? "rgba(47,208,143,0.14)" : (summary.state === "stale" ? "rgba(255,189,90,0.14)" : "rgba(255,255,255,0.06)");
+        badge.textContent = summary.state === "live" && sensor?.connected ? "LIVE" : "ΔΕΝ ΣΥΝΔΕΘΗΚΕ";
+        badge.style.color = summary.state === "live" && sensor?.connected ? "#2fd08f" : "#ff6b5f";
+        badge.style.background = summary.state === "live" && sensor?.connected ? "rgba(47,208,143,0.14)" : "rgba(255,107,95,0.14)";
       }
-      if (!ranges.length) {
+      if (!ranges.length || sensor?.connected === false || summary.state !== "live") {
         target.className = "sensor-empty";
         target.style.cssText = "background:#090d12;border:1px solid var(--line);border-radius:8px;min-height:200px;";
-        target.textContent = "waiting for LiDAR scan";
+        target.textContent = sensor?.error || (summary.state === "stale"
+          ? `ΔΕΝ ΣΥΝΔΕΘΗΚΕ — RPLIDAR C1: τελευταία σάρωση πριν από ${Number(summary.age_s).toFixed(1)}s`
+          : "ΔΕΝ ΣΥΝΔΕΘΗΚΕ — δεν ελήφθη σάρωση LiDAR");
+        const metaEl = document.getElementById("lidarScanMeta");
+        if (metaEl) metaEl.innerHTML = `<div style="grid-column:1/-1;color:var(--danger);">${escapeHtml(target.textContent)}</div>`;
         return;
       }
       const canvasId = "lidarFullCanvas";

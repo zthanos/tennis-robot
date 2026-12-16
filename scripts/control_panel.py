@@ -29,6 +29,8 @@ from tennis_robot.console.path_service import PathService  # noqa: E402
 from tennis_robot.console.ros_service import RosService  # noqa: E402
 from tennis_robot.console.server import ConsoleServer  # noqa: E402
 from tennis_robot.console.survey_service import SurveyService  # noqa: E402
+from tennis_robot.console.system_diagnostics_service import SystemDiagnosticsService  # noqa: E402
+from tennis_robot.console.sensor_service import SensorService  # noqa: E402
 from tennis_robot.console.throwing_service import ThrowingService  # noqa: E402
 
 
@@ -59,6 +61,8 @@ def build_app(config: ConsoleConfig, args: argparse.Namespace) -> ConsoleApp:
         camera=camera,
         db=DatabaseService(db),
         throwing=throwing,
+        system_diagnostics=SystemDiagnosticsService(),
+        sensor_service=SensorService(),
     )
 
 

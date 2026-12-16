@@ -1,0 +1,21 @@
+<div class="grid two">
+  <div class="panel diagnostics-panel">
+    <h3>Diagnostic pages</h3>
+    <p class="diagnostics-note">Οι διευθύνσεις δημιουργούνται από το hostname με το οποίο άνοιξες αυτή την κονσόλα.</p>
+    <div id="diagnosticLinks" class="diagnostic-links">
+      <div class="diagnostic-empty">Loading links…</div>
+    </div>
+  </div>
+  <div class="panel diagnostics-panel">
+    <h3>Services and ports</h3>
+    <div id="diagnosticServices" class="service-list">
+      <div class="diagnostic-empty">Reading systemd…</div>
+    </div>
+  </div>
+</div>
+<div class="panel diagnostics-panel diagnostics-safety">
+  <h3>Bench safety</h3>
+  <div id="megaSerialOwnership">Reading Mega serial ownership…</div>
+  <p>Το intake bench είναι legacy. Μόνο ένα panel επιτρέπεται να κρατά το /dev/ttyACM0· τα panels χρησιμοποιούν exclusive serial access.</p>
+  <p>Η σελίδα είναι μόνο για ανάγνωση: δεν ανοίγει serial συσκευές και δεν ξεκινά ή σταματά υπηρεσίες.</p>
+</div>

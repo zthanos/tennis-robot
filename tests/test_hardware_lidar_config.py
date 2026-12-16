@@ -77,6 +77,7 @@ def test_minimal_hardware_launch_has_scan_snapshot_and_bench_tf_contract() -> No
     assert '"--child-frame-id", "lidar_link"' in source
     assert '"publish_temporary_bench_tf"' in source
     assert 'executable="sensor_snapshot_node"' in source
+    assert 'DeclareLaunchArgument(\n                "start_sensor_snapshot"' in source
 
 
 def test_combined_real_sensor_launch_reuses_stable_lidar_config() -> None:
@@ -89,3 +90,26 @@ def test_combined_real_sensor_launch_reuses_stable_lidar_config() -> None:
     assert '"/config/hardware_lidar.yaml"' in source
     assert '"use_sim_time": False' in source
     assert "/dev/ttyUSB0" not in source
+    assert '"/config/hardware_oak_d_lite.yaml"' in source
+    assert 'executable="physical_sensor_adapter_node"' in source
+    assert 'SetEnvironmentVariable("SENSOR_SNAPSHOT_SOURCE", "physical")' in source
+    assert 'SetEnvironmentVariable("ROBOT_SENSOR_FILE", sensor_file)' in source
+    assert 'condition=IfCondition(LaunchConfiguration("start_sensor_snapshot"))' in source
+
+
+def test_oak_hardware_profile_matches_sensor_contract() -> None:
+    config = yaml.safe_load(
+        (ROOT / "ros2_ws/src/tennis_robot/config/hardware_oak_d_lite.yaml").read_text()
+    )["oak"]["ros__parameters"]
+
+    assert config["use_sim_time"] is False
+    assert config["camera"]["i_pipeline_type"] == "RGBD"
+    assert config["camera"]["i_nn_type"] == "none"
+    assert config["camera"]["i_usb_speed"] == "SUPER"
+    assert config["rgb"]["i_output_isp"] is False
+    assert config["rgb"]["i_color_order"] == "RGB"
+    assert (config["rgb"]["i_width"], config["rgb"]["i_height"]) == (640, 480)
+    assert config["rgb"]["i_fps"] == 31.25
+    assert (config["stereo"]["i_width"], config["stereo"]["i_height"]) == (640, 480)
+    assert config["left"]["i_fps"] == config["right"]["i_fps"] == 31.25
+    assert config["stereo"]["i_align_depth"] is True

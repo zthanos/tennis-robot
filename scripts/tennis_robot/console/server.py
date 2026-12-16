@@ -73,6 +73,7 @@ class ControlPanelHandler(BaseHTTPRequestHandler):
         "/api/sensors": "sensors",
         "/api/history": "history",
         "/api/diagnostics": "build_diagnostics",
+        "/api/system-diagnostics": "system_diagnostics",
         "/api/path": "path_points",
         "/api/webcam/frame": "webcam_frame",
         "/api/vendors": "vendors",
@@ -84,6 +85,7 @@ class ControlPanelHandler(BaseHTTPRequestHandler):
     # Quiet access-log paths (polled frequently by the UI).
     _QUIET_PATHS = {
         "/api/status", "/api/robot-status", "/api/sensors", "/api/diagnostics",
+        "/api/system-diagnostics",
         "/api/webcam/frame", "/api/vendors", "/api/surveys", "/api/survey-archive",
         "/favicon.ico",
     }
@@ -144,6 +146,16 @@ class ControlPanelHandler(BaseHTTPRequestHandler):
             if not isinstance(data, dict):
                 return
             self._send_json(self.app.collector_control(str(data.get("action", ""))))
+            return
+        if path == "/api/sensors/service":
+            data = self._read_json_body()
+            if not isinstance(data, dict):
+                return
+            result = self.app.sensor_service_control(str(data.get("action", "")))
+            self._send_json(
+                result,
+                status=HTTPStatus.OK if result.get("ok") else HTTPStatus.BAD_GATEWAY,
+            )
             return
         if path == "/api/throwing":
             data = self._read_json_body()

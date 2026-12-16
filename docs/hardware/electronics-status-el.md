@@ -1,6 +1,6 @@
 # Tennis robot — Ηλεκτρονικά: κατάσταση δοκιμών (bench bring-up, χωρίς μοτέρ)
 
-Τελευταία ενημέρωση: 2026-12-12 · branch `codex/shared-flywheel-intake-launcher`.
+Τελευταία ενημέρωση: 2026-12-16 · branch `codex/shared-flywheel-intake-launcher`.
 Ενημερώνεται μετά από κάθε συνεδρία πάγκου. Διαδικασία σταδίων 0/A/B/Γ:
 [bench-bringup-no-motors-el.md](bench-bringup-no-motors-el.md). Καλωδίωση:
 [drive-test-wiring-el.md](drive-test-wiring-el.md).
@@ -22,8 +22,33 @@
   arduino-cli upload -p /dev/ttyACM0 --fqbn arduino:avr:mega arduino/motion/drive_test_mega
   ```
 
-- Τροφοδοτικό Pi: δεν δίνει 5 A → περιορισμός περιφερειακών· πριν από OAK-D/LiDAR
-  χρειάζεται τροφοδοτικό 27 W.
+- Τροφοδοτικό Pi: αντικαταστάθηκε κατά το P2-104, όπως και το καλώδιο OAK-D.
+  OAK-D και C1 δοκιμάστηκαν μαζί απευθείας στο Pi στον πάγκο, με OAK-D
+  σε USB3 `SUPER` / 5000M. Η ονομαστική ισχύς του νέου τροφοδοτικού δεν
+  καταγράφηκε· η προηγούμενη εκκρεμότητα δεν αποτελεί πλέον blocker των
+  συγκεκριμένων bench δοκιμών.
+
+## P2-104 — Κονσόλα / αισθητήρες
+
+- `tennis-robot-console.service`: **enabled στο boot**, θύρα **8081**.
+- `tennis-robot-sensors.service`: installed, **disabled στο boot**· Start/Stop
+  από τη σελίδα Sensors με polkit μόνο για αυτή την υπηρεσία και τον `thanos`.
+  Οι αισθητήρες μένουν σταματημένοι μετά τις δοκιμές.
+- Πλήρες launch 60 s: C1 **10,01 Hz / 720 σημεία**, RGB **29,93 Hz**,
+  depth **30,59 Hz**, RGB/depth **640×480**. CPU συνολικά **35,90%** με
+  snapshot, **23,59%** χωρίς. Ελάχιστα: **9,78 / 28,70 / 29,69 Hz**.
+- UDP-only Fast DDS στην sensor service: αποφεύγει την εξάρτηση από shared
+  memory που επηρεάζεται από το logind `RemoveIPC` μετά από SSH logout.
+- Mega: αποσυνδεδεμένο στην τελική απογραφή. Ένας μόνο serial owner όταν
+  συνδεθεί· τα panels έχουν exclusive access και το intake bench είναι legacy.
+- Για αργότερα: αξιολόγηση **YOLO στο OAK-D / Myriad X** ώστε να μη
+  προστεθεί CPU inference στο Pi, όπου ο adapter ήδη χρησιμοποιεί ~60%
+  ενός πυρήνα. Το offload δεν αφαιρεί το κόστος του ίδιου του adapter.
+  Εφαρμογή/έλεγχος της **ίδιας scoped UDP διόρθωσης στον brain** όταν γίνει
+  υπηρεσία. Αυτές είναι εκκρεμότητες, όχι αλλαγές του παρόντος pipeline.
+
+Μεθοδολογία, CPU ανά process και έλεγχοι:
+[p2-104-pi-console-sensors-el.md](p2-104-pi-console-sensors-el.md).
 
 ## Pinout (Mega)
 

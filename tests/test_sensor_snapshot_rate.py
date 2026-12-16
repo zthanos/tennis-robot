@@ -14,6 +14,28 @@ sys.path.insert(
 from tennis_robot import sensor_snapshot_node as snapshot
 
 
+def test_physical_rgb_preview_does_not_overlay_persisted_simulator_status(monkeypatch):
+    import numpy as np
+
+    overlays = []
+    state = SimpleNamespace(
+        _camera=None,
+        _camera_metadata=snapshot.FrameMetadataTracker(),
+        _preview_processing_due=lambda stream: True,
+        _decode_color_image=lambda msg: np.zeros((1, 2, 3), dtype=np.uint8),
+        _draw_recognition_overlay=lambda frame: overlays.append(True),
+        _jpeg_data_url=lambda frame: "data:image/jpeg;base64,test",
+    )
+    message = SimpleNamespace(
+        header=SimpleNamespace(stamp=SimpleNamespace(sec=1, nanosec=0), frame_id="camera_link"),
+        encoding="rgb8", width=2, height=1,
+    )
+    monkeypatch.setattr(snapshot, "SENSOR_SOURCE", "physical")
+    snapshot.SensorSnapshotNode._on_image(state, message)
+    assert overlays == []
+    assert state._camera["data_url"] == "data:image/jpeg;base64,test"
+
+
 def test_preview_processing_is_rate_limited_per_stream(monkeypatch):
     state = SimpleNamespace(
         _last_preview_process_s={

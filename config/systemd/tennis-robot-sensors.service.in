@@ -1,0 +1,21 @@
+[Unit]
+Description=Tennis Robot physical OAK-D and RPLIDAR sensor drivers
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@USER@
+Group=@GROUP@
+WorkingDirectory=@ROOT@
+Environment=TENNIS_ROBOT_ROOT=@ROOT@
+ExecStart=/bin/bash @ROOT@/scripts/run_pi_sensors.sh
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillSignal=SIGINT
+KillMode=mixed
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
