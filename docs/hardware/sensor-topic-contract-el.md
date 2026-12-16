@@ -16,6 +16,21 @@
 | `/odom` | `nav_msgs/Odometry` | `odom`→`base_link` | `diff_drive_controller` | `diff_drive_controller` |
 | `/ir/readings` | `tennis_robot_msgs/IrReadings` | `base_link` | `gazebo_extras_node` (από `/gz/ir_*`) | IR GPIO node |
 
+### Camera stream profile
+
+Το κοινό sim/real profile της OAK-D-Lite FF είναι:
+
+| Stream | Resolution | Nominal rate | Encoding |
+| --- | --- | --- | --- |
+| RGB `/camera/image_raw` | **640×480** | **31.25 Hz** | `rgb8` |
+| aligned depth `/camera/depth` | **640×480** | **31.25 Hz** | `32FC1`, metres |
+
+Οι τιμές αυτές είναι το production contract και ταυτίζονται με το
+`sensor_update_rate` και τα image sizes του `oak_d.urdf.xacro`. Αναλύσεις probe
+όπως 640×360 RGB ή 320×200 depth δεν επιτρέπονται στο hardware launch. Ο ρυθμός
+που εμφανίζει η κονσόλα είναι ο πραγματικά μετρημένος ρυθμός παραλαβής και
+μπορεί να είναι χαμηλότερος από το nominal profile.
+
 Σημ.: το `/odom` πλέον δεν έρχεται από το Gazebo αλλά native από το
 `diff_drive_controller`, ίδιο σε sim και real.
 

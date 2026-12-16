@@ -1,0 +1,38 @@
+oak:
+  ros__parameters:
+    use_sim_time: false
+    camera:
+      i_pipeline_type: RGBD
+      i_nn_type: none
+      i_enable_imu: false
+      i_enable_ir: false
+      i_enable_sync: true
+      i_usb_speed: SUPER
+    rgb:
+      # Video output honours the requested 4:3 size. ISP output silently
+      # produced 1280x720 on the installed 2.13.0 Jazzy driver.
+      i_output_isp: false
+      i_color_order: RGB
+      i_width: 640
+      i_height: 480
+      i_fps: 31.25
+      i_publish_topic: true
+    left:
+      i_resolution: 480P
+      i_width: 640
+      i_height: 480
+      i_fps: 31.25
+      i_publish_topic: false
+    right:
+      i_resolution: 480P
+      i_width: 640
+      i_height: 480
+      i_fps: 31.25
+      i_publish_topic: false
+    stereo:
+      i_width: 640
+      i_height: 480
+      i_align_depth: true
+      i_socket_name: rgb
+      i_publish_topic: true
+      i_output_disparity: false

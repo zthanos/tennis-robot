@@ -89,7 +89,7 @@ def parse_arguments():
         ),
     )
     parser.add_argument("--port", default="/dev/ttyACM0")
-    parser.add_argument("--baud", type=int, default=500000)
+    parser.add_argument("--baud", type=int, default=115200)
     parser.add_argument("--mode", choices=("open", "gyro"), default="gyro")
     parser.add_argument("--counts-per-rev", type=float, required=True)
     parser.add_argument("--radius-mm", type=float, default=85.0)

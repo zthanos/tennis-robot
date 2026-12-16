@@ -172,6 +172,64 @@
     .two {
       grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
     }
+    .diagnostics-panel { padding: 18px; }
+    .diagnostics-panel h3 { margin: 0 0 12px; }
+    .diagnostics-note, .diagnostics-safety p, .diagnostic-empty {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .diagnostics-safety { margin-top: 14px; }
+    .diagnostic-links, .service-list { display: grid; gap: 9px; }
+    .diagnostic-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--panel-2);
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .diagnostic-link:hover { border-color: var(--accent-2); }
+    .diagnostic-link span { color: var(--muted); font-size: 12px; }
+    .service-row {
+      display: grid;
+      grid-template-columns: 102px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .service-row:last-child { border-bottom: 0; }
+    .service-row small { display: block; margin-top: 4px; color: var(--muted); }
+    .service-state { font-size: 11px; font-weight: 700; }
+    .service-ok { color: var(--accent); }
+    .service-off { color: var(--danger); }
+    .sensor-status-badge {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.06);
+    }
+    .sensor-stream-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      padding-top: 9px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .sensor-stream-meta strong { color: var(--ink); display: block; margin-top: 2px; }
+    @media (max-width: 1180px) {
+      .sensors-top { grid-template-columns: 1fr !important; }
+    }
     .command-center {
       display: grid;
       grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);

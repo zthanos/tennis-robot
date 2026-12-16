@@ -64,7 +64,35 @@ Motion control board + safety chain + drive mechanics. Σύνολο: `€56.20` 
 
 | # | Part | Κατηγορία | Ποσότητα | Τιμή μονάδας | Σύνολο | Πωλητής | Κατάσταση |
 |---:|---|---|---:|---:|---:|---|---|
-| A1 | 8″ pneumatic wheel **200x50**, aluminium-alloy hub, 10 mm axle, 6200 bearings, inner + outer tyre ([1005012429999292](https://www.aliexpress.com/item/1005012429999292.html)) — **τροχοί του κοινού flywheel (intake + launch), 2 τεμ., ίδια παρτίδα/χρώμα** | Flywheel / Wheels | 2 | 33,39 € | 66,78 € (+ μεταφορικά) | Shop1105601460 Store | Παραγγέλθηκε 22/10/2026 — εκκρεμεί παράδοση |
+| A1 | 8″ pneumatic wheel **200x50**, aluminium-alloy hub, 10 mm axle, 6200 bearings, inner + outer tyre ([1005012429999292](https://www.aliexpress.com/item/1005012429999292.html)) — **τροχοί του κοινού flywheel (intake + launch), 2 τεμ., ίδια παρτίδα/χρώμα** | Flywheel / Wheels | 2 | 33,39 € | 66,78 € (+ μεταφορικά) | Shop1105601460 Store | Παραγγέλθηκε 22/10/2026· **Παραλήφθηκε 14/11/2026** — πρώτες μετρήσεις 19/11/2026 (βλ. παρακάτω) |
+
+> **Πρώτες μετρήσεις χρήστη (19/11/2026, ένας τροχός, πίεση άγνωστη):**
+>
+> | Μέγεθος | Μέτρηση | Σχόλιο |
+> |---|---:|---|
+> | Οπή ρουλεμάν | 10 mm | ταιριάζει με 6200 (10×30×9) |
+> | Βάση/hub ρουλεμάν | ~40 mm | |
+> | Πάχος (πλάτος) | ~40 mm | πωλητής 48· frozen P2-53 = 60 |
+> | Ζάντα | Ø106 mm | |
+> | Λάστιχο | ~40 mm | |
+> | Εξωτερική διάμετρος | **~200 mm** | πωλητής 192· frozen P2-53 = 200 |
+> | Μάζα | **754 g** | ξαναζυγίστηκε 19/11 (πρώτη ανάγνωση «75,9» ήταν λάθος μονάδα)· πωλητής 760 g |
+>
+> Από φωτογραφία (19/11): σήμανση ελαστικού **200×50**, **max 60 PSI (410 kPa)** (ο πωλητής έγραφε 36 PSI ως
+> πίεση λειτουργίας), κατευθυντικό πέλμα «DRIVE ←», ζάντα δύο κομματιών με **4 βίδες**, ρουλεμάν 6200 σε
+> πρεσαριστό κέντρο, **βαλβίδα κεκαμμένη προς την πλευρά του κέντρου** (ελεύθερος χώρος για αντάπτορα/φλάντζα
+> και ζυγοστάθμιση σε υψηλές στροφές). **Βίδες ζάντας (παχύμετρο, ίδια άκρη κεφαλής): απέναντι 58 mm, διπλανή
+> 40 mm** → τετράγωνο, **PCD ≈ 58 mm** (40×√2 = 56,6)· να επιβεβαιωθεί με τυπωμένο template πριν από τη φλάντζα.
+> **Πλάτος κέντρου με τα ρουλεμάν: 39 mm.** **Η βαλβίδα δεν εξέχει** πέρα από την επιφάνεια του κέντρου με το
+> ρουλεμάν (δεν περιορίζει αξονικά τη φλάντζα· ακτινικά μένει ανάμεσα σε δύο βίδες).
+> Εκκρεμούν: σπείρωμα/προεξοχή βιδών ζάντας, περιφέρεια στην πίεση λειτουργίας.
+>
+> **Συμπέρασμα:** η διάμετρος ~200 mm συμφωνεί με το frozen D200, άρα οι άξονες Y±129 (nip 58 mm,
+> συμπίεση ~9 mm) **δεν χρειάζεται να μετακινηθούν** — με την προϋπόθεση ότι η ακριβής διάμετρος στην πίεση
+> λειτουργίας το επιβεβαιώνει (±1 mm διαμέτρου = ±1 mm nip). Το πλάτος ~40 mm (όχι 60) απαιτεί επανέλεγχο
+> hub/cheeks/lateral datum. **Εκκρεμούν:** ακριβής διάμετρος στα 2,0 και 2,5 bar (περιφέρεια με μετροταινία / π),
+> πλάτος hub με τα ρουλεμάν ακριβώς, βίδες ζάντας (πλήθος, κύκλος) για τον αντάπτορα D5065, ακτινική ταλάντωση,
+> δεύτερος τροχός.
 
 > **Στοιχεία πωλητή (ΟΧΙ μετρημένα):** εξωτερική διάμετρος **192 mm** (όχι 200), πλάτος πέλματος
 > 48 mm, μάζα **760 g**/τεμ., πίεση 36 PSI (2,5 bar), ζάντα δύο κομματιών με βίδες/παξιμάδια,
@@ -101,13 +129,13 @@ Motion control board + safety chain + drive mechanics. Σύνολο: `€56.20` 
 
 > 20T/20T + GT2-160 → απόσταση κέντρων 60 mm (CAD ≈62 → ρυθμιζόμενος carrier, λειτουργεί και ως tensioner).
 > DC-DC: default 5 V — αλλαγή solder pad σε 12 V και μέτρηση με πολύμετρο πριν τη σύνδεση.
-> Εκκρεμούν: AS5600 + μαγνήτης AZ1. Ο P2-93 carrier ενσωματώνει τη ρύθμιση τάσης· ξεχωριστό belt guard παραμένει εκτός πρώτου κύματος.
+> AS5600 + μαγνήτες AZ1: παραλήφθηκαν (04/11/2026). Ο P2-93 carrier ενσωματώνει τη ρύθμιση τάσης· ξεχωριστό belt guard παραμένει εκτός πρώτου κύματος.
 
 ## Παραγγελία Amazon.de — 2026-10-25
 
 | # | Part | Κατηγορία | Ποσότητα | Τιμή | Κατάσταση |
 |---|---|---|---:|---:|---|
-| AZ1 | AS5600 magnetic encoder module, 12-bit, με μαγνήτη και 7-pin header ([B0D4YW7NVB](https://www.amazon.de/gp/product/B0D4YW7NVB)), GERUI | Tilt / Feedback | 1 πακέτο (4 τεμ.) | 9,36 € | Παραγγέλθηκε 25/10/2026 |
+| AZ1 | AS5600 magnetic encoder module, 12-bit, με μαγνήτη και 7-pin header ([B0D4YW7NVB](https://www.amazon.de/gp/product/B0D4YW7NVB)), GERUI | Tilt / Feedback | 1 πακέτο (4 τεμ.) | 9,36 € | Παραγγέλθηκε 25/10/2026· **Παραλήφθηκε έως 04/11/2026** |
 
 > **Η πλακέτα έρχεται ρυθμισμένη για 3,3 V** (πωλητής: «VCC: 3.3 V»· η R1 = 0 Ω γεφυρώνει
 > VDD5V–VDD3V3 του τσιπ). Απόφαση χρήστη: **δοκιμή σε ένα από τα 4 με αφαίρεση της R1** και
@@ -117,7 +145,143 @@ Motion control board + safety chain + drive mechanics. Σύνολο: `€56.20` 
 > Σύνδεση: VCC, GND, SDA→D20, SCL→D21 (κοινά με MPU6050 0x68· AS5600 = 0x36), DIR→GND,
 > GPO και OUT ασύνδετα (GPO σε GND = programming mode). Bench check: I²C scanner βλέπει 0x36 και 0x68.
 
+## Παραγγελία Skroutz — παθητικά για perfboard / BTS (παραλήφθηκαν έως 04/11/2026)
+
+| # | Part | Κατηγορία | Ποσότητα | Τιμή | Σύνολο | Κατάσταση |
+|---:|---|---|---:|---:|---:|---|
+| P1 | Haitronic Carbon Film αντιστάσεις **10 kΩ** (πακέτο 5) | Motion / Board | 2 πακ. = 10 τεμ. | 0,20 € | 0,40 € | Παραλήφθηκε |
+| P2 | Haitronic Metal Film αντιστάσεις **220 Ω** 0,25 W (πακέτο 5) | Motion / Board | 2 πακ. = 10 τεμ. | 0,20 € | 0,40 € | Παραλήφθηκε |
+| P3 | Metal Film αντιστάσεις **470 Ω** ταινία | Motion / Board | 50 τεμ. | 1,82 € | 1,82 € | Παραλήφθηκε |
+| P4 | Κεραμικοί πυκνωτές MLCC **100 nF** 63 V X7R, pitch 5,08 mm (πακέτο 5) | Motion / Board | 4 πακ. = 20 τεμ. | 0,15 € | 0,60 € | Παραλήφθηκε |
+| P5 | Ηλεκτρολυτικός πυκνωτής **220 µF 25 V** (01.003.0079, αξονικός) | Motion / Board | 2 | 1,00 € | 2,00 € | Παραλήφθηκε |
+
+> Κάλυψη του σχεδίου `unified-keyed-perfboard-wiring-el.md`: **470 Ω** σε σειρά D34→LED START
+> (το LED R16-504BD είναι ~2,2 V· 220 Ω επίσης αποδεκτό, ~13 mA)· **10 kΩ** EN pull-down — ένα ανά
+> BTS με R_EN+L_EN ενωμένα στο καλώδιο κοντά στο βύσμα του BTS (απόφαση 2026-10-27) — και
+> 2× pull-up J_IR (D36/D37)· **100 nF** αποσύζευξη 5 V–GND κοντά σε κάθε encoder/BTS/IMU header
+> (σχέδιο 13, διαθέσιμα 20)· **220 µF** στη ράγα LOGIC_5V κοντά στο PWR_IN — **προσοχή πολικότητα**
+> (η λωρίδα/το «−» στο GND).
+
+## Παραγγελία TelemetrieShop (SmartConnext B.V., NL) — 2026-11-29
+
+| # | Part | Κατηγορία | Ποσότητα | Τιμή μονάδας | Σύνολο | Πωλητής | Κατάσταση |
+|---:|---|---|---:|---:|---:|---|---|
+| T1 | **Luxonis OAK-D-Lite Fixed-focus** (SKU A00532, EAN 0850034031507) — αντικαθιστά την OAK-D S2 της λίστας | Sensors / Camera | 1 | 142,00 € (χωρίς ΦΠΑ) | **196,02 €** (142 + μεταφορικά 20 + ΦΠΑ 21% 34,02) | TelemetrieShop | Παραγγέλθηκε 29/11/2026· **Παραλήφθηκε 11/12/2026** — μετρήσεις: **62 g**, 92×28×18 mm (datasheet 91×28×17,5) |
+
+> **Γιατί Lite αντί για S2 (απόφαση χρήστη 29/11):** ίδιος Myriad X / DepthAI, ίδια κάμερα χρώματος σε πεδίο
+> (IMX214 13 MP, HFOV 69° / VFOV 54°, FF 50 cm–∞), stereo OV7251 640×480 (S2: 1280×800) → ~2× σφάλμα βάθους σε
+> απόσταση (αμελητέο ≤2–3 m). 91×28×17,5 mm, 61 g. Fixed-focus επιλέχθηκε για ανοσία σε κραδασμούς flywheel.
+> Mouser (OAK-D-Lite-FF) ήταν 238,87 € + ΦΠΑ 24% ≈ 296 €.
+> **Δεν περιλαμβάνει καλώδιο:** χρειάζεται USB 3 Type-C → Type-A 1–1,5 m.
+> **Επιπτώσεις (μόνο καταγραφή):** ο βραχίονας P2-99e σχεδιάστηκε για τις 2×M4 της S2 → νέα πλάκα για τη Lite
+> μετά την παραλαβή (ζύγιση + σημεία στήριξης)· στο sim μικρή αλλαγή `camera_link` και βάθος 640×480.
+
+## Παραγγελία JLCPCB — 2026-12-15 (P2-100 PCB)
+
+Αριθμός παραγγελίας **W2026121515355474** (PCB/PCBA), υποβλήθηκε 2026-12-15 09:35 με **Review Before Payment**.
+
+| # | Part | Ποσότητα | Σύνολο | Σημείωση |
+|---:|---|---:|---:|---|
+| J1 | P2-100 κύρια πλακέτα 80×120, 2 layers, 1,6 mm, Green, LeadFree HASL (Y2-12866021A) | 5 | $10,00 | Gerber `hardware/pcb/p2-100/p2-100-main-gerbers-drill.zip` |
+| J2 | Economic PCBA top side για τις 2 από τις 5 κύριες (SMD: R/C/F/LED· D101–D112 ESD DNP) | 2 | $22,15 | BOM/CPL `p2-100-jlc-bom.csv` / `p2-100-jlc-cpl.csv`· Confirm Parts Placement: Yes |
+| J3 | P2-100 Mega adapter 101,6×53,34, 2 layers, 1,6 mm, Green, LeadFree HASL (Y3-12866021A), χωρίς assembly | 5 | $5,20 | Gerber `p2-100-mega-adapter-gerbers-drill.zip` |
+| | DHL Express **DDP** (4–5 εργάσιμες) | | $26,88 | + $28,87 δασμοί/ΦΠΑ + $8,27 disbursement fee· τίποτα στην πόρτα |
+| | **Σύνολο** | | **$101,37** | πριν από το κουπόνι PCBA $9 στην πληρωμή |
+
+> **Fit gate:** πρότυπο 1:1 του adapter τυπωμένο σε 3D (`hardware/pcb/p2-100/fit-template/`) ελέγχθηκε πάνω στο
+> πραγματικό Mega 2560 R3 στις 2026-12-15: τρύπες στήριξης, σειρές headers και τα δύο ανοίγματα ICSP ταιριάζουν.
+> **Review 2026-12-15:** και τα τρία αντικείμενα Approved· BOM 10/10 σωστό, κανένα unselected part.
+> Placement: **C2 σωστός** (+ κάτω = pad 1 LOGIC_5V_IN). **D10 ανάποδα** στο corrected placement της JLC
+> (άνοδος πάνω = pad 2 GND). Αιτία: το D10 χρησιμοποιεί το γενικό σύμβολο `P2100:Passive2`, pad 1 = PWR_LED_A
+> (άνοδος μέσω R130) ενώ στο footprint `LED_0805_2012Metric` το pad 1 είναι κάθοδος. Ζητήθηκε μέσω
+> **Assembly remark** (status Added) περιστροφή D10 κατά 180° και νέα εικόνα πριν από το Confirm Parts Placement.
+> Συνέπεια αν μείνει: απλώς δεν ανάβει το LED 5V (2,2 kΩ), επισκευή με το χέρι.
+> **Για Rev 2:** σύμβολο LED με A/K και έλεγχος πολικότητας όλων των πολωμένων εξαρτημάτων απέναντι στο footprint.
+> Κονέκτορες/harness: Mouser `p2-100-mouser-import.csv` (~€94 με ΦΠΑ, DDP)· `PAP-15V-S` (J30) αναβάλλεται για τον
+> Ιανουάριο μαζί με τα υλικά flywheel.
+
+## Παραγγελία Mouser — 2026-12-15 (P2-100 κονέκτορες / harness)
+
+Αριθμός παραγγελίας **41438800**. 41 γραμμές από `hardware/pcb/p2-100/p2-100-mouser-import.csv`
+(αναλυτικά: `p2-100-mouser-cart.csv`, αναφορά `docs/hardware/p2-100f-mouser-cart-el.md`).
+Merchandise **€75,78** χωρίς ΦΠΑ (~€94 με ΦΠΑ 24%), FedEx International Priority δωρεάν, **DDP**.
+
+- Περιεχόμενο: JST PA headers S03B–S15B ×2, PAP-03…14V-S ×2, 70× pre-crimp `APAPA22K203`, Würth IDC
+  `61205022121` ×3 / `61205021621` ×3 / `61205023021` ×5, Molex KK 8/7-pos + 60 contacts, JST XH 6/3/2-pos
+  housings/headers + 100 contacts, jumper 1×3 + shunt.
+- **Backorders κατά την παραγγελία:** `S14B-PASK-2` (J23 tilt), `PAP-07V-S` (J8 RR encoder), `PAP-08V-S`
+  (J2 κουμπιά), `PAP-11V-S` (J13 IR). Μόνο τα PAP-07/08 χρειάζονται για το drive test.
+- **Δεν περιλαμβάνεται:** `PAP-15V-S` (J30 FLYWHEEL_EXP) — Ιανουάριος με τα υλικά flywheel.
+
+## Παραγγελία Amazon.de — 2026-12-15 (P2-100 εργαλεία / generic)
+
+Αριθμός παραγγελίας **305-1853287-1564354**. Σύνολο ~€91,27 με ΦΠΑ.
+
+| # | Part | Ποσότητα | Τιμή | Παράδοση | Χρήση |
+|---:|---|---:|---:|---|---|
+| A1 | Oderra θερμοσυστελλόμενο 3:1, 400 τεμ., 7 μεγέθη | 1 | 16,05 € | 18/12 | splices harness |
+| A2 | Kitnelw 128 stackable female headers 2,54 mm (4…40 pin), πόδι 11 mm | 1 | 11,25 € | 21/12 | Mega adapter J101–J103, J106–J108 (5×8 + 1×10) |
+| A3 | Paradisetronic stackable 2×20 (συσκευασία 2), πόδι ~12 mm | 1 | 6,24 € | 7/1 | κόβεται σε **2×18** για J104 (D22–D53)· μέτρηση ποδιού στην παραλαβή |
+| A4 | QUARKZMAN IDC ribbon 50 pin, 1,27 mm, A-type, 30 cm | 2 | 19,76 € + 6,73 € μεταφορικά | 7/1 | J1↔J1 (adapter ↔ κύρια) + εφεδρικό |
+| A5 | Someline crimping pliers 0,05–0,5 mm², ratchet, σετ XH/Dupont | 1 | 31,24 € | 22/12 | crimp KK-254 / JST XH / Dupont |
+
+> Πριν από κόλληση: στεγνή δοκιμή adapter πάνω στο Mega (οριζόντιος, ≥1 mm από USB-B, ICSP ελεύθερα).
+
 ## Parts To Order
+
+### P2-93h — PARKED, επιβεβαιωμένες επιλογές μόνο — **δεν παραγγέλνεται τίποτα**
+
+Το P2-93h εξαρτάται από το πραγματικό moving module (flywheel wheels,
+D5065, pivot supports/trunnions). Μέχρι να σχεδιαστεί, καταγράφονται μόνο
+οι παρακάτω επιβεβαιωμένες επιλογές· δεν αποτελούν λίστα αγοράς:
+
+| Interface | Επιβεβαιωμένο είδος | Κατάσταση |
+|---|---|---|
+| Crown pins | 8.8 DIN931 / ISO4014 M4×45, με μετρημένο λείο κορμό ≥22 mm | Επιβεβαιωμένη προδιαγραφή· **όχι παραγγελία** |
+| B | Κοινό M4 ISO4032 | Επιβεβαιωμένη προδιαγραφή· **όχι παραγγελία** |
+| Shims | Steel feeler-gauge stock, κομμένο στα απαιτούμενα πάχη | Επιβεβαιωμένο υλικό· **όχι παραγγελία** |
+
+Stops/strikers, magnet seat, AS5600 support και fixed pivot cassette
+παραμένουν PARKED και δεν δημιουργούν BOM ή παραγγελία.
+
+### P2-93g — διορθωμένη Α, προτάσεις 2026-11-06, **δεν παραγγέλθηκαν**
+
+Για τη συγκεκριμένη Α απαιτούνται τουλάχιστον218 mm συνολικά· το
+G13 των200 mm παραμένει παραληφθέν, αλλά δεν επαρκεί για αυτή τη διάταξη.
+Το παλιό planning stack δίνει262,3 mm· το τελικό μήκος κλειδώνει μόνο με
+το πραγματικό stack/dry-fit, μετά γίνεται κοπή του300. Δεν δηλώνεται
+καθολική αδυνατότητα όλων των B/N με200 mm.
+
+| Πρόταση | Ποσότητα | Προδιαγραφή / κατάσταση |
+|---|---:|---|
+| T8 lead2, 300 mm | 1 | Tr8×2, pitch2, single-start, συμβατή με το G14· **Parts To Order**, κοπή μόνο μετά dry-fit |
+| Split shaft collars Ø8 | 2, υπό έλεγχο | Νέα πρόταση χρήστη αντί για jam nuts, ένα ανά αξονική φορά. Πραγματική συγκράτηση πάνω στον Tr8 thread και μήκος stack προς επαλήθευση· δεν πιστώνεται ατεκμηρίωτη friction capacity |
+| Δεύτερο πλήρες T8 nut Tr8×2 | 1, εναλλακτική προς επιλογή | Εναλλακτική/συμπλήρωση του positive axial-stop stack μετά τις μετρήσεις, όχι αυτόματη ταυτόχρονη αγορά με όλους τους collars· **όχι M8 ούτε jam-nut pair** |
+| Hardened thrust-face washers / spacers | 2 | ID που περνά ελεύθερα τον πραγματικό Tr8, ενδεικτικά8,2 mm· OD μόνο όσο η πραγματική παρειά του inner ring του G15, όχι επαφή με shield/outer ring. Μετρήσεις G15 πριν επιλογή |
+| 608ZZ8×22×7 | 1 | **Parts To Order — επιλέχθηκε στο candidate P2-93g**, floating radial support με cap και axial float0,5/0,6· όχι επιπλέον688ZZ |
+| Steel sleeves OD8/ID4,3/L5 | 4 | **Parts To Order**:outboard foot· όχι printed υποκατάστατα |
+| Steel sleeves OD8/ID4,3/L8 | 4 | **Parts To Order**:inboard foot pin supports |
+| Rail washers OD14/ID4,3/t1 | 4 | **Parts To Order**:δύο ανά M4×60, πάνω/κάτω πρόσθετη έδραση |
+| Controlled-grade M4 fasteners / washers | ανά interface | **Parts To Order μόνο ελλείψεις μετά inventory**· [P2-93g hardware πίνακας](../../cad/arch-tilt-p293/P2-93g-debug.md). Foot button-head45, **crown button-head45 class10.9 +OD9 steel washer0,5**, saddle45, B button-head16/thin nuts2,2, N inward button-head16, **arm stock30 +OD10 washers1 +top shims0,5**, χωρίς κοπή |
+| Steel shims OD9/ID4,3 | 8×0,2 +4×0,4 mm | **Parts To Order**:foot/crown knee–lug gaps, όχι printed shims |
+| Thin steel washers OD9/ID4,3/t0,5 | 8 | **Parts To Order**:4 crown head seats +4 arm mounting top shims |
+
+**Επαναχρησιμοποίηση G15 KFL08** και G14 actuator nut. Η πρόταση jam nuts
+**αποσύρθηκε με νεότερη οδηγία χρήστη**. Locating προς εξέταση:
+KFL08 + shaft collars/δεύτερο πλήρες T8 nut + δύο face washers. Δεν προστίθεται
+τόρνευση journals ή χωριστό thrust bearing ως αυτόματη απαίτηση.
+Τα set screws δεν πιστώνονται μόνα τους ως bidirectional axial retention.
+Η ικανότητα του συγκεκριμένου G15 για αξονικό φορτίο/η συγκράτηση outer
+ring στο housing και το fit/runout επάνω στο Tr8 thread παραμένουν προς
+επαλήθευση· αυτή δεν είναι δήλωση έτοιμου bearing stack.
+
+Η floating στήριξη επιλέχθηκε πλέον ως **ένα608ZZ** στο candidate P2-93g.
+Πραγματικό fit/runout πάνω στο thread ελέγχονται με coupon/dry-fit·
+δεν αγοράζουμε και688ZZ «για παν ενδεχόμενο». Πρόσθετο thrust bearing μόνο αν τεκμηριωθεί
+ανάγκη από το πραγματικό G15/stack, όχι από αυθαίρετη απαγόρευση των radial bearings.
+
+Οι παρακάτω παλιές εγγραφές/τιμές είναι ιστορικό παραγγελιών, όχι σύσταση
+να ξαναγοραστεί T8 των200 mm ή δεύτερο KFL08.
 
 | # | Part | Κατηγορία | Ποσότητα | Τιμή μονάδας | Σύνολο | Πωλητής | Κατάσταση |
 |---:|---|---|---:|---:|---:|---|---|
@@ -128,7 +292,7 @@ Motion control board + safety chain + drive mechanics. Σύνολο: `€56.20` 
 
 | # | Part | Προδιαγραφή / interface | Ποσότητα | Κατάσταση |
 |---:|---|---|---:|---|
-| T1 | Tr8×2 single-start leadscrew + anti-backlash nut | Ωφέλιμο thread travel ≥60 mm: 34–35 mm λειτουργική διαδρομή + ≥25 mm περιθώριο για end/adjustment· τελικό overall/cut length μετά το clevis/carriage dry-fit. Μαζί thrust bearing, flexible coupling και anti-rotation nut carriage | 1 σετ | **Παραλήφθηκε — φυσικό fit check εκκρεμεί** |
+| T1 | Tr8×2 single-start leadscrew + anti-backlash nut | Παραληφθέν G13 200 mm + G14· δεν επαρκεί για P2-93g Α, βλ. πρόταση300 mm παραπάνω. Belt drive χωρίς flexible coupling· δεν προεξοφλείται χωριστό thrust bearing | 1 σετ | **Παραλήφθηκε — φυσικό fit check εκκρεμεί** |
 | T2 | Δύο timing pulleys + toothed belt 1:1 | Ίδιο tooth count· motor pulley για **FIT0186 6 mm D-shaft** με θετικό κλείδωμα στο flat. Screw-side bore και belt length κλειδώνουν μετά τη φυσική center-distance μέτρηση | 1 σετ | **Παραλήφθηκε — φυσικό fit check εκκρεμεί** |
 | T3 | Belt tensioner + guard hardware | Ρύθμιση τάσης χωρίς να παραβιάζει τα P2-54 clearances· captive hardware και guard γύρω από pulleys/belt | 1 σετ | **Δεν έχει αγοραστεί — μετά το drive test** |
 | T4 | AS5600 board + diametric magnet | I²C `0x36`, magnet `Ø6×2,5 mm`, non-magnetic cap, adjustable air gap 0,5–2,5 mm (στόχος 1,5 mm)· έλεγχος breakout voltage/pull-ups πριν κοινό D20/D21 με MPU6050 | 1 σετ | **Παραγγέλθηκε 25/10/2026 — βλ. AZ1** |

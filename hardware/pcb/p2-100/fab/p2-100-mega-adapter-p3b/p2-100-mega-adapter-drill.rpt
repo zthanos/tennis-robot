@@ -1,0 +1,25 @@
+Drill report for p2-100-mega-adapter.kicad_pcb
+Created on 2026-12-13T20:04:40+0200
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  B.Cu                      back
+
+
+Drill file 'p2-100-mega-adapter-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.400mm  0.0157"  (22 holes)
+    T2  0.700mm  0.0276"  (1 hole)
+    T3  1.000mm  0.0394"  (136 holes)
+
+    Total plated holes count 159
+
+
+Drill file 'p2-100-mega-adapter-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  3.200mm  0.1260"  (6 holes)
+
+    Total unplated holes count 6

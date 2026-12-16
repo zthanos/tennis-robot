@@ -58,6 +58,7 @@ try:
         CameraCornerEvidence,
         add_distinct_corner,
         camera_corner_to_map,
+        resolve_camera_x_m,
         estimate_court_format,
     )
 except ModuleNotFoundError:  # running from source tree
@@ -69,6 +70,7 @@ except ModuleNotFoundError:  # running from source tree
         CameraCornerEvidence,
         add_distinct_corner,
         camera_corner_to_map,
+        resolve_camera_x_m,
         estimate_court_format,
     )
 
@@ -87,7 +89,8 @@ GOAL_TIMEOUT_S = float(os.getenv("COURT_SURVEY_GOAL_TIMEOUT_S", "90.0"))
 FIND_NET_TIMEOUT_S = float(os.getenv("COURT_SURVEY_FIND_NET_TIMEOUT_S", "60.0"))
 NET_MIN_CONF = float(os.getenv("COURT_SURVEY_LANDMARK_MIN_CONF", "0.25"))
 VISION_MAX_AGE_S = float(os.getenv("COURT_SURVEY_VISION_MAX_AGE_S", "1.0"))
-CAMERA_X_M = float(os.getenv("PERCEPTION_CAMERA_X_M", "0.535"))
+# base_link -> camera_link forward offset: from TF unless explicitly overridden.
+CAMERA_X_ENV = os.getenv("PERCEPTION_CAMERA_X_M")
 FORMAT_MIN_CORNER_CONF = float(
     os.getenv("COURT_SURVEY_FORMAT_MIN_CORNER_CONF", "0.35")
 )
@@ -150,6 +153,7 @@ class CourtSurveyV2Node(Node):
         self._scan_angle_inc = 2.0 * math.pi / 360.0
         self._last_scan_points: list[tuple[float, float, float]] = []
         self._vision: dict = {}
+        self._camera_x_cache: float | None = None
         self._vision_received_at: float | None = None
         self._camera_corner_evidence: list[CameraCornerEvidence] = []
         self._events: list[dict] = []
@@ -218,13 +222,16 @@ class CourtSurveyV2Node(Node):
         bearing = vision.get("junction_bearing_rad")
         if confidence < FORMAT_MIN_CORNER_CONF:
             return
+        camera_x_m = self._camera_x_m()
+        if camera_x_m is None:
+            return
         projected = camera_corner_to_map(
             robot_x_m=self._robot_x,
             robot_y_m=self._robot_y,
             robot_yaw_rad=self._robot_yaw,
             bearing_rad=bearing,
             distance_m=distance,
-            camera_x_m=CAMERA_X_M,
+            camera_x_m=camera_x_m,
         )
         if projected is None:
             return
@@ -236,6 +243,21 @@ class CourtSurveyV2Node(Node):
                 confidence,
             ),
         )
+
+    def _camera_x_m(self) -> float | None:
+        if self._camera_x_cache is not None:
+            return self._camera_x_cache
+        tf_x = None
+        if CAMERA_X_ENV is None:
+            try:
+                t = self._tf_buffer.lookup_transform(
+                    "base_link", "camera_link", rclpy.time.Time(),
+                    rclpy.duration.Duration(seconds=0.05))
+                tf_x = float(t.transform.translation.x)
+            except (LookupException, ExtrapolationException, ConnectivityException):
+                return None
+        self._camera_x_cache = resolve_camera_x_m(CAMERA_X_ENV, tf_x)
+        return self._camera_x_cache
 
     def _scan_cb(self, msg: LaserScan) -> None:
         self._scan_frame_id = msg.header.frame_id
@@ -269,6 +291,19 @@ class CourtSurveyV2Node(Node):
             self._pose_valid = True
         except (LookupException, ExtrapolationException, ConnectivityException):
             pass
+
+    def _sensor_pose_in_map(self) -> tuple[float, float, float] | None:
+        """Pose (x, y, yaw) of the /scan frame in map: the origin of every range."""
+        if not self._scan_frame_id:
+            return None
+        try:
+            t = self._tf_buffer.lookup_transform(
+                "map", self._scan_frame_id, rclpy.time.Time(),
+                rclpy.duration.Duration(seconds=0.05))
+        except (LookupException, ExtrapolationException, ConnectivityException):
+            return None
+        return (float(t.transform.translation.x), float(t.transform.translation.y),
+                _yaw_from_quaternion(t.transform.rotation))
 
     # ── occupancy map (map frame) ────────────────────────────────────────────
     def _accumulate_map(self) -> None:
@@ -463,10 +498,23 @@ class CourtSurveyV2Node(Node):
             and math.isfinite(d)
             and d <= NET_STANDOFF_M + 1.0
         ):
+            # d is measured from the LiDAR, not from base_link (P2-99c: adding
+            # it to base_link put the net exactly -lidar_x too far, +0.318 m
+            # with the C1). The net centre stays on the robot heading line
+            # (the drive-to-net centres the robot on it); only the depth uses
+            # the sensor: base -> net = d + the sensor's offset along heading.
+            sensor = self._sensor_pose_in_map()
+            if sensor is None:
+                return False
+            sx, sy, _ = sensor
             hx, hy = math.cos(self._robot_yaw), math.sin(self._robot_yaw)
+            reach = d + hx * (sx - self._robot_x) + hy * (sy - self._robot_y)
             self._locked_net = {
-                "map_x_m": round(self._robot_x + hx * d, 3),
-                "map_y_m": round(self._robot_y + hy * d, 3),
+                "map_x_m": round(self._robot_x + hx * reach, 3),
+                "map_y_m": round(self._robot_y + hy * reach, 3),
+                "sensor_x_m": round(sx, 3),
+                "sensor_y_m": round(sy, 3),
+                "sensor_frame": self._scan_frame_id,
                 "robot_x_m": round(self._robot_x, 3),
                 "robot_y_m": round(self._robot_y, 3),
                 "robot_yaw_rad": round(self._robot_yaw, 4),

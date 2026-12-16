@@ -9,7 +9,7 @@
   τροφοδοσία των motor drivers.
 - `drive_test_mega/drive_test_mega.ino`: απομονωμένο P2-64 sketch με 100 Hz
   voltage-domain wheel PI, 40 ms encoder-speed filter, no-load-speed
-  feed-forward, προαιρετικό gyro loop, 500000-baud/50 Hz telemetry και
+  feed-forward, προαιρετικό gyro loop, 115200-baud/20 Hz telemetry και
   host/NC-E-stop/run-limit safety. Απαιτεί measured `CFG CPR` και lifted-wheel
   `CFG NOLOAD` πριν από floor bring-up και δεν αντικαθιστά το integration
   sketch. Από 2026-10-23 το START (D32) οπλίζει **τοπικά** με debounce

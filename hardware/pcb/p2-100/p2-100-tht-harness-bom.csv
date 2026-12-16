@@ -1,0 +1,18 @@
+Class,Populate,Item,MPN,Qty,Spare,Supplier/code,Unit EUR ex VAT,Extended EUR ex VAT,Note
+THT,YES,JST PA side-entry PCB headers S03..S15,SxxB-PASK-2,13,13,JST/GAM-GEC mixed lot,0.6000,15.60,one pin-count per active destination; official drawing audited
+HARNESS,YES,JST PA cable housings PAP-03..PAP-15,PAP-xxV-S,13,13,DigiKey/JST mixed lot,0.2500,6.50,one active housing plus one assembly spare each
+HARNESS,YES,JST PA pre-crimp lead 203.2 mm,APAPA22K203,50,5,DigiKey 455-3356-ND,0.2672,14.70,cut in half gives 100 terminated PCB pigtails
+THT,YES,vertical shrouded IDC header 2x25,61205021621,2,1,Buerklin 57F1105 / RS 823-6456,1.5400,4.62,one per PCB; no ejectors; tray clip/tie retention
+HARNESS,YES,IDC socket 2x25 with strain relief,61205023021,2,1,DigiKey 732-5449-ND,1.5100,4.53,one per ribbon end plus one spare
+HARNESS,YES,"50-way 28AWG ribbon, per foot",3365/50 300SF,1,0,DigiKey MC50G-300-ND,3.1700,3.17,cut after physical routing; red conductor to pin 1
+THT,YES,Mega long-tail shield header set,Samtec ESQ family / Mega set,1,1,supplier quote,12.0000,24.00,"D0..D53, POWER, A0..A15; verify 12 mm stack and USB-B clearance"
+THT,YES,source-select jumper/header,2.54mm 1x3 + shunt,1,1,DigiKey generic,0.8000,1.60,THT user solder
+HARNESS,YES,"22AWG stranded hook-up wire, mixed colours",UL1007 22AWG,50 m,included,mixed authorized suppliers,lot,20.00,extensions after PA pigtails
+HARNESS,YES,JST XH encoder transition parts,XHP-6 + B6B-XH-A + SXH contacts,4 sets + 1 spare,included,mixed authorized suppliers,lot,8.00,small fixed transition PCB; no free male XH cable plug
+HARNESS,YES,Molex KK-254 locking housings/contacts,22-01-3087/3077 + 08-50-0032,5 sets + spare,included,mixed authorized suppliers,lot,9.00,BTS/IMU/AS5600; add printed clip/tie
+HARNESS,YES,IR JST-XH junction parts,XHP-2/XHP-3 + headers + contacts,4 sensor ends + spare,included,mixed authorized suppliers,lot,4.00,two emitters and two receivers
+HARNESS,YES,panel FASTON + ferrules,2.8mm insulated females + E0508,set,included,mixed authorized suppliers,lot,4.00,measure panel tab width before crimp
+HARNESS,YES,adhesive heat-shrink splice kit,3:1 dual-wall,set,included,mixed authorized suppliers,lot,8.00,staggered solder splices; pull-test each
+HARNESS,YES,"braid, labels, P-clips and cable ties",service-loop/strain-relief kit,set,included,mixed authorized suppliers,lot,10.00,keep encoder/I2C away from motor power
+TOTAL,,THT total,,,,,,45.82,ex VAT
+TOTAL,,Harness total,,,,,,91.90,ex VAT

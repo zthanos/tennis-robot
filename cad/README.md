@@ -1,5 +1,26 @@
 # Active CAD status
 
+## Υποχρεωτικό pre-print full-scene gate (P2-95)
+
+Κάθε collision gate τέμνει τα πραγματικά released/installed solids. Απαγορεύεται
+να αφαιρείται πριν από την `intersection()` οποιοδήποτε κουτί, mating zone,
+fastener zone ή «declared interface». Επιφάνεια επαφής επιτρέπεται μόνο με
+μηδενικό όγκο· θετικός όγκος διορθώνεται στη γεωμετρία. Το
+`check-exact-solid-policy.py` τρέχει στην αρχή του συνολικού assemblability
+regression και απορρίπτει direct masks και QA helpers τύπου `difference()`.
+
+Κάθε νέο ή αλλαγμένο robot-installed STL προστίθεται στο `current_robot()`
+του `body-panels/current-design-p293.scad` στην πραγματική θέση συναρμολόγησης
+και περνά το raw [`independent-check/scene_check.py`](independent-check/README.md)
+στις −3/0/+20°, μέσω `bash cad/check-current-scene.sh`. Δεν υπάρχει λίστα
+κομματιών προς συντήρηση. Το `collide.py` παραμένει διαγνωστικό μόνο. Μια
+σκόπιμη επικάλυψη τεκμηριώνεται, αλλά παραμένει FAIL και δεν εξαιρείται.
+Η κανονική κατάσταση κάθε STL (`CONCEPT`, `FIT-CHECK`, `RELEASED`) βρίσκεται
+στο [`ACTIVE-PRINT-SET.md`](ACTIVE-PRINT-SET.md). RELEASED απαιτεί μηδέν
+συγκρούσεις και PASS τυπωμένου interface coupon/ίδιας φυσικής συναρμολόγησης.
+Πριν από εκτύπωση άνω των 4 ωρών γίνεται Cut coupon στο Bambu Studio· όταν
+δεν ελέγχεται αντοχή, η πρώτη εκτύπωση είναι draft 2 τοιχωμάτων/10% infill.
+
 ## Physical print manifest
 
 Το μοναδικό ευρετήριο για τη σημερινή φυσική κατασκευή είναι το

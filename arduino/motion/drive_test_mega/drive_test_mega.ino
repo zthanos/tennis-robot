@@ -36,11 +36,11 @@ const uint8_t ESTOP_PIN = 33;
 const uint8_t STATUS_LED_PIN = 34;
 
 // Timing and transport.
-const unsigned long SERIAL_BAUD = 500000UL;
+const unsigned long SERIAL_BAUD = 115200UL;
 const unsigned long HOST_TIMEOUT_MS = 300UL;
 const unsigned long CONTROL_PERIOD_US = 10000UL;
 const unsigned long SPEED_FILTER_PERIOD_US = 40000UL;
-const unsigned long TELEMETRY_PERIOD_MS = 20UL;
+const unsigned long TELEMETRY_PERIOD_MS = 50UL;
 // START/ARM button: local arming on a debounced press.  It never commands
 // motion; the host must keep sending traffic or HOST_TIMEOUT disarms again.
 const unsigned long START_DEBOUNCE_MS = 50UL;
@@ -499,6 +499,35 @@ void zeroOdometry() {
   odomYaw = 0.0f;
 }
 
+// avr-libc's sscanf has no float conversion unless linked with -lscanf_flt,
+// so every float pattern silently failed and the CMD/CFG/LIMIT commands came
+// back ERR,UNKNOWN.  Match the keyword prefix, then read each number with
+// strtod.
+bool parseFloats(const char *command, const char *prefix, float *values,
+                 uint8_t count) {
+  size_t prefixLength = strlen(prefix);
+  if (strncmp(command, prefix, prefixLength) != 0) {
+    return false;
+  }
+  const char *cursor = command + prefixLength;
+  for (uint8_t i = 0; i < count; ++i) {
+    if (*cursor != ' ') {
+      return false;
+    }
+    char *end;
+    double value = strtod(cursor, &end);
+    if (end == cursor) {
+      return false;
+    }
+    values[i] = static_cast<float>(value);
+    cursor = end;
+  }
+  while (*cursor == ' ') {
+    ++cursor;
+  }
+  return *cursor == '\0';
+}
+
 void handleCommand(char *command) {
   lastHostMs = millis();
 
@@ -532,9 +561,10 @@ void handleCommand(char *command) {
   }
 
   char word[12];
-  float first;
-  float second;
-  if (sscanf(command, "CMD %f %f", &first, &second) == 2) {
+  float values[2];
+  float &first = values[0];
+  float &second = values[1];
+  if (parseFloats(command, "CMD", values, 2)) {
     if (controllerState != ARMED) {
       Serial.println(F("ERR,NOT_ARMED"));
       return;
@@ -556,45 +586,46 @@ void handleCommand(char *command) {
     Serial.println(F("OK,MODE"));
     return;
   }
-  if (sscanf(command, "CFG CPR %f", &first) == 1) {
+  if (parseFloats(command, "CFG CPR", values, 1)) {
     countsPerWheelRevolution = max(0.0f, first);
     Serial.println(F("OK,CPR"));
     return;
   }
-  if (sscanf(command, "CFG RADIUS %f", &first) == 1) {
+  if (parseFloats(command, "CFG RADIUS", values, 1)) {
     wheelRadiusM = clampFloat(first, 0.05f, 0.12f);
     Serial.println(F("OK,RADIUS"));
     return;
   }
-  if (sscanf(command, "CFG TRACK %f", &first) == 1) {
+  if (parseFloats(command, "CFG TRACK", values, 1)) {
     trackM = clampFloat(first, 0.3f, 0.9f);
     Serial.println(F("OK,TRACK"));
     return;
   }
-  if (sscanf(command, "CFG PWM %f", &first) == 1) {
+  if (parseFloats(command, "CFG PWM", values, 1)) {
     pwmCeiling = clampFloat(first, 0.0f, 1.0f);
     Serial.println(F("OK,PWM"));
     return;
   }
-  if (sscanf(command, "CFG NOLOAD %f", &first) == 1) {
+  if (parseFloats(command, "CFG NOLOAD", values, 1)) {
     noLoadSpeedRadS = clampFloat(first, 0.1f, 100.0f);
     Serial.println(F("OK,NOLOAD"));
     return;
   }
-  if (sscanf(command, "CFG ACCEL %f %f", &first, &second) == 2) {
+  if (parseFloats(command, "CFG ACCEL", values, 2)) {
     accelerationLimitMps2 = clampFloat(first, 0.02f, 2.0f);
     yawAccelerationLimitRadS2 = clampFloat(second, 0.05f, 4.0f);
     Serial.println(F("OK,ACCEL"));
     return;
   }
-  if (sscanf(command, "LIMIT %f %f", &first, &second) == 2) {
+  if (parseFloats(command, "LIMIT", values, 2)) {
     maximumRunSeconds = max(0.0f, first);
     maximumRunDistanceM = max(0.0f, second);
     Serial.println(F("OK,LIMIT"));
     return;
   }
 
-  Serial.println(F("ERR,UNKNOWN"));
+  Serial.print(F("ERR,UNKNOWN,"));
+  Serial.println(command);
 }
 
 void serviceSerial() {
@@ -689,10 +720,16 @@ void loop() {
   previousLoopUs = nowUs;
   maximumLoopGapUs = max(maximumLoopGapUs, loopGapUs);
 
-  // Service host commands first.  At 500 kbaud a ~220-character telemetry line
-  // occupies about 4.4 ms on the wire, keeping STOP below the 20 ms requirement.
+  // Service host commands first.  Telemetry is limited to 20 Hz at 115200 baud
+  // so command traffic and the host heartbeat cannot saturate the USB bridge.
   serviceSerial();
   serviceStartButton(nowMs);
+
+  // Both handlers above may set lastHostMs using a newer millis() sample.
+  // Refresh nowMs before unsigned elapsed-time arithmetic; otherwise a PING
+  // received across a millisecond boundary makes nowMs - lastHostMs underflow
+  // and produces a false HOST_TIMEOUT.
+  nowMs = millis();
 
   if (!estopHealthy() && controllerState != ESTOPPED) {
     enterEstop(F("OPEN_CIRCUIT"));

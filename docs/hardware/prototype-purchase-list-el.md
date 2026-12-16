@@ -12,11 +12,11 @@
 
 ```text
 Waveshare/Slamtec RPLIDAR C1 low 360 LiDAR -> obstacle scan / shadow zones / wall-net-fence clearance / route costmap
-OAK-D S2 top camera -> ball detection / hidden ball recovery / ball distance / ball map
+OAK-D-Lite FF top camera -> ball detection / hidden ball recovery / ball distance / ball map
 Encoders + IMU -> odometry / robot pose
 ```
 
-Το Waveshare/Slamtec RPLIDAR C1 μπαίνει χαμηλά στο robot για real-time χάρτη εμποδίων, όρια γηπέδου, shadow zones και costmap. Δεν το χρησιμοποιούμε ως αξιόπιστο ball detector, γιατί η μπάλα 6.7 cm δίνει αδύναμο/ασταθές 2D return. Η OAK-D S2 μένει ψηλά ως ο κύριος αισθητήρας για ball detection, depth και targeted look σε περιοχές που το LiDAR δείχνει κρυμμένες ή μπλοκαρισμένες.
+Το Waveshare/Slamtec RPLIDAR C1 μπαίνει χαμηλά στο robot για real-time χάρτη εμποδίων, όρια γηπέδου, shadow zones και costmap. Δεν το χρησιμοποιούμε ως αξιόπιστο ball detector, γιατί η μπάλα 6.7 cm δίνει αδύναμο/ασταθές 2D return. Η παραληφθείσα OAK-D-Lite FF μένει ψηλά ως ο κύριος αισθητήρας για ball detection, depth και targeted look σε περιοχές που το LiDAR δείχνει κρυμμένες ή μπλοκαρισμένες.
 
 Προσθήκη στη λίστα αγοράς electronics/sensors:
 

@@ -1,0 +1,16 @@
+Ref,Exit direction / wall,Pin-row to inner wall mm,Official mated envelope mm,Bend radius mm,Residual mm,Result
+J5,-Y,34.0,13.8,8.0,12.2,PASS
+J6,-Y,34.0,13.8,8.0,12.2,PASS
+J7,-Y,34.0,13.8,8.0,12.2,PASS
+J8,-Y,34.0,13.8,8.0,12.2,PASS
+J11,+Y,34.0,13.8,8.0,12.2,PASS
+J12,+Y,34.0,13.8,8.0,12.2,PASS
+J13,+Y,34.0,13.8,8.0,12.2,PASS
+J21,+X closed front,28.0,13.8,8.0,6.2,PASS
+J22,+X closed front,28.0,13.8,8.0,6.2,PASS
+J23,+X closed front,28.0,13.8,8.0,6.2,PASS
+J24,-Y internal,100.2,13.8,8.0,78.4,PASS
+J2,-Y internal,109.2,13.8,8.0,87.4,PASS
+J30,-Y internal,109.2,13.8,8.0,87.4,PASS
+J31,-Y internal,109.2,13.8,8.0,87.4,PASS
+J40,-Y internal,73.2,13.8,8.0,51.4,PASS

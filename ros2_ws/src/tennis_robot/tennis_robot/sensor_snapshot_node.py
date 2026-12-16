@@ -1,6 +1,6 @@
 """ROS 2 sensor snapshot node for the web control panel.
 
-Subscribes to Gazebo-bridged ROS sensor topics and writes the same
+Subscribes to the stable physical/simulated ROS sensor topics and writes the same
 robot_sensors.json payload shape that the existing UI already renders.
 """
 
@@ -16,7 +16,12 @@ import time
 import cv2
 import numpy as np
 import rclpy
-from rclpy.executors import ExternalShutdownException
+from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
+from rclpy.executors import (
+    ExternalShutdownException,
+    MultiThreadedExecutor,
+    SingleThreadedExecutor,
+)
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
 from sensor_msgs.msg import Image, LaserScan
@@ -26,6 +31,11 @@ from tennis_robot.control_bus import RobotSensorStore
 from tennis_robot.debug_display import bgra_bmp_data_url
 from tennis_robot.lidar_processor import extract_ball_candidates, front_range_m as lidar_front_range_m
 from tennis_robot.lidar_preview import LaserScanMetadataTracker, with_liveness
+from tennis_robot.sensor_health import (
+    FrameMetadataTracker,
+    disconnected_sensor,
+    with_frame_liveness,
+)
 
 _STATUS_FILE = os.getenv(
     "ROBOT_STATUS_FILE",
@@ -44,6 +54,9 @@ IR_CONFIRM_SYMMETRY_MAX_DELTA = float(
     os.getenv("BEAM_SYMMETRY_MAX_DELTA", "200.0")
 )
 LIDAR_STALE_AFTER_S = float(os.getenv("LIDAR_STALE_AFTER_S", "2.5"))
+CAMERA_STALE_AFTER_S = float(os.getenv("CAMERA_STALE_AFTER_S", "2.5"))
+SENSOR_SOURCE = os.getenv("SENSOR_SNAPSHOT_SOURCE", "unspecified").strip().lower()
+EXECUTOR_THREADS = int(os.getenv("SENSOR_SNAPSHOT_EXECUTOR_THREADS", "1"))
 
 
 class SensorSnapshotNode(Node):
@@ -87,6 +100,15 @@ class SensorSnapshotNode(Node):
         self._front_range_m: float = math.inf
         self._survey_vision: dict = {}
         self._lidar_metadata = LaserScanMetadataTracker()
+        self._camera_metadata = FrameMetadataTracker()
+        self._depth_metadata = FrameMetadataTracker()
+        # Image preview work (resize/colour-map/JPEG) must not delay the
+        # independent LiDAR health/rate callback.
+        self._image_group = MutuallyExclusiveCallbackGroup()
+        self._depth_group = MutuallyExclusiveCallbackGroup()
+        self._scan_group = MutuallyExclusiveCallbackGroup()
+        self._misc_group = MutuallyExclusiveCallbackGroup()
+        self._timer_group = MutuallyExclusiveCallbackGroup()
 
         preview_qos = QoSProfile(
             reliability=ReliabilityPolicy.BEST_EFFORT,
@@ -96,7 +118,11 @@ class SensorSnapshotNode(Node):
         self._preview_pub = None
         if SNAPSHOT_MODE == "receiver":
             self.create_subscription(
-                String, PREVIEW_TOPIC, self._on_preview, preview_qos
+                String,
+                PREVIEW_TOPIC,
+                self._on_preview,
+                preview_qos,
+                callback_group=self._misc_group,
             )
             self.get_logger().info(
                 f"sensor_snapshot_node started (receiver: {PREVIEW_TOPIC})"
@@ -110,11 +136,33 @@ class SensorSnapshotNode(Node):
         # These subscriptions feed the low-rate UI preview only. Keep the
         # newest sensor sample and never backpressure the production streams.
         self.create_subscription(
-            Image, "/camera/image_raw", self._on_image, preview_qos
+            Image,
+            "/camera/image_raw",
+            self._on_image,
+            preview_qos,
+            callback_group=self._image_group,
         )
-        self.create_subscription(Image, "/camera/depth", self._on_depth, preview_qos)
-        self.create_subscription(String, "/survey/vision", self._on_survey_vision, 1)
-        self.create_subscription(LaserScan, "/scan", self._on_scan, preview_qos)
+        self.create_subscription(
+            Image,
+            "/camera/depth",
+            self._on_depth,
+            preview_qos,
+            callback_group=self._depth_group,
+        )
+        self.create_subscription(
+            String,
+            "/survey/vision",
+            self._on_survey_vision,
+            1,
+            callback_group=self._misc_group,
+        )
+        self.create_subscription(
+            LaserScan,
+            "/scan",
+            self._on_scan,
+            preview_qos,
+            callback_group=self._scan_group,
+        )
         self.create_subscription(
             LaserScan, "/gz/ir_left/scan", self._on_entry_ir_left, 10
         )
@@ -133,7 +181,9 @@ class SensorSnapshotNode(Node):
             self._on_confirmed_ir_right,
             10,
         )
-        self.create_timer(0.1, self._write_if_due)
+        self.create_timer(
+            0.1, self._write_if_due, callback_group=self._timer_group
+        )
         self.get_logger().info(
             f"sensor_snapshot_node started ({SNAPSHOT_MODE})"
         )
@@ -160,6 +210,11 @@ class SensorSnapshotNode(Node):
             self._survey_vision = {}
 
     def _on_image(self, msg: Image) -> None:
+        metadata = self._camera_metadata.observe(
+            msg, monotonic_s=time.monotonic(), wall_time_s=time.time()
+        )
+        if self._camera is not None:
+            self._camera.update(metadata)
         if not self._preview_processing_due("image"):
             return
         frame = self._decode_color_image(msg)
@@ -171,8 +226,12 @@ class SensorSnapshotNode(Node):
         if preview_width != width:
             frame = cv2.resize(frame, (preview_width, preview_height), interpolation=cv2.INTER_AREA)
             height, width = frame.shape[:2]
-        self._draw_recognition_overlay(frame)
+        # A physical diagnostics preview must not inherit old survey/neural
+        # annotations from the simulator's persisted status file.
+        if SENSOR_SOURCE != "physical":
+            self._draw_recognition_overlay(frame)
         self._camera = {
+            **metadata,
             "width": int(width),
             "height": int(height),
             "native_width": int(msg.width),
@@ -283,6 +342,11 @@ class SensorSnapshotNode(Node):
         return self._survey_state_cache
 
     def _on_depth(self, msg: Image) -> None:
+        metadata = self._depth_metadata.observe(
+            msg, monotonic_s=time.monotonic(), wall_time_s=time.time()
+        )
+        if self._depth is not None:
+            self._depth.update(metadata)
         if not self._preview_processing_due("depth"):
             return
         depth = self._decode_depth_image(msg)
@@ -308,6 +372,7 @@ class SensorSnapshotNode(Node):
         bgr = cv2.cvtColor(intensity, cv2.COLOR_GRAY2BGR)
         height, width = depth.shape[:2]
         self._depth = {
+            **metadata,
             "width": int(preview_width),
             "height": int(preview_height),
             "native_width": int(width),
@@ -357,6 +422,9 @@ class SensorSnapshotNode(Node):
 
         self._lidar = {
             **metadata,
+            "source": SENSOR_SOURCE,
+            "topic": "/scan",
+            "connected": True,
             "width": width,
             "height": height,
             "format": "lidar-bmp",
@@ -446,6 +514,21 @@ class SensorSnapshotNode(Node):
             now_s=now,
             stale_after_s=LIDAR_STALE_AFTER_S,
         )
+        if lidar is None:
+            lidar = disconnected_sensor(
+                label="RPLIDAR C1", topic="/scan", source=SENSOR_SOURCE
+            )
+        else:
+            lidar["source"] = SENSOR_SOURCE
+            lidar["topic"] = "/scan"
+            lidar["connected"] = lidar.get("state") == "live"
+            if not lidar["connected"]:
+                age_s = lidar.get("last_message_age_s")
+                lidar.pop("data_url", None)
+                lidar["error"] = (
+                    "ΔΕΝ ΣΥΝΔΕΘΗΚΕ — RPLIDAR C1: "
+                    f"τελευταία σάρωση πριν από {float(age_s):.1f}s"
+                )
         if self._preview_pub is not None and isinstance(lidar, dict):
             # The UI renders the scan from ranges_m. Do not send the legacy BMP
             # over DDS; it is typically ~170 kB while the numeric scan is ~7 kB.
@@ -459,8 +542,23 @@ class SensorSnapshotNode(Node):
             self._confirmed_left_available and self._confirmed_right_available
         )
         payload = {
-            "front_camera": self._camera,
-            "front_depth": self._depth,
+            "source": SENSOR_SOURCE,
+            "front_camera": with_frame_liveness(
+                self._camera,
+                label="OAK-D RGB",
+                topic="/camera/image_raw",
+                source=SENSOR_SOURCE,
+                now_s=now,
+                stale_after_s=CAMERA_STALE_AFTER_S,
+            ),
+            "front_depth": with_frame_liveness(
+                self._depth,
+                label="OAK-D depth",
+                topic="/camera/depth",
+                source=SENSOR_SOURCE,
+                now_s=now,
+                stale_after_s=CAMERA_STALE_AFTER_S,
+            ),
             "front_lidar": lidar,
             "lidar_candidates": self._lidar_candidates,
             "ir_intake": {
@@ -552,14 +650,26 @@ class SensorSnapshotNode(Node):
 def main(args=None) -> None:
     rclpy.init(args=args)
     node = SensorSnapshotNode()
+    executor = (
+        MultiThreadedExecutor(num_threads=EXECUTOR_THREADS)
+        if EXECUTOR_THREADS > 1 else SingleThreadedExecutor()
+    )
+    executor.add_node(node)
     try:
-        rclpy.spin(node)
+        executor.spin()
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
-        node.destroy_node()
+        executor.shutdown()
+        try:
+            node.destroy_node()
+        except KeyboardInterrupt:
+            pass
         if rclpy.ok():
-            rclpy.shutdown()
+            try:
+                rclpy.shutdown()
+            except KeyboardInterrupt:
+                pass
 
 
 if __name__ == "__main__":

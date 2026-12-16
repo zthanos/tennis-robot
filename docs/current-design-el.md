@@ -1,6 +1,7 @@
 # Τρέχον design του tennis robot
 
-Κατάσταση: **P2-93 — 2026-10-27**. Αυτό είναι το κεντρικό σημείο εκκίνησης
+Κατάσταση: **P2-93 μηχανολογικό baseline · P2-104 Pi runtime — 2026-12-16**.
+Αυτό είναι το κεντρικό σημείο εκκίνησης
 για τη σημερινή αρχιτεκτονική. Το φυσικό print status παραμένει στο
 [`cad/ACTIVE-PRINT-SET.md`](../cad/ACTIVE-PRINT-SET.md), ενώ το πλήρες ιστορικό
 πειραμάτων βρίσκεται στο
@@ -18,6 +19,27 @@
   είναι exact/release-candidate· τα πλαϊνά/εμπρός περιμένουν το basket mockup.
 - Canonical runtime: Ubuntu 24.04 + ROS 2 Jazzy + Gazebo Harmonic. Στο Ubuntu
   26.04 development PC χρησιμοποιείται το `docker/jazzy/run.sh`.
+
+## P2-104 — Κονσόλα και φυσικοί αισθητήρες στο Pi
+
+Η κονσόλα ξεκινά με το boot στη θύρα **8081**. Από Diagnostics ανοίγουν τα
+bench panels με το hostname του browser· το intake bench είναι legacy.
+Οι OAK-D-Lite FF και RPLIDAR C1 ξεκινούν/σταματούν από το κουμπί Sensors,
+μέσω περιορισμένου polkit. Η `tennis-robot-sensors.service` είναι installed
+αλλά **disabled στο boot** και παραμένει σταματημένη όταν δεν χρησιμοποιείται.
+
+Bench μέτρηση πλήρους launch 60 s: C1 **10,01 Hz**, RGB **29,93 Hz**,
+depth **30,59 Hz**, RGB/depth **640×480**, συνολική CPU **35,90%**
+(χωρίς snapshot **23,59%**). Τελική ρύθμιση: UDP-only Fast DDS και ένα
+snapshot thread. Αναφορά: [P2-104](hardware/p2-104-pi-console-sensors-el.md).
+
+Για αργότερα: αξιολόγηση YOLO πάνω στο OAK-D / **Myriad X** αντί για
+πρόσθετο CPU inference στο Pi, με διατήρηση του perception contract.
+Ο adapter ήδη καταναλώνει περίπου **60% ενός πυρήνα**· το detector offload
+θα εξοικονομήσει το δικό του κόστος, όχι αυτό της μετατροπής εικόνων.
+Όταν ο **brain** γίνει υπηρεσία, να εφαρμοστεί/επαληθευτεί η ίδια scoped
+διόρθωση UDP για το πρόβλημα Fast DDS shared memory / logind `RemoveIPC`.
+Δεν άλλαξε ακόμη το YOLO/perception pipeline ή το brain launch.
 
 ![P2-93 hero — terracotta F](../cad/body-panels/renders-current-p293/current-p293-hero-terracotta.png)
 

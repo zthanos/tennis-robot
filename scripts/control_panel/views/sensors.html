@@ -1,12 +1,26 @@
-        <div class="grid sensors-top diagnostics-top">
+        <div class="panel sensor-service-control" style="margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:220px;">
+            <h3 style="margin:0 0 4px;">Physical sensor drivers</h3>
+            <div id="sensorServiceDetail" style="color:var(--muted);font-size:12px;">Reading tennis-robot-sensors.service…</div>
+          </div>
+          <span id="sensorServiceState" class="service-state service-off">UNKNOWN</span>
+          <button id="sensorServiceToggle" type="button" class="secondary" disabled>Start sensors</button>
+        </div>
+        <div class="grid sensors-top diagnostics-top" style="grid-template-columns:repeat(3,minmax(0,1fr));">
           <div class="panel">
             <h3>360 deg LiDAR <span id="lidarLiveBadge" style="font-size:11px;padding:3px 7px;border-radius:999px;margin-left:6px;color:var(--muted);background:rgba(255,255,255,0.06);">WAITING</span></h3>
             <div id="lidarScanView" class="sensor-empty" style="background:#090d12;border:1px solid var(--line);border-radius:8px;min-height:200px;">waiting for LiDAR scan</div>
             <div id="lidarScanMeta" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0 2px;color:var(--muted);font-size:12px;"></div>
           </div>
           <div class="panel">
-            <h3>OAK-D Depth</h3>
+            <h3>OAK-D RGB <span id="rgbLiveBadge" class="sensor-status-badge">WAITING</span></h3>
+            <div id="sensorsCameraView" class="sensor-empty">ΔΕΝ ΣΥΝΔΕΘΗΚΕ — αναμονή RGB</div>
+            <div id="sensorsCameraMeta" class="sensor-stream-meta"></div>
+          </div>
+          <div class="panel">
+            <h3>OAK-D Depth <span id="depthLiveBadge" class="sensor-status-badge">WAITING</span></h3>
             <div id="sensorsDepthView" class="sensor-empty">waiting for depth</div>
+            <div id="sensorsDepthMeta" class="sensor-stream-meta"></div>
           </div>
         </div>
         <div class="panel" style="margin-top:14px;">

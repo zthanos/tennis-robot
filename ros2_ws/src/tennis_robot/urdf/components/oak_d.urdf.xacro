@@ -2,23 +2,20 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="oak_d_lite_mount" params="parent link_name xyz rpy update_rate">
     <link name="${link_name}">
+      <!-- User-weighed OAK-D-Lite FF: 0.062 kg. Box inertia uses the official
+           Luxonis STEP bounds 17.933 x 91.105 x 28.180 mm. -->
       <inertial>
-        <mass value="0.03"/>
-        <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+        <mass value="0.062"/>
+        <inertia ixx="4.70e-5" ixy="0" ixz="0" iyy="5.76e-6" iyz="0" izz="4.45e-5"/>
       </inertial>
+      <!-- OAK-D-Lite enclosure 17.933 x 91.105 x 28.180 mm (Luxonis STEP);
+           camera_link = RGB lens on the front glass, lenses 19.17 mm above
+           the enclosure bottom, so the box sits behind and slightly below the
+           link and never enters the field of view. -->
       <visual name="cam_vis">
-        <geometry><box size="0.04 0.10 0.04"/></geometry>
+        <origin xyz="-0.0089665 0 ${0.028180 / 2.0 - 0.01917}" rpy="0 0 0"/>
+        <geometry><box size="0.017933 0.091105 0.028180"/></geometry>
         <material name="sensor_black"/>
-      </visual>
-      <visual name="rear_mount_plate_vis">
-        <origin xyz="-0.055 0 -0.025" rpy="0 0 0"/>
-        <geometry><box size="0.085 0.11 0.018"/></geometry>
-        <material name="mount_gray"/>
-      </visual>
-      <visual name="lower_mount_stem_vis">
-        <origin xyz="-0.075 0 -0.085" rpy="0 0 0"/>
-        <geometry><box size="0.020 0.070 0.110"/></geometry>
-        <material name="mount_gray"/>
       </visual>
     </link>
     <joint name="camera_joint" type="fixed">

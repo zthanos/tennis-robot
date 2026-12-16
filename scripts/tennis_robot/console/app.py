@@ -25,6 +25,8 @@ from .database_service import DatabaseService
 from .path_service import PathService
 from .ros_service import RosService
 from .survey_service import SurveyService
+from .system_diagnostics_service import SystemDiagnosticsService
+from .sensor_service import SensorService
 
 
 @dataclass
@@ -55,6 +57,8 @@ class ConsoleApp:
         camera: CameraService,
         db: DatabaseService,
         throwing=None,
+        system_diagnostics: SystemDiagnosticsService | None = None,
+        sensor_service: SensorService | None = None,
     ) -> None:
         self.config = config
         self.command_store = command_store
@@ -66,6 +70,8 @@ class ConsoleApp:
         self.camera = camera
         self.db = db
         self.throwing = throwing
+        self.system_diagnostics_service = system_diagnostics or SystemDiagnosticsService()
+        self.sensor_service = sensor_service or SensorService()
 
     # ------------------------------------------------------------------
     # simple reads (exposed so the controller stays thin)
@@ -96,6 +102,12 @@ class ConsoleApp:
 
     def webcam_frame(self) -> dict:
         return self.camera.frame()
+
+    def system_diagnostics(self) -> dict:
+        return self.system_diagnostics_service.read()
+
+    def sensor_service_control(self, action: str) -> dict:
+        return self.sensor_service.control(action)
 
     # ------------------------------------------------------------------
     # commands

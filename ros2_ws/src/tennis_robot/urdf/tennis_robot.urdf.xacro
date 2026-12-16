@@ -9,12 +9,14 @@
   <xacro:include filename="components/lidar.urdf.xacro"/>
   <xacro:include filename="components/oak_d.urdf.xacro"/>
   <xacro:include filename="components/imu.urdf.xacro"/>
-  <xacro:include filename="components/ir_beam.urdf.xacro"/>
   <xacro:include filename="components/body_panels.urdf.xacro"/>
+  <xacro:include filename="components/p297_tower.urdf.xacro"/>
   <xacro:include filename="components/intake_debug_camera.urdf.xacro"/>
   <xacro:include filename="components/electronics_packaging.urdf.xacro"/>
   <xacro:include filename="components/flywheel_launcher.urdf.xacro"/>
   <xacro:include filename="components/compact_mechanics.urdf.xacro"/>
+  <xacro:include filename="components/flywheel_launcher_module.urdf.xacro"/>
+  <xacro:include filename="components/shared_flywheel.urdf.xacro"/>
 
   <!-- ros2_control args. sim_mode swaps the hardware backend (sim vs real).
        controllers_config is the absolute path to controllers.yaml, injected by
@@ -34,21 +36,31 @@
   <xacro:arg name="functional_shift_x" default="-0.100"/>
   <xacro:arg name="intake_cad_alignment_x" default="-0.070"/>
   <xacro:arg name="battery_center_x" default="-0.143"/>
-  <xacro:arg name="enable_compact_electronics" default="true"/>
+  <xacro:arg name="enable_compact_electronics" default="false"/>
   <!-- ONE robot: the compact CAD machine. The baseline / option-a-* packaging
        variants were archived 2026-08-27; components/archive/ keeps their xacro. -->
-  <xacro:arg name="enable_compact_mechanics" default="true"/>
+  <xacro:arg name="enable_compact_mechanics" default="false"/>
   <xacro:arg name="enable_basket_raised_holders" default="false"/>
   <xacro:arg name="intake_parent_link" default="compact_bridge_link"/>
-  <!-- The compact CAD machine permanently carries the correctly aligned
-       intake AND flywheel launcher together, so both default ON: this is the
-       machine we test. Set the env overrides only to isolate one of them. -->
-  <xacro:arg name="enable_intake" default="true"/>
-  <xacro:arg name="enable_flywheel" default="true"/>
+  <!-- P2-99c (c+d1a): the legacy dual-wheel intake (cheeks, ramp, bridge,
+       hood, basket rails) and the fixed +20 deg launcher are NOT part of the
+       active design and default OFF. Their xacro stays only until step (d1b)
+       replaces them with the shared tilting flywheel; the env overrides
+       ROBOT_ENABLE_INTAKE / ROBOT_ENABLE_FLYWHEEL re-enable them for legacy
+       studies only. -->
+  <xacro:arg name="enable_intake" default="false"/>
+  <xacro:arg name="enable_flywheel" default="false"/>
+  <!-- P2-99c (d1b): active mechanism (shared tilting flywheel, P2-93 arch,
+       R75 ski, fixed P2-71 basket) ON; legacy lifting bin v2 OFF. -->
+  <xacro:arg name="enable_shared_flywheel" default="true"/>
+  <xacro:arg name="enable_legacy_basket" default="false"/>
+  <!-- Sim-only intake debug camera (legacy intake corridor view): off by
+       default since P2-99c; ROBOT_ENABLE_INTAKE_DEBUG_CAMERA=true for legacy studies. -->
+  <xacro:arg name="enable_intake_debug_camera" default="false"/>
   <xacro:arg name="flywheel_max_vel" default="320.0"/>
   <xacro:arg name="flywheel_nip_gap" default="0.058"/>
-  <xacro:arg name="basket_empty_mass" default="1.012"/>
-  <xacro:arg name="basket_payload_mass" default="0.0"/>
+  <xacro:arg name="basket_empty_mass" default="1.70"/>
+  <xacro:arg name="basket_payload_mass" default="2.565"/>
   <xacro:arg name="basket_lift_travel" default="0.100"/>
   <xacro:arg name="basket_lift_overtravel" default="0.010"/>
   <xacro:arg name="basket_launch_tilt_rad" default="0.0"/>
@@ -99,10 +111,26 @@
   <xacro:arg name="basket_hood_rear_clearance_z" default="0.120"/>
   <xacro:arg name="basket_hood_front_clearance_z" default="0.135"/>
 
-  <xacro:property name="chassis_x" value="0.92"/>
-  <xacro:property name="chassis_y" value="0.58"/> 
-  <xacro:property name="chassis_z" value="0.014"/> 
-  <xacro:property name="chassis_mass" value="7.2"/> 
+  <!-- P2-99c (c): whole-robot mass model = v3 bench (the only documented
+       whole-robot mass model of the active design; nothing is weighed yet).
+       Its 10.0 kg lump at CAD (100, 0, 120) mm is split: drive wheels,
+       drive motors and the C1 are their own links, base_link keeps the rest
+       at the CoM that preserves the lump's CoM. -->
+  <xacro:property name="v3_lump_mass" value="10.0"/>
+  <xacro:property name="v3_lump_com_mm" value="${[100.0, 0.0, 120.0]}"/>
+  <xacro:property name="wheel_mass_each" value="0.25"/>
+  <xacro:property name="motor_mass_each" value="0.65"/>
+  <xacro:property name="c1_mass" value="0.110"/>
+  <xacro:property name="wheel_axle_cad_mm" value="${[117.5, 0.0, 85.0]}"/>
+  <xacro:property name="c1_com_cad_mm" value="${[-198.5, 110.0, 390.0 + 41.3 / 2.0]}"/>
+  <xacro:property name="drive_separate_mass" value="${4.0 * (wheel_mass_each + motor_mass_each)}"/>
+  <xacro:property name="base_mass" value="${v3_lump_mass - drive_separate_mass - c1_mass}"/>
+  <xacro:property name="base_com_x_mm"
+      value="${(v3_lump_mass * v3_lump_com_mm[0] - drive_separate_mass * wheel_axle_cad_mm[0] - c1_mass * c1_com_cad_mm[0]) / base_mass}"/>
+  <xacro:property name="base_com_y_mm"
+      value="${(v3_lump_mass * v3_lump_com_mm[1] - c1_mass * c1_com_cad_mm[1]) / base_mass}"/>
+  <xacro:property name="base_com_z_mm"
+      value="${(v3_lump_mass * v3_lump_com_mm[2] - drive_separate_mass * wheel_axle_cad_mm[2] - c1_mass * c1_com_cad_mm[2]) / base_mass}"/>
   <!-- base_link is the chassis plate centre. The plate top is 52 mm above
        ground, below the 85 mm motor-shaft/wheel-axle centreline. -->
   <xacro:property name="base_link_height" value="0.045"/>
@@ -114,14 +142,18 @@
        symmetrically about the chassis center (±wheel_base_x). All four share the
        same wheel_z and radius so their ground contacts are coplanar and the
        (now level, un-pitched) robot sits flat. Casters removed. -->
-  <xacro:property name="wheel_base_x" value="0.33"/>  <!-- rear at -x, front at +x; wheelbase = 0.66 m -->
-  <xacro:property name="wheel_y" value="0.35"/>
+  <!-- P2-99c (c): v3 axles at CAD X-65 / X300 (modular-chassis-v3.scad),
+       i.e. +-0.1825 about base_link (D1); wheelbase 0.365 m. Wheel centres
+       Y+-297 (track 0.594 m), tyre width 83 mm. Radius 85 mm is the reference
+       value (loaded radius 82..90 mm unmeasured). -->
+  <xacro:property name="wheel_base_x" value="0.1825"/>
+  <xacro:property name="wheel_y" value="0.297"/>
   <xacro:property name="wheel_radius" value="0.085"/>  <!-- 170 mm diameter (HPI Dirt Buster Block) -->
   <xacro:property name="wheel_z" value="${wheel_radius - base_link_height}"/>
-  <xacro:property name="wheel_width" value="0.08"/>
-  <xacro:property name="wheel_mass" value="0.25"/>
+  <xacro:property name="wheel_width" value="0.083"/>
+  <xacro:property name="wheel_mass" value="${wheel_mass_each}"/>
   <xacro:property name="wheel_separation" value="${2.0 * wheel_y}"/>
-  <xacro:property name="motor_y" value="${chassis_y / 2.0 - 0.05}"/>
+  <xacro:property name="motor_y" value="0.220"/>  <!-- FIT0403 inline on the v3 rails, Y+-220 -->
   <xacro:property name="motor_radius" value="0.03"/>
   <xacro:property name="motor_length" value="0.10"/>
 
@@ -156,73 +188,48 @@
   <xacro:property name="intake_conveyor_length" value="0.200"/>
   <xacro:property name="scooper_pitch" value="0.1745"/>  <!-- 10 degrees; funnel-cheek tilt -->
 
-  <!-- LiDAR height datum. The CAD/mechanical source of truth is the SCAN PLANE
-       at 498 mm above ground, NOT the link origin: the gpu_lidar sensor sits
-       lidar_sensor_scan_offset above lidar_link (see components/lidar.urdf.xacro),
-       and lidar_link itself sits base_link_height above ground. Deriving the
-       mount height keeps all three terms in one place — hardcoding 0.498 here
-       silently placed the scan plane at 0.578 m.
+  <!-- P2-99c D1: CAD ground frame -> base_link. base_link stays at the
+       skid-steer rotation centre (axle midpoint) 45 mm above ground; in the
+       v3 CAD (cad/modular-test-chassis/modular-chassis-v3.scad, axles
+       X-65/+300; body F icr=[117,0]) that point is CAD X+117.5. EVERY CAD
+       position that enters this URDF goes through these two terms; do not
+       hardcode a converted base_link value anywhere else. -->
+  <xacro:property name="cad_to_base_x" value="-0.1175"/>
+  <xacro:property name="cad_to_base_z" value="${-base_link_height}"/>
 
-       RAISED 0.498 -> 0.5535 (2026-08-27). At 0.498 the lidar_link sat at
-       ground 0.463, so head_vis (r=0.047, length 0.045, CENTRED on the link)
-       spanned ground 0.4405..0.4855 — entirely INSIDE the shell, whose roof
-       panel top is at ground 0.494. The scan plane cleared that roof by only
-       4 mm, against the CAD's own 8 mm scan_clearance rule, and worked purely
-       because the chassis is level.
-
-       The shell is deliberately tall: its height is set by the basket in its
-       RAISED position, where the basket feeds the flywheel (the lowered
-       position serves the intake). So the roof does not come down to the
-       CAD's older uniform_shell_top_z = 463 — the LiDAR goes up instead.
-
-       Datum derivation, so it can be re-derived if the roof moves:
-         roof panel top (ground)          0.494
-         + head clearance above the roof  0.002   (CAD sensor_roof_offset = +2)
-         + half of head_vis               0.0225
-         + lidar_sensor_scan_offset       0.035
-         = 0.5535
-       giving lidar_link at ground 0.5185 and the head bottom at 0.496, i.e.
-       resting 2 mm proud of the roof instead of buried 31 mm inside it.
-       NOTE: the CAD lidar-pod-study models a 30 mm sensor whose scan plane is
-       at its top; this URDF uses a 45 mm head with a 35 mm sim-only offset.
-       That 30/45 mm discrepancy is unreconciled and is NOT resolved here. -->
-  <xacro:property name="lidar_scan_plane_z_ground" value="0.5535"/>
-  <xacro:property name="lidar_sensor_scan_offset" value="0.035"/>
-  <xacro:property name="lidar_mount_z"
-      value="${lidar_scan_plane_z_ground - base_link_height - lidar_sensor_scan_offset}"/>
-  <xacro:property name="lidar_xyz" value="-0.42 0 ${lidar_mount_z}"/>
+  <!-- RPLIDAR C1 on the P2-97 tower, P2-99b position B (FIT-CHECK until the
+       two dummy measurements are entered; change ONLY these CAD values):
+       docs/hardware/p2-99b-panel-collar-rplidar-c1-pedestal-el.md.
+         C1 centre (CAD mm)      [-198.5, +110]
+         C1 base (pedestal top)  Z390.0
+         scan plane              Z419.8 = base + 29.8 (SLAMTEC datasheet v1.1)
+       lidar_link is the C1 BASE (mounting face); the gpu_lidar sits
+       lidar_sensor_scan_offset above it, inside the modelled optical window
+       of components/lidar.urdf.xacro. Replaces the 2026-08-27 sim-only
+       0.5535 m datum above the old box shell. -->
+  <xacro:property name="lidar_cad_x_mm" value="-198.5"/>
+  <xacro:property name="lidar_cad_y_mm" value="110.0"/>
+  <xacro:property name="lidar_cad_base_z_mm" value="390.0"/>
+  <xacro:property name="lidar_sensor_scan_offset" value="0.0298"/>
+  <xacro:property name="lidar_mount_z" value="${lidar_cad_base_z_mm * 0.001 + cad_to_base_z}"/>
+  <xacro:property name="lidar_scan_plane_z_ground"
+      value="${lidar_cad_base_z_mm * 0.001 + lidar_sensor_scan_offset}"/>
+  <xacro:property name="lidar_xyz"
+      value="${lidar_cad_x_mm * 0.001 + cad_to_base_x} ${lidar_cad_y_mm * 0.001} ${lidar_mount_z}"/>
   <xacro:property name="lidar_rpy" value="0 0 0"/>  <!-- level chassis: horizontal scan plane -->
-  <!-- OAK-D. MOVED FORWARD 0.535 -> 0.690 (2026-08-27). The frozen intake
-       extends the robot much further forward than the body panels do: the
-       cheek mouth is at base_link x=0.705 and the CAD nose front
-       (external-panel-study nose_front_x=790, i.e. base_link 0.690) agrees
-       with it. At x=0.535 the camera sat 155-170 mm BEHIND the actual front
-       edge, cantilevered over the flywheel with the cheeks and ramp reaching
-       out past it.
-
-       Height is unchanged at 0.443 (ground 0.488), which already satisfies
-       "above the flywheel opening" and keeps the calibrated aim:
-         flywheel exit at the nose  ground 0.2987, opening d=116 -> top 0.357
-         camera body bottom          ground 0.463  -> 106 mm above the opening
-         ball centre at the nose     ground 0.2987, ball top 0.332
-                                                   -> 131 mm of launch clearance
-         camera head top             ground 0.5127
-         LiDAR scan plane            ground 0.5535 -> 40.8 mm clear, no occlusion
-       (at the old 0.498 scan plane this camera cut the forward sector by
-       14.7 mm; raising the LiDAR fixed that, see the datum block above.)
-
-       KNOWN GAP: components/body_panels.urdf.xacro still models the OLD short
-       shell, front face at base_link 0.46 — 230 mm behind the CAD nose. The
-       camera mount therefore still hangs in free air here. Extending the shell
-       to the CAD nose, and cutting the launcher exit opening in it, is a
-       separate task and is NOT done here. -->
-       The literal below is a CAD-frame X: functional_shift_x (-0.100 on the
-       compact variant) converts it to base_link. 0.790 IS the CAD
-       nose_front_x, so compact lands at base_link 0.690, next to the cheek
-       mouth which compact_mechanics hardcodes at base_link 0.705 (CAD 805).
-       Writing 0.690 here would double-shift it to 0.590. -->
-  <xacro:property name="camera_xyz" value="${0.790 + functional_shift_x} 0 0.443"/>
-  <xacro:property name="camera_rpy" value="0 0.273 0"/>  <!-- forward-down tilt ~15.6deg; preserves the old world aim (0.22 cam + 0.053 chassis pitch) now that the chassis is level -->
+  <!-- OAK-D-Lite FF (P2-99e-b, docs/hardware/p2-99e-b-oak-d-lite-ff-el.md):
+       position B, RGB lens on the body-F front face at CAD [508, 0, 300] mm,
+       25 deg down (cad/arch-tilt-p293/p299e-oak-lite.scad oak_lens /
+       oak_pitch_deg), on the p299e bracket from the arch upper beam.
+       camera_link = RGB optical centre at the front glass, through D1:
+       base_link [0.3905, 0, 0.255], pitch 0.436332 rad. Horizon visible,
+       ground from ~0.23 m ahead of the lens, no robot body in the field of
+       view at -3/0/+20 deg (CAD ray cast). -->
+  <xacro:property name="oak_lens_cad_mm" value="${[508.0, 0.0, 300.0]}"/>
+  <xacro:property name="oak_pitch_deg" value="25.0"/>
+  <xacro:property name="camera_xyz"
+      value="${oak_lens_cad_mm[0] * 0.001 + cad_to_base_x} ${oak_lens_cad_mm[1] * 0.001} ${oak_lens_cad_mm[2] * 0.001 + cad_to_base_z}"/>
+  <xacro:property name="camera_rpy" value="0 ${radians(oak_pitch_deg)} 0"/>
   <xacro:property name="sensor_update_rate" value="31.25"/>
 
   <!-- Sim-only debug camera (intake_debug_camera.urdf.xacro): mounted ahead
@@ -235,50 +242,30 @@
   <xacro:property name="intake_debug_camera_xyz" value="${0.78 + functional_shift_x} 0 0.06"/>
   <xacro:property name="intake_debug_camera_rpy" value="0 0.339 3.14159"/>
 
-  <!-- Throat beam crosses the corridor at ball-centre height (40 mm above
-       ground = -0.005 in base_link) just AHEAD of the intake wheels: the
-       wheel cylinders span x = nip_x ± Rw = 0.53..0.65, so a beam inside
-       that band would stare at the wheels and read permanently broken.
-       At x=0.720 it fires before first wheel contact, leaving time to start
-       or maintain the rollers. Collection confirmation is the BASKET beam
-       pair below — see gazebo_extras_node.py. -->
-  <xacro:property name="ir_x" value="${0.720 + functional_shift_x}"/>
-  <xacro:property name="ir_y" value="0.105"/>
-  <xacro:property name="ir_z" value="-0.005"/>
-  <!-- Basket confirmation beam is behind the retention lip, halfway down the
-       internal management tray. A ball on the external receiver is not yet
-       collected and must keep the intake running until it crosses this beam. -->
-  <xacro:property name="basket_ir_x" value="${float($(arg basket_floor_front_x)) - float($(arg basket_management_run)) / 2.0 + functional_shift_x}"/>
-  <xacro:property name="basket_ir_y" value="0.105"/> 
-  <!-- Beam height 0.075 above court: ABOVE a court ball's top (0.066) so the
-       ray cannot clip balls standing beside the robot through the open wire
-       mesh (run 11: 4 false credits, one-sided ir hits 2-11 cm from one
-       sensor), yet still well below a tray-rolling ball's top (0.096). -->
-  <xacro:property name="basket_ir_z" value="${float($(arg basket_floor_top_z)) + float($(arg basket_management_rise)) / 2.0 + 0.045 - base_link_height}"/>
 
   <xacro:property name="max_linear_acceleration" value="2.0"/> 
   <xacro:property name="max_angular_acceleration" value="4.0"/>
 
   <xacro:tennis_robot_base
-      chassis_x="${chassis_x}"
-      chassis_y="${chassis_y}"
-      chassis_z="${chassis_z}"
       base_link_height="${base_link_height}"
-      chassis_mass="${chassis_mass}"
-      entry_beam_x="${ir_x}"
-      entry_beam_z="${ir_z}"
-      entry_beam_width="${2.0 * ir_y}"/>
+      cad_to_base_x="${cad_to_base_x}"
+      cad_to_base_z="${cad_to_base_z}"
+      base_mass="${base_mass}"
+      base_com_x_mm="${base_com_x_mm}"
+      base_com_y_mm="${base_com_y_mm}"
+      base_com_z_mm="${base_com_z_mm}"
+/>
 
   <!-- Motors are fixed to the chassis top. Each shaft shares its x/z centre
        with the corresponding wheel joint; only y differs along the shaft. -->
   <xacro:drive_motor side="rear_left" y="${motor_y}" motor_x="-${wheel_base_x}"
-      shaft_z="${wheel_z}" radius="${motor_radius}" length="${motor_length}" mass="0.65"/>
+      shaft_z="${wheel_z}" radius="${motor_radius}" length="${motor_length}" mass="${motor_mass_each}"/>
   <xacro:drive_motor side="rear_right" y="-${motor_y}" motor_x="-${wheel_base_x}"
-      shaft_z="${wheel_z}" radius="${motor_radius}" length="${motor_length}" mass="0.65"/>
+      shaft_z="${wheel_z}" radius="${motor_radius}" length="${motor_length}" mass="${motor_mass_each}"/>
   <xacro:drive_motor side="front_left" y="${motor_y}" motor_x="${wheel_base_x}"
-      shaft_z="${wheel_z}" radius="${motor_radius}" length="${motor_length}" mass="0.65"/>
+      shaft_z="${wheel_z}" radius="${motor_radius}" length="${motor_length}" mass="${motor_mass_each}"/>
   <xacro:drive_motor side="front_right" y="-${motor_y}" motor_x="${wheel_base_x}"
-      shaft_z="${wheel_z}" radius="${motor_radius}" length="${motor_length}" mass="0.65"/>
+      shaft_z="${wheel_z}" radius="${motor_radius}" length="${motor_length}" mass="${motor_mass_each}"/>
 
   <xacro:drive_wheel
       side="rear_left"
@@ -406,6 +393,7 @@
         length="${intake_conveyor_length}"
         mass="0.14"/>
   </xacro:if>
+  <xacro:if value="$(arg enable_legacy_basket)">
   <xacro:ball_basket
       parent="base_link"
       floor_front_x="${float($(arg basket_floor_front_x))}"
@@ -429,8 +417,16 @@
       launch_tilt_rad="${float($(arg basket_launch_tilt_rad))}"
       floor_thickness="${float($(arg basket_floor_thickness))}"
       cad_support_details="$(arg basket_cad_support_details)"/>
-  <xacro:battery_pack parent="base_link"
-      center_x="${float($(arg battery_center_x))}"/>
+  </xacro:if>
+  <xacro:if value="$(arg enable_shared_flywheel)">
+    <xacro:shared_flywheel_module parent="base_link"
+        cad_to_base_x="${cad_to_base_x}" cad_to_base_z="${cad_to_base_z}"
+        max_vel="${float($(arg flywheel_max_vel))}"/>
+    <xacro:active_mechanism_structure parent="base_link"
+        cad_to_base_x="${cad_to_base_x}" cad_to_base_z="${cad_to_base_z}"/>
+  </xacro:if>
+  <xacro:power_packs parent="base_link"
+      cad_to_base_x="${cad_to_base_x}" cad_to_base_z="${cad_to_base_z}"/>
 
   <xacro:if value="$(arg enable_compact_electronics)">
     <xacro:compact_electronics_packaging
@@ -451,9 +447,14 @@
       link_name="lidar_link"
       xyz="${lidar_xyz}"
       rpy="${lidar_rpy}"
-      mount_z="${lidar_mount_z}"
       scan_offset_z="${lidar_sensor_scan_offset}"
+      mass="${c1_mass}"
       update_rate="${sensor_update_rate}"/>
+  <!-- P2-97 electronics tower + P2-99b panel/collar and C1 pedestal. -->
+  <xacro:p297_tower parent="base_link"
+      cad_to_base_x="${cad_to_base_x}" cad_to_base_z="${cad_to_base_z}"
+      c1_x_mm="${lidar_cad_x_mm}" c1_y_mm="${lidar_cad_y_mm}"
+      c1_base_z_mm="${lidar_cad_base_z_mm}"/>
 
   <xacro:oak_d_lite_mount
       parent="base_link"
@@ -463,7 +464,7 @@
       update_rate="${sensor_update_rate}"/>
 
   <!-- Sim-only: no real-hardware equivalent. -->
-  <xacro:if value="$(arg sim_mode)">
+  <xacro:if value="${'$(arg sim_mode)' == 'true' and '$(arg enable_intake_debug_camera)' == 'true'}">
     <xacro:intake_debug_camera
         parent="base_link"
         link_name="intake_debug_camera_link"
@@ -482,49 +483,28 @@
       update_rate="100"
       topic="/gz/imu"/>
 
-  <xacro:ir_beam_sensor
-      parent="base_link"
-      link_name="ir_left_link"
-      joint_name="ir_left_joint"
-      xyz="${ir_x} -${ir_y} ${ir_z}"
-      rpy="0 0 1.5708"
-      topic="/gz/ir_left"
-      update_rate="${sensor_update_rate}"/>
-  <xacro:ir_beam_sensor
-      parent="base_link"
-      link_name="ir_right_link"
-      joint_name="ir_right_joint"
-      xyz="${ir_x} ${ir_y} ${ir_z}"
-      rpy="0 0 -1.5708"
-      topic="/gz/ir_right"
-      update_rate="${sensor_update_rate}"/>
-  <xacro:ir_beam_sensor
-      parent="base_link"
-      link_name="basket_ir_left_link"
-      joint_name="basket_ir_left_joint"
-      xyz="${basket_ir_x} -${basket_ir_y} ${basket_ir_z}"
-      rpy="0 0 1.5708"
-      topic="/gz/basket_ir_left"
-      update_rate="${sensor_update_rate}"/>
-  <xacro:ir_beam_sensor
-      parent="base_link"
-      link_name="basket_ir_right_link"
-      joint_name="basket_ir_right_joint"
-      xyz="${basket_ir_x} ${basket_ir_y} ${basket_ir_z}"
-      rpy="0 0 -1.5708"
-      topic="/gz/basket_ir_right"
-      update_rate="${sensor_update_rate}"/>
+  <!-- IR break beams (P2-99c): Mega D36 = entry beam, D37 = exit/confirmation
+       beam. Their geometry belonged to the legacy intake/bin and is removed
+       from the sim; the signal contract (gazebo_extras_node subscribes to
+       /gz/ir_*/scan and /gz/basket_ir_*/scan, collector_interface
+       entry_beam_broken) is unchanged and simply receives no data.
+       OPEN CAD ITEM: the two beam positions on the shared flywheel are not
+       defined; they are required for collection confirmation (S5) and come
+       back here once defined. -->
 
   <xacro:tennis_robot_ros2_control
       sim_mode="$(arg sim_mode)"
       controllers_config="$(arg controllers_config)"
       intake_max_vel="${intake_wheel_max_vel}"
       enable_intake="$(arg enable_intake)"
-      enable_flywheel="$(arg enable_flywheel)"
+      enable_flywheel="${'$(arg enable_flywheel)' == 'true' or '$(arg enable_shared_flywheel)' == 'true'}"
       flywheel_max_vel="${float($(arg flywheel_max_vel))}"
       basket_lift_travel="${float($(arg basket_lift_travel))}"
       enable_assist="$(arg enable_assist)"
-      enable_conveyor="$(arg enable_conveyor)"/>
+      enable_conveyor="$(arg enable_conveyor)"
+      enable_basket_lift="$(arg enable_legacy_basket)"
+      enable_tilt="$(arg enable_shared_flywheel)"/>
 
-  <xacro:robot_body_panels parent="base_link" chassis_z="${chassis_z}"/>
+  <xacro:robot_body_panels parent="base_link"
+      cad_to_base_x="${cad_to_base_x}" cad_to_base_z="${cad_to_base_z}"/>
 </robot>

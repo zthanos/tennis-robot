@@ -4415,3 +4415,633 @@ drive test.
 
 Κατάσταση: `P2_93_ARCH_TILT_FIRST_WAVE_RELEASE_PASS`.
 ΠΑΥΣΗ.
+
+### P2-93b — κρυμμένη σύγκρουση tilt ↔ arch και μόνιμος exact-solid κανόνας
+
+Εύρημα χρήστη/ανεξάρτητου CAD audit: το παλιό `tilt_arch` αφαιρούσε πριν από
+την τομή ένα κουτί 120×100×150 mm γύρω από carrier/KFL08 και δύο κουτιά
+90×70×70 mm γύρω από τα stops. Χωρίς τα masks, το αρχικό overlap ήταν
+περίπου 13,86 cm³. Η πρακτική καταργήθηκε: collision QA σημαίνει raw
+intersection των released/installed solids, coplanar contact σημαίνει
+μηδενικό όγκο και κανένα "mating/declared interface" δεν αφαιρείται.
+
+Διορθώθηκαν μόνο οι installed poses των tilt interfaces. Ο FIT carrier πήγε
+`+Y 28 mm`, ο KFL08 πήγε `+Y 24 mm` και 36,73 mm πίσω κατά μήκος του ίδιου
+Tr8 axis (`X274/Z112,653`), και τα stops από `Y±205` σε `Y±194`. Nut carriage,
+AS5600 και magnet cap δεν μετακινήθηκαν. Το KFL08 διατηρεί ακριβώς τον ίδιο
+άξονα· η μετατόπιση είναι αξονική, όχι lateral shim. Τα printable solids δεν
+άλλαξαν, άρα η αλλαγή αφορά τη θέση σύσφιξης/έδρασης στο dry assembly και όχι
+νέο περίγραμμα STL.
+
+Απογραφή άλλων εξαιρέσεων που αφαιρέθηκαν/ελέγχθηκαν:
+
+- P2-79 `p279-exact-qa.scad`: αφαιρέθηκαν saddle/corner contact boxes· raw
+  chassis result `2,10e-10 mm³` (μηδενικού όγκου contact).
+- P2-81 rear pod: αφαιρέθηκαν το 0,01 mm post-contact slab και τα
+  epsilon-shrunk control bodies· posts `EMPTY`, controls raw zero-volume.
+- P2-85 ski: το legacy frame probe πλέον περιλαμβάνει ολόκληρο ski mount
+  (ski+brackets+forks), raw `5,82e-12 mm³`, και μπήκε στο μόνιμο suite.
+- P2-86b panels F: κανένα mask· οι coplanar chassis/splice/control contacts
+  καταγράφονται `PASS_ZERO_VOLUME`, ενώ κάθε θετικός όγκος αποτυγχάνει.
+- P2-88 tool access: δεν υπήρχε solid mask· διορθώθηκε το παραπλανητικό
+  σχόλιο και οι bore axes παραμένουν ξεχωριστό exact gate.
+- P2-90b installation: αφαιρέθηκε το `frame_without_pod_support_contacts()`·
+  η raw base path περνά με μηδενικού όγκου τελική επαφή.
+- P2-93: αφαιρέθηκαν `arch_for_moving_qa()` και `tilt_for_arch_qa()` και
+  όλα τα checks χρησιμοποιούν απευθείας arch/tilt solids.
+- Επιπλέον διορθώθηκε το P2-70 rear-pod frame probe ώστε να περιλαμβάνει τα
+  mount feet (raw zero-volume), και αφαιρέθηκε το obsolete P2-53 arm/launcher
+  QA helper που κατασκεύαζε forbidden target με cube subtraction.
+
+Ο μόνιμος `cad/check-exact-solid-policy.py` τρέχει πριν από το active
+assemblability suite και απορρίπτει masked intersections/QA difference
+helpers. Coverage/set-difference gates που δεν είναι collision tests
+παραμένουν ρητά διακριτά.
+
+Το μόνο `parts.py` pose diff είναι:
+
+```diff
+-    ("tilt_fit_carrier", "tilt", "p293", "fit_carrier_installed();"),
+-    ("tilt_kfl08", "tilt", "p293", "kfl08_installed();"),
++    ("tilt_fit_carrier", "tilt", "p293", "fit_carrier_installed(); // P2-93b +Y 28 mm"),
++    ("tilt_kfl08", "tilt", "p293", "kfl08_installed(); // P2-93b axis station X274 Z112.653, +Y 24 mm"),
+-    ("tilt_stop_L", "tilt", "p293+phase1", "translate(gpoint(20,[20,205,115])+[-72,0,-7]) rotate([0,0,180]) upper_stop();"),
+-    ("tilt_stop_R", "tilt", "p293+phase1", "translate(gpoint(20,[20,-205,115])+[-72,0,-7]) upper_stop();"),
++    ("tilt_stop_L", "tilt", "p293+phase1", "translate(gpoint(20,[20,194,115])+[-72,0,-7]) rotate([0,0,180]) upper_stop();"),
++    ("tilt_stop_R", "tilt", "p293+phase1", "translate(gpoint(20,[20,-194,115])+[-72,0,-7]) upper_stop();"),
+```
+
+Αυτούσιο τελικό output του ανεξάρτητου gate:
+
+```text
+  arch                     vol=    945333 mm3
+  tilt_fit_carrier         vol=     50629 mm3
+  tilt_kfl08               vol=     44669 mm3
+  tilt_nut_carriage        vol=     39135 mm3
+  tilt_stop_L              vol=     44704 mm3
+  tilt_stop_R              vol=     44704 mm3
+  tilt_as5600_pod          vol=     14410 mm3
+  tilt_magnet_cap          vol=      1601 mm3
+
+0 collisions > 0.5 mm3 (0 export failures)
+```
+
+Regression: P2-93 `PASS_EMPTY` για arch↔tilt, fixed tilt↔moving,
+−10…+20°, hole axes, printed↔printed M4, tool/install paths· 20/20 one-body,
+max underside 28,73 mm², analytical strength PASS με max utilization 0,877.
+Όλα τα 13 arch STL επανεξήχθησαν byte-identical. Κανένα arch STL δεν άλλαξε.
+
+Κατάσταση: `P2_93B_RAW_EXACT_SOLID_PASS`.
+ΠΑΥΣΗ.
+
+### P2-94 — υποχρεωτικό raw collision gate πριν από εκτύπωση
+
+Το βήμα είναι αποκλειστικά τεκμηρίωση: δεν άλλαξε SCAD, STL, `parts.py`, QA
+κώδικας ή installed pose. Το `cad/independent-check/collide.py` ορίζεται ως
+υποχρεωτικό pre-print gate. Κάθε νέο ή αλλαγμένο robot-installed STL πρέπει
+να δηλώνεται πρώτα στο `parts.py` στην πραγματική θέση συναρμολόγησης. Δεν
+επιτρέπεται αφαίρεση «declared mating», contact, fastener ή interface όγκου
+πριν από raw exact-solid intersection. Η σήμανση μιας επικάλυψης ως
+σκόπιμη καταγράφει την πρόθεση, αλλά δεν είναι whitelist και δεν δίνει PASS.
+
+Το `ACTIVE-PRINT-SET.md` έχει πλέον κανονική κατάσταση για κάθε ενεργό STL:
+`CONCEPT`, `FIT-CHECK` ή `RELEASED`. RELEASED απαιτεί και raw 0 collisions
+στο εφαρμοστέο installed set και φυσικό PASS από τυπωμένο interface coupon ή
+την ίδια ήδη συναρμολογημένη διεπαφή. Για εκτύπωση άνω των 4 ωρών προηγείται
+Cut coupon στο Bambu Studio. Όταν η αντοχή δεν είναι αντικείμενο της δοκιμής,
+η πρώτη εκτύπωση είναι draft με 2 τοιχώματα και 10% infill.
+
+Η αυτούσια πλήρης εκτέλεση με το default `--min-vol 0.5` έδωσε 29
+συγκρούσεις και 0 export failures. Επειδή αυτό κρύβει τέσσερις θετικούς
+όγκους `0,00020…0,00030 mm³`, το P2-94 release command είναι:
+
+```bash
+cd cad/independent-check
+OPENSCAD_BIN=/snap/bin/openscad-nightly \
+  uv run --with manifold3d --with trimesh --with numpy \
+  python collide.py --min-vol 0.0001
+```
+
+Αποτέλεσμα: **33 collisions > 0.0001 mm³, 0 export failures**. Τέσσερις
+πρόσθετες τιμές `1,36e-15…7,05e-13 mm³` με `--min-vol 0` είναι numerical
+surface-contact noise και όχι στερεός όγκος. Η πλήρης ονομαστική λίστα,
+όγκος, κατηγορία και αιτιολόγηση βρίσκεται στο
+`cad/independent-check/README.md`: 11 πραγματικές, 11 σκόπιμες και 11
+surrogate. Και οι 33 παραμένουν blocking για το part/set που τις εισάγει.
+
+Κατάσταση: `P2_94_DOCUMENTED_PRE_PRINT_COLLISION_GATE_BLOCKED_33`.
+ΠΑΥΣΗ.
+
+### P2-95 — πλήρης σκηνή και raw scene gate
+
+Το `current_robot()` περιλαμβάνει πλέον Parkside docks/drawers,
+UGREEN holder/caps/retainer, rear-foot wedges, MPU mount, AS5600 cover και
+FIT0186 hardware στην οπή του carrier στη −Y πλευρά. Το gearbox length
+17 mm είναι ρητά provisional envelope, όχι μετρημένη διάσταση. Το P2-71
+basket κλείνει στο X225. Το rear-F assembly παίρνει ρητό context argument
+και δεν ξανασχεδιάζει pod/frame/drive. Δεν άλλαξε κανένα STL ή printable solid.
+
+Υποχρεωτικό gate είναι το `scene_check.py` μέσω
+`bash cad/check-current-scene.sh`, ενταγμένο στην αρχή του active
+assemblability suite. Το wrapper φυλάσσει την παλιά cache και κάνει fresh
+exports, επειδή το εργαλείο δεν ελέγχει source mtime/content. Τα
+`scene_check.py`/`scadtree.py` καταγράφηκαν ακριβώς όπως δόθηκαν, χωρίς αλλαγή.
+
+Fresh αποτέλεσμα: 106 bodies σε κάθε −3/0/+20°, 0 duplicates, 0 export
+failures, **115 collisions και 3 contained pairs**, exit 1. Σύνολο 118
+ζευγών: **45 πραγματικές, 28 σκόπιμες και 45 surrogate**. Το αυτούσιο
+stdout, ο πίνακας όλων των ζευγών και οι περιορισμοί ανακάλυψης/ομαδοποίησης
+βρίσκονται στο `cad/independent-check/P2-95-report.md`.
+
+Το v1 cable bulkhead παραμένει ενεργό στον v2 exporter και στη σκηνή:
+5.438,3/4.714,2 mm³ με side frames και 5.096,0 mm³ με κάθε βάση. Δεν
+αφαιρέθηκε για να καθαρίσει το gate· bulkhead/feet έγιναν CONCEPT.
+Οι παλιές 22 ενδείξεις RELEASED έγιναν FIT-CHECK μέχρι νέο full-scene και
+physical coupon PASS. Τα user `parts.py` edits και τα 3MF έμειναν εκτός.
+
+Κατάσταση: `P2_95_FULL_SCENE_GATE_FAIL_115_PLUS_3_CONTAINED`.
+ΠΑΥΣΗ.
+
+### P2-99c (α) — LiDAR C1 + κέλυφος F στο sim, gates 0–3 (ΣΤΑΣΗ στο 3)
+
+Αποφάσεις χρήστη: D1 `base_link` στο μέσο των αξόνων, `cad_to_base =
+[−0,1175, 0, −0,045]` (ένα xacro property)· D2 OAK ≈25° στο βήμα (β)· D3 ο
+παλιός μηχανισμός μένει γνωστό κενό, εκτός από ό,τι περνά πάνω από ground
+0,375 m. Απογραφή: `docs/validation/p2-99c-sim-cad-inventory-el.md`.
+
+Αλλαγές (μη committed ακόμη):
+
+- `tennis_robot.urdf.xacro`: `cad_to_base_x/z` και C1 από τα CAD
+  `[-198,5, +110]`, βάση Z390 → `lidar_xyz [-0.316, 0.110, 0.345]`, scan
+  ground 0,4198, offset 0,0298.
+- `lidar.urdf.xacro`: C1 55,6×55,6×41,3, ως base 23,1 mm + cap. Το παράθυρο
+  23,1…35,5 mm είναι sim-only. Χωρίς ιστό· μάζα 0,05 kg ως τώρα (mass-neutral,
+  τα 110 g στο (γ)).
+- Νέο `p297_tower.urdf.xacro`: stack 138×190 Z64…323, E-stop Ø38 ως Z344,
+  βάθρο Z323…390· μόνο visual.
+- `body_panels.urdf.xacro`: απλοποιημένο συμπαγές envelope του F, 22 visuals,
+  όλα ≤ Z350· η μάζα 2,5 kg μένει στο ίδιο σημείο.
+- Οι ράγες του καλαθιού κόπηκαν από Z455 στο Z375· αφαιρέθηκε η κάτω βάση
+  (`lower_mount_stem`) της κάμερας.
+- Contract: `lidar_scan_plane` 0,4198, `basket_guides` top 0,375.
+- Τεστ: `test_mechanical_variants` ελέγχει scan datum, D1 θέση, βάθρο, ζώνη
+  ±2° και κανόνα Z375.
+
+| Gate | Αποτέλεσμα |
+| --- | --- |
+| 0 xacro render (docker) | PASS: `check_urdf` OK, `gz sdf` OK, 26/26 νέα visuals στο SDF, 90 passed / 3 skipped |
+| 1 TF/frame | PASS: `base_link→lidar_link` `[-0.316, 0.110, 0.345]` (σφάλμα 6e-17), `/scan` frame `lidar_link` |
+| 2 στατικό `/scan` | PASS: 50 scans × 500 beams, finite <0,20 m = 0, −inf = 0, τυφλές 0,0°· `runtime/p299c/scan_gate/` |
+| 3 survey | Ολοκληρώνεται (`done`, 138 s, net/posts/fence/4 obstacles, map saved), αλλά **το κέντρο του διχτυού απέχει +0,318 m** από το ground truth (8,000) |
+
+Υπόθεση για το 3: το `court_survey_v2_node.py:489` κλειδώνει το δίχτυ στο
+`robot(base_link) + front_range`, ενώ το `front_range` μετριέται από τον
+LiDAR. Λείπει το mount offset του LiDAR.
+
+Αποτέλεσμα: επιβεβαιώθηκε με δύο σημεία.
+
+- July survey, LiDAR x −0,08 → σφάλμα +0,082.
+- Τώρα, LiDAR x −0,316 → σφάλμα +0,318.
+
+Το σφάλμα ισούται με −`lidar_x`. Ο χάρτης SLAM δείχνει το δίχτυ ακριβώς στο
+8,0 (`runtime/p299c/gate3_survey_map.png`) και το στατικό scan επίσης
+(X≈7,99). Άρα δεν φταίει το URDF. Το bug προϋπήρχε και ενεργοποιείται από τη
+θέση του LiDAR: από το 2026-08-27 (x −0,42) θα ήταν +0,42. Φράχτης ίδιος
+(γωνίες Δ ≤ 0,09 m)· οι αποστάσεις run-off μετατοπίζονται ±0,265 λόγω του
+court frame.
+
+Παρατήρηση: το `world net_lidar_strand` είναι στο Z0,713, ενώ κανένα scan
+(0,4198 ή 0,5535) δεν το συναντά. Το δίχτυ φαίνεται μόνο από τις αραιές
+κατακόρυφες χορδές (11/500 beams). Το `court_survey.launch.py` σηκώνει δεύτερο
+Nav2 και ο lifecycle_manager του αναφέρει `Failed to change state for node:
+controller_server` (το survey έτρεξε με το ήδη ενεργό Nav2).
+
+Κατάσταση (1ος γύρος): `P2_99C_A_GATE3_STOP_NET_LOCK_IGNORES_LIDAR_OFFSET`.
+
+#### P2-99c (α), 2ος γύρος: net lock διορθώθηκε, gate 3 PASS, gate 4 ΣΤΑΣΗ
+
+Απόφαση χρήστη: διόρθωση του net lock σε ξεχωριστό commit· ο κόσμος δεν
+αλλάζει (μόνο το σχόλιο του `net_lidar_strand`)· το `court_boundary.json`
+επανέρχεται.
+
+- Commit `e73bbabb`: η απόσταση βάθους προσθέτει το offset του αισθητήρα κατά
+  μήκος του heading, από το TF `map→scan frame`· το κέντρο μένει στη γραμμή
+  του heading του ρομπότ. Ένα πρώτο variant που πρόβαλλε από τον ίδιο τον C1
+  έβαλε το κέντρο +0,098 m πλάγια (C1 στο y+0,110) και απορρίφθηκε.
+  Τρία τεστ αποτυγχάνουν με τον παλιό κώδικα και περνούν με τον νέο.
+- Έλεγχος υπόλοιπων σημείων του survey: ο occupancy χάρτης ήδη χρησιμοποιεί
+  `map→scan frame`· extraction και vantages προκύπτουν από το lock. Δεν
+  υπάρχει άλλη προβολή. Εκτός survey το `controller_node.py:2083` (LiDAR ball
+  candidates στα legacy modes `collect`/`collect_pattern`) έχει το ίδιο
+  μοτίβο· δεν άλλαξε.
+- Gate 3 (φρέσκο spawn): κέντρο x +0,046 / y −0,007, κολώνες x +0,050 / +0,042
+  και y −0,007, φράχτης ίδιος, 137 s → **PASS στο όριο** (βόρεια κολώνα
+  ακριβώς 0,050). Υπόθεση για το υπόλοιπο σφάλμα: το lock χρησιμοποιεί το 30ό
+  percentile ενός μετωπικού κώνου με αραιά returns διχτυού. Ένα run στο ίδιο
+  sim έδωσε +0,025.
+- Ένα δεύτερο survey στο ίδιο sim απέτυχε (`find_net timeout`): μετά το
+  προηγούμενο survey το ρομπότ γύρισε στην αφετηρία με yaw ≈ −176°. Είναι
+  υπάρχον όριο (δεν επαναφέρεται το heading), άσχετο με το (α).
+- Το `court_survey.launch.py` σηκώνει δεύτερο Nav2 με τα ίδια ονόματα. Ο
+  `lifecycle_manager_navigation` του βασικού stack έγραψε «Aborting bringup»
+  και άφησε `bt_navigator` unconfigured. Το gate 4 τρέχει επομένως σε φρέσκο
+  sim χωρίς survey.
+- Gate 4, costmaps: 0 lethal/inscribed σε ακτίνα 1,5 m, local και global,
+  πριν και μετά → **PASS**.
+- Gate 4, nav goal (2,5, 1,0): **ABORTED 3/3** με το (α). Ο `controller_server`
+  και ο `behavior_server` βλέπουν `map→odom` κολλημένο (53,38 s / 48,33 s):
+  «Transform data too old», «Current footprint not available». Το ρομπότ μόνο
+  στρίβει. Στο ίδιο run ανεξάρτητος subscriber μετρά `map→odom` φρέσκο στα
+  50 Hz (36→88 s). **Baseline (URDF πριν το (α), ίδιο probe): SUCCEEDED σε
+  7,3 s, σφάλμα 0,14 m, 0 «too old».** Η ρίζα δεν βρέθηκε.
+- Παρατήρηση: στο global costmap του (α) το δίχτυ είναι διακεκομμένα τμήματα
+  και μπροστά υπάρχει άγνωστη σφήνα ±40°, ενώ στο 0,5535 είναι συνεχής
+  γραμμή. Στο στατικό scan μόνο 11/500 ακτίνες χτυπούν το δίχτυ. Αναμενόμενο
+  κατά σχεδίαση (χρήστης, 2026-11-19): ένα πραγματικό δίχτυ δεν δίνει πυκνά
+  LiDAR returns· την αναγνώριση και τον εντοπισμό του διχτυού τα κάνει η
+  OAK-D (neural court scene), ενώ ο LiDAR δίνει μόνο την απόσταση στο lock.
+  Δεν είναι εύρημα του (α).
+
+Αρχεία: `runtime/p299c/{court_boundary.after_fix.json, nav_gate*/,
+sim4.log, sim5.log, sim_baseline.log, tf_probe.py}`.
+
+Απομόνωση (χρήστης: προχώρα, έλεγξε και το gyro). Κάθε run: φρέσκο sim,
+nav goal (2,5, 1,0), gyro check με στροφή 0,6 rad/s, και στη 2η σειρά ένα
+αργό goal 60 s μετά. Script: `runtime/p299c/run_variant.sh`.
+
+| Run | URDF | Goal 1 | Αργό goal |
+| --- | --- | --- | --- |
+| α ×3 (sim4 ×2, sim5) | πλήρες (α) | ABORTED | — |
+| baseline 1 | πριν το (α) | SUCCEEDED 7,3 s | — |
+| A | (α), LiDAR στην παλιά θέση/ύψος | ABORTED (0,69 m πριν τον στόχο) | — |
+| B | A + παλιό κέλυφος | SUCCEEDED 7,2 s | — |
+| C | A + F χωρίς visuals | SUCCEEDED 7,2 s | — |
+| C2 | ίδιο με C | ABORTED | ABORTED |
+| baseline 2 | πριν το (α) | ABORTED | ABORTED |
+
+Αποτέλεσμα: η αποτυχία είναι **διαλείπουσα και προϋπάρχει**· δεν την προκαλεί
+το (α). Το baseline αποτυγχάνει 1 φορά στις 2 και η C επίσης 1 στις 2.
+Σε κάθε αποτυχία οι Nav2 servers έχουν `map→odom` παγωμένο στα ~34–53 s
+sim, ενώ το `/tf` είναι φρέσκο (50 Hz, `tf_probe.py`). Η ρίζα δεν βρέθηκε.
+Υπόθεση προς έλεγχο: σπάει η DDS παράδοση `/tf` προς τους Nav2 servers όταν
+μπαίνει νέο container στο domain (`--network/--ipc host`, shared memory).
+
+Gyro (MPU6050 sim): **χρησιμοποιείται**. Το `/imu/data` (`imu_link`) φτάνει
+στην EKF· σε στροφή 0,6 rad/s το yaw rate της EKF ακολουθεί το gyro με
+διαφορά 0,0001–0,002 rad/s, ενώ οι τροχοί δίνουν 0,597–0,602. Η EKF δεν
+παίρνει yaw από τους τροχούς (`ekf.yaml`) και ο `diff_drive_controller` δεν
+δημοσιεύει TF.
+
+Κατάσταση: `P2_99C_A_GATE4_BLOCKED_PREEXISTING_NAV2_TF_STALL`. Costmaps PASS·
+το nav goal μπλοκάρεται από υπάρχον πρόβλημα. Τίποτα δεν έχει γίνει push. Τα
+`b9c7f59e`/`e73bbabb` και το (α) δεν έχουν γίνει push· το (α) δεν έχει γίνει
+commit. ΠΑΥΣΗ.
+
+#### P2-99c (α), 3ος γύρος: διερεύνηση του Nav2 TF stall και οπτική σύγκριση
+
+Το (α) έγινε τοπικά commit (`b8cdc78b`), χωρίς push.
+
+Διερεύνηση με baseline URDF (πριν το (α)) και 4 φρέσκα runs ανά σενάριο:
+goal (2,5, 1,0), gyro check και αργό goal (0, 0) 60 s αργότερα.
+Script: `runtime/p299c/run_same_container.sh`.
+
+| Σενάριο | Goal 1 fail | Αργό goal fail | Πάγωμα `map→odom` (sim) |
+| --- | ---: | ---: | --- |
+| 1a: probes με `docker exec` στο ΙΔΙΟ container (κανένα νέο στο domain) | 1/4 | **4/4** | 41,8 / 68,2 / 69,9 / 67,7 s |
+| 1b: όπως 1a + `FASTDDS_BUILTIN_TRANSPORTS=UDPv4` σε όλα (επιβεβαιωμένο στο `/proc/*/environ`) | 2/4 | **4/4** | 39,6 / 62,9 / 65,9 / 39,0 s |
+
+Υπόθεση «test harness» (νέο container, shared memory): **απορρίφθηκε**.
+Κανένα σενάριο δεν δίνει 0/4. Σύμφωνα με την εντολή η διερεύνηση σταματά·
+η προσωρινή προσθήκη στο `docker/jazzy/run.sh` αναιρέθηκε. Το πάγωμα συμβαίνει
+πάντα: είτε νωρίς (~40 s), είτε κοντά στα ~63–70 s. Το gyro χρησιμοποιείται σε
+όλα τα runs (διαφορά EKF−gyro ≤ 0,0012 rad/s).
+
+Οπτική σύγκριση: `runtime/p299c/visuals/` (README, `pairs/`, `gz/`, `cad/`).
+Gazebo photo world (`scripts/sim_debug/p299c_photo_world.py`): robot static,
+κάμερες με αποθήκευση και δίσκος-marker μόνο στο world των εικόνων. Δίπλα,
+OpenSCAD `current_robot(0°)` από τις ίδιες γωνίες. Κύριες ορατές διαφορές:
+
+- το σασί και οι τροχοί του sim (0,92×0,58, μεταξόνιο 0,66)·
+- **τα παλιά cheeks, ο intake και ο σταθερός launcher, με συνολικό μήκος
+  ≈1,17 m έναντι ≈0,85 m στο CAD**·
+- η OAK αιωρείται·
+- λείπουν η αψίδα και το καλάθι P2-71.
+
+Tower, C1 και επίπεδο σάρωσης ταυτίζονται. Χρήστης 2026-11-19: τα παλιά
+cheeks/intake και το λάθος μήκος είναι «μεγάλο πρόβλημα».
+
+Κατάσταση: `P2_99C_A_GATE4_BLOCKED_PREEXISTING_NAV2_TF_STALL_NOT_HARNESS`.
+
+### P2-99c (γ+δ1α) — σασί v3, τροχοί και μάζα του CAD· ο παλιός μηχανισμός βγαίνει
+
+Απόφαση χρήστη: τα παλιά cheeks/intake και το λάθος μήκος είναι το μεγάλο
+πρόβλημα → η αφαίρεσή τους έρχεται μαζί με το (γ). Το κοινό flywheel, η
+αψίδα και το καλάθι P2-71 ακολουθούν στο δ1β.
+
+Αλλαγές:
+
+- **Default χωρίς παλιό μηχανισμό.** Αφαιρούνται intake, cheeks, ramp,
+  bridge, hood, ράγες καλαθιού, σταθερός launcher +20° και τα παλιά
+  ηλεκτρονικά/μπαταρία. Ο κώδικας μένει για legacy μελέτες μέσω
+  `ROBOT_ENABLE_INTAKE`/`FLYWHEEL`/`COMPACT_MECHANICS`· ο spawner του intake
+  και του flywheel παραλείπεται.
+- **Σασί v3.** Ράγες 50×30 στο Y±220, X−165…330, και crossbars X−165/240/300,
+  όπως στο v3 bench, μέσω D1.
+- **Τροχοί και μοτέρ.** Τροχοί στο X±0,1825 / Y±0,297, πλάτος 83 mm·
+  μεταξόνιο 0,365, μετατρόχιο 0,594. Μοτέρ στο Y±0,22.
+- **Μοντέλο μάζας = v3 bench** (καμία ζυγισμένη μάζα — ΤΕΚΜΗΡΙΩΣΗ ΛΕΙΠΕΙ):
+  - lump 10 kg στο CAD (100, 0, 120)· τροχοί, μοτέρ και C1 ως χωριστά links,
+    το `base_link` κρατά το υπόλοιπο 6,29 kg στο κέντρο μάζας που διατηρεί
+    το lump·
+  - Parkside X20V 4 Ah 2×0,65 kg στο (−198,5, ±115,5, 98,5) (P2-70
+    reservation, `params-v2.scad`· δεν έχουν αγοραστεί ούτε μετρηθεί· θέση
+    ΑΝΟΙΧΤΗ μέχρι τη μέτρηση docks/packs του P2-97)·
+  - UGREEN 0,309 kg στο (−209, 34, 258)·
+  - placeholder 4,705 kg (μονάδα P2-40 + actuator) στο CoM της μονάδας,
+    χωρίς γεωμετρία, ως το δ1β·
+  - καλάθι 1,70 + 2,565 kg· C1 0,110 kg.
+- **Nav2 footprint** X −0,425…+0,4245, Y ±0,3385 · `collection_route`
+  0,85×0,68 m.
+- **`wheel_separation`.** Το 0,849 (=0,594×1,43, παλιός λόγος) έδωσε
+  0,693 rad/s στο gyro για εντολή 0,600 → **0,735** (1,24×γεωμετρικό).
+- **Τεστ.** Τα legacy `test_compact_mechanical_model` (11) και
+  `test_intake_frame_alignment::generated` αποσύρονται με ρητό skip· 4 τεστ
+  του `test_mechanical_variants` αντικαθίστανται από 3 νέα: κανένα legacy
+  link, τροχοί στους άξονες v3, μάζα ±5 % του bench.
+
+| Gate | Αποτέλεσμα |
+| --- | --- |
+| render/`check_urdf`/SDF | PASS |
+| pytest (docker) | 1041 passed / 22 skipped |
+| μάζα | 20,644 kg έναντι 20,585 bench (+0,29 %) PASS |
+| CoG | X +22,3 mm έναντι bench (εμπρός άξονας 66,9 % έναντι 60,7 %): το παλιό bin v2 κρατά CoM στο CAD X227 έναντι ~X110 → διορθώνεται με το P2-71 στο δ1β |
+| `/scan` | self-hits 0, τυφλές 0,0° PASS |
+| gyro (0,735) | πραγματικό/εντολή 0,97· EKF−gyro ≤ 0,0005 rad/s PASS |
+| ευθεία 0,3 m/s × 5 s | EKF 1,268 m έναντι ground truth 1,258 m (+0,86 %), yaw 0,0005 rad PASS |
+| costmaps (νέο footprint) | 0 lethal/inscribed PASS |
+| survey | δίχτυ +0,023/+0,002, κολώνες ±0,023, φράχτης ορθογώνιος (χωρίς pinwheel), 137 s PASS |
+| Nav2 goal | ABORTED: γνωστό πάγωμα `map→odom`, προϋπάρχον |
+| `collect_route` smoke | δεν έτρεξε: χωρίς μηχανισμό συλλογής (δ1β) και με το Nav2 μπλοκαρισμένο |
+
+Γνωστά ανοικτά:
+- η OAK αιωρείται (β)·
+- οι IR αισθητήρες εισόδου, δεμένοι με τον παλιό intake, κρέμονται μπροστά
+  από τη μύτη· θέση στο CAD: ΤΕΚΜΗΡΙΩΣΗ ΛΕΙΠΕΙ·
+- η intake debug camera δεν βλέπει πια τίποτα·
+- τα collision των μοτέρ (Y 0,17…0,27) αγγίζουν το εσωτερικό χείλος του
+  τροχού (0,2555)· το self-collide είναι ανενεργό.
+
+Εικόνες: `runtime/p299c/visuals_c/pairs/`.
+
+Κατάσταση: `P2_99C_C_D1A_DONE_NAV2_GOAL_BLOCKED_PREEXISTING`. Τοπικό commit,
+χωρίς push.
+
+### P2-99c — IR D36/D37 έξω από το sim· διάγνωση του Nav2 stall (ηλικία stamp)
+
+**IR:** αφαιρέθηκαν και τα δύο ζεύγη δεσμών (entry D36, exit/confirm D37),
+γεωμετρία και αισθητήρες (`508c289d`). Το contract (`/gz/ir_*`,
+`/gz/basket_ir_*`, `entry_beam_broken`) μένει ως έχει, χωρίς δεδομένα.
+ΑΝΟΙΧΤΟ CAD: θέση των δύο δεσμών στο κοινό flywheel, που απαιτείται για το
+collection confirm (S5).
+
+**Υπόθεση χρήστη:** το `map→odom` έρχεται στα 50 Hz αλλά με ΠΑΛΙΟ stamp, γιατί
+το slam μένει πίσω. Probe `scripts/sim_debug/p299c_tf_age_probe.py` ανά 1 s
+στο ίδιο container: ηλικία stamp του raw `/tf` (`map→odom`,
+`odom→base_footprint`), RTF από το `/clock`, άλματα `/clock`, ρυθμός και
+ηλικία `/scan`, και (στο baseline) ένα κανονικό tf2 Buffer όπως των Nav2
+servers. Goals στα 20 s και 120 s (wall) μετά το ready. Load: loadavg/GPU/top
+ανά 1 s.
+
+| Run | Goal 20 s | Goal 120 s | Ηλικία raw `map→odom` | RTF | Άλματα `/clock` | `/scan` | slam drops | Πάγωμα στον `controller_server` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| cur 1 (γ+δ1α) | ABORTED | ABORTED | −0,19…−0,14 s, 50 Hz | 0,94–1,00 | 0 | ~31 Hz, ≤ 0,05 s | 1 (εκκίνηση) | 32,97 s, σταθερό |
+| cur 2 | ABORTED | ABORTED | −0,18…−0,14 s, 50 Hz | 0,92–1,01 | 0 | ≥ 10/s, ≤ 0,05 s | 0 | 37,26 s, σταθερό |
+| baseline (πριν το α) | ABORTED | ABORTED | −0,17…−0,13 s | 0,77–0,91 | 0 | φρέσκο | — | 53,35 s, σταθερό |
+
+Αποτέλεσμα: **η υπόθεση απορρίφθηκε.**
+
+- Το `map→odom` στο `/tf` έχει πάντα φρέσκο stamp (μπροστά κατά
+  `transform_timeout` 0,2 s).
+- Το RTF δεν πέφτει πριν το πάγωμα· το slam δεν πετά scans· το `/clock`
+  είναι συνεχές.
+- Ένα κανονικό tf2 Buffer στο probe βλέπει `map→odom` και `map→base_link`
+  φρέσκα σε όλη τη διάρκεια.
+- Μέσα στους Nav2 servers (controller **και** behavior) το `map→odom` παγώνει
+  σε μία στιγμή και μένει εκεί >100 s, ενώ το `odom→base` συνεχίζει να
+  ενημερώνεται.
+
+Το πρόβλημα είναι επομένως στην παράδοση/αποδοχή του `map→odom` του
+slam_toolbox **μέσα** στα long-lived Nav2 processes. Δεν είναι θέμα χρόνου,
+φορτίου ή ροής scans. Load: loadavg 11–16, GPU 17–22 %, perception
+166–291 % CPU. Κανένα param δεν άλλαξε.
+
+Κατάσταση: `P2_99C_NAV2_STALL_NOT_STAMP_AGE_INSIDE_NAV2_PROCESSES`. ΠΑΥΣΗ.
+
+#### Υπόθεση «μεμονωμένο stamp μπροστά / δεύτερος εκδότης»: απορρίφθηκε
+
+Run με το τρέχον URDF: `ros2 bag record --use-sim-time /tf /tf_static /clock`
+από πριν το bring-up ως μετά το πάγωμα (`runtime/p299c/bag_cur_1`). Ανάλυση:
+`scripts/sim_debug/p299c_tf_bag_outliers.py`.
+
+- Πάγωμα στον `controller_server` στο stamp **37,000 s** (`37s 0ns`). Το
+  αντίστοιχο μήνυμα `map→odom` λήφθηκε κανονικά στα 36,836 s (+0,164 s), όπως
+  όλα τα άλλα· το στρογγυλό stamp προκύπτει από το `scan stamp + 0,2`.
+- **Outliers > 1 s: 0.** Offsets stamp − λήψη: `map→odom` +0,136…+0,192 s
+  (10.546 μηνύματα, 7,56→217,26 s)· `odom→base_footprint` −0,01…+0,022 s
+  (6.457)· `base_link→*` −0,08…+0,02 s.
+- **Εκδότες `/tf`: 3** (όλοι reliable/volatile), με ξένα μεταξύ τους σύνολα:
+  μόνο `map→odom` (slam_toolbox)· μόνο `odom→base_footprint` (EKF,
+  use_sim_time=True)· `base_link→*` (robot_state_publisher). **Κανένας
+  δεύτερος εκδότης `map→odom`.** Ο TRANSIENT_LOCAL εκδότης ανήκει στο
+  `/tf_static`.
+- Logs: **κανένα** TF_OLD_DATA, «ignoring data from the past»,
+  TF_REPEATED_DATA ή jump-back· οι 26 εμφανίσεις είναι μόνο «Received request
+  to clear» των recoveries.
+
+Συμπέρασμα: οι Nav2 servers σταματούν να **λαμβάνουν** (ή να εισάγουν) το
+`map→odom` του slam_toolbox, χωρίς ίχνος στο log, ενώ τα δεδομένα στο δίκτυο
+είναι σωστά. Σύμφωνα με την εντολή, επόμενο είναι το Pi test.
+
+Κατάσταση: `P2_99C_NAV2_STALL_NO_OUTLIER_NO_SECOND_PUBLISHER_ASK_PI`.
+
+#### Pi test: Nav2 και slam native στο Pi, sim στο PC, μέσω του Wi-Fi AP
+
+Setup:
+- PC στο AP «TennisRobot» (10.42.0.227· το ethernet παραμένει)· DDS
+  multicast discovery PC→Pi επιβεβαιωμένο (117/117 μηνύματα).
+- Κώδικας: rsync μόνο `ros2_ws/src`, `scripts`, `config` και run scripts
+  (~11 MB, χωρίς `--delete`· το `mega_buttons_panel.py` και το `runtime/`
+  έμειναν), rebuild του `tennis_robot` στο Pi.
+- Sim headless στο PC (`TENNIS_LAUNCH_BRAIN=false`,
+  `TENNIS_PERCEPTION_ON_PC=true`)· `run_pi.sh` (domain 42, slam mapping +
+  Nav2) στο Pi.
+- Goals στα 20/50/80/120/150 s (wall) μετά το ready, `tf_age_probe` στο Pi,
+  συνεχές ping. Harness: `scripts/sim_debug/p299c_pi_nav_test.sh`.
+
+| Run | Goals (20 / 50 / 80 / 120 / 150 s) | «too old» στον `controller_server` (Pi) | Ηλικία `map→odom` στο Pi | Wi-Fi rx στο Pi | Ping |
+| --- | --- | --- | --- | --- | --- |
+| r1 | **5/5 SUCCEEDED** | 0 | −0,19…+1,84 s | 999 kB/s | απώλεια 0,44 %, RTT μ.ο. 80 ms, max 542 ms |
+| r2 | **5/5 SUCCEEDED** | 28, όλα με ένα μόνο transform time (445,83 s, καθυστέρηση 0,9 s μετά από slam «queue is full»)· όχι πάγωμα, το goal ολοκληρώθηκε | −0,20…+1,66 s | 911 kB/s | 0,39 %, 89 / 612 ms |
+| r3 | **5/5 SUCCEEDED** | 0 | −0,19…+1,10 s | 1051 kB/s | 0,53 %, 92 / 710 ms |
+
+- **Wi-Fi:** κανένα image/depth/camera topic στο DDS graph του Pi (58–69
+  topics). Μετρημένα: `/map` 124–157 kB/s, `/tf` ~4,6 kB/s,
+  `/odometry/filtered` 9–17 kB/s, `/survey/vision` 6–8 kB/s,
+  `/perception/ball_detections` 2–7 kB/s.
+- **Slam στο Pi:** πετά 105–134 scans/run («queue is full»)· το RTF που
+  βλέπει το Pi κυμαίνεται 0,48–5,4 (ριπές `/clock` στο Wi-Fi). Παρ' όλα αυτά
+  το `map→odom` δεν παγώνει ποτέ.
+- **Καθάρισμα:** στο τέλος κάθε run δεν τρέχει τίποτα στο Pi (και το ros2
+  daemon σταματά). Το `/dev/ttyACM0` δεν υπάρχει (η Mega δεν είναι
+  συνδεδεμένη) και δεν αγγίχτηκε.
+
+Συμπέρασμα: **το πάγωμα του `map→odom` στους Nav2 servers είναι πρόβλημα του
+περιβάλλοντος του dev PC (Ubuntu 26.04 + docker/jazzy).** Στο native Jazzy
+του Pi δεν εμφανίζεται σε 15/15 goals, ενώ στο PC εμφανίζεται σε κάθε run, με
+ή χωρίς το (α). Η ρίζα μέσα στο docker δεν βρέθηκε. Κριτήριο push (goal 3/3 +
+αργό goal στα 120 s) ικανοποιείται στο distributed setup.
+
+Κατάσταση: `P2_99C_NAV2_STALL_PC_DOCKER_ONLY_PI_NATIVE_PASS`.
+
+### P2-99c (δ1β): κοινό tilting flywheel, αψίδα P2-93, ski R75, καλάθι P2-71 στο sim
+
+Νέο component `components/shared_flywheel.urdf.xacro` (CAD mm μέσω D1):
+
+- **Μονάδα:** `launcher_tilt_joint` revolute στο pivot [387, 0, 49,84],
+  άξονας −Y (θετική γωνία σηκώνει το στόμιο). Πλαίσιο 55 mm μπροστά (nip
+  X442): πλάκα, yokes και D5065, με μάζα πλαισίου 2,852 kg από το v3 bench.
+  Τροχοί D200×60 στο Y±129, 0,879 kg ο καθένας (frozen P2-40· οι
+  παραγγελμένοι είναι D192×48 και η απόσταση των αξόνων είναι ΑΝΟΙΧΤΗ).
+  Actuator FIT0186 ως mass box 0,095 kg του bench.
+- **Αψίδα P2-93** (πόδια, braces, δοκός, masts, άνω δοκός ως Z364), **ski
+  R75/75** (επίπεδο + 15 segments τόξου) και **καλάθι P2-71** (δάπεδο Z70→42,
+  πλαϊνά Y±172 ως Z320, πίσω X−118, μπροστινός τοίχος X225 με την
+  fail-closed θύρα κλειστή, κανάλι τροφοδοσίας). Τα πλέγματα είναι
+  συμπαγή· μάζα στήριξης καλαθιού 1,70 kg και φορτίο 45 μπαλών στις θέσεις
+  του bench.
+- **Legacy bin v2** με lift: `ROBOT_ENABLE_LEGACY_BASKET` (default false)· ο
+  `basket_velocity_controller` γίνεται spawn μόνο τότε. Νέος
+  `launcher_tilt_velocity_controller` (±0,09 rad/s, ίδια λογική με το
+  basket lift)· οι flywheels στον `flywheel_velocity_controller`.
+- **Tilt joint limits:** seats του CAD −3° / +20°· το **μοντελοποιημένο κάτω
+  stop είναι −3,5°**. Το πρώτο gate έδειξε ότι μετά το σπρώξιμο στο −3°
+  limit το joint πάγωσε 21 s κάτω από velocity εντολή (DART limit freeze,
+  όπως στο `basket_joint`). Ο supervisor σταματά στις −3° (υπέρβαση 0,10–0,16°)
+  και δεν σπρώχνει ποτέ στο κάτω stop. Στο +20° το seat κρατά υπό preload,
+  επειδή η βαρύτητα το απελευθερώνει.
+
+| Gate | Αποτέλεσμα |
+| --- | --- |
+| render / `check_urdf` / SDF | PASS |
+| pytest (docker) | 1047 passed / 22 skipped (+3 νέα τεστ για pivot, nip, χωρίς lift· τα legacy basket τεστ τρέχουν με `ROBOT_ENABLE_LEGACY_BASKET=true`) |
+| μάζα / CoG | 20,625 kg (+0,19 % έναντι bench)· CoG Δ −2,5 / +0,5 / +0,9 mm· εμπρός άξονας 60,1 % έναντι 60,7 % (το +22 mm του γ διορθώθηκε) |
+| controllers | tilt, flywheel, diff_drive, jsb active |
+| tilt | 0→+20° 4,92 s· σπρώξιμο στο seat 20,0°· +20→−3° 5,5 s (−3,10°)· −3→0° 1,6 s (0,04°) |
+| flywheels | 150 / −150 rad/s ακριβώς |
+| `/scan` στις −3 / 0 / +20 και στην αρχή | 0 self-hits, 0° τυφλές γωνίες |
+| survey (PC) | δίχτυ +0,001 / +0,004, κολώνες ≤ 0,005, 137 s |
+| Nav2 (brain στο Pi, 3 runs) | **15/15 goals SUCCEEDED** (20 / 50 / 80 / 120 / 150 s)· σύντομες καθυστερήσεις 0,3–0,4 s (1–2 επεισόδια) με Wi-Fi RTT έως 1,7 s, όχι πάγωμα |
+
+Γνωστά ανοικτά:
+- OAK (β)·
+- intake debug camera (sim-only, δεν βλέπει τίποτα χρήσιμο)·
+- επαφή μπάλας–flywheel/ski (δ2: οι τροχοί D192, το μ και το contact model
+  δεν έχουν μετρηθεί)·
+- θέσεις IR D36/D37·
+- το `collect_route` smoke δεν έτρεξε: ο controller οδηγεί ακόμη τον legacy
+  intake controller, οπότε η συλλογή με το κοινό flywheel θέλει νέο
+  collector mapping (δ2).
+
+Εικόνες: `runtime/p299c/visuals_d/pairs/`.
+
+Κατάσταση: `P2_99C_D1B_DONE`.
+
+### P2-99e — OAK-D S2: θέση B / 25° και βραχίονας από την αψίδα (FIT-CHECK)
+
+Η αρχική μελέτη S2 αντικαταστάθηκε από
+`docs/hardware/p2-99e-b-oak-d-lite-ff-el.md` μετά την παραλαβή της Lite FF.
+
+- **Πηγές:** datasheet (Dec 2021) και επίσημο STEP της Luxonis
+  (`010-00009-02_ASM`, sha256 στη μελέτη). Η μάζα δεν δίνεται.
+- **Διεπαφή:** 2× M4 VESA 75 στην πλάτη, 4,8 mm κάτω από τον άξονα· το ¼"-20
+  είναι εκτός κέντρου.
+- **Βραχίονας** `p299e_oak_bracket`: υπάρχουσες οπές M4 της άνω δοκού
+  [*, ±35, 354], M4×40 + captive παξιμάδι· ένα τριγωνικό τοίχωμα ανά πλευρά·
+  πλάκα κάθετη στον άξονα, κενό 0,2 mm· 115 g. Η γωνία είναι κοινή παράμετρος
+  βραχίονα και «ματιού» του F (το παλιό `p299e-oak-s2.scad`, πλέον
+  `p299e-oak-lite.scad`). Το `p293d_oak_mount` /
+  `oak_mount_x1.stl` αντικαθίσταται (ΜΗΝ ΤΥΠΩΣΕΙΣ).
+- **Gates:** printability PASS (3 δηλωμένες ακμές μετάβασης με εικόνες)·
+  scene gate 95 σώματα, 48 ζεύγη ίδια λίστα, κανένα νέο· πρόσβαση κλειδιού L
+  0 mm³.
+- **Ακαμψία:** k ≈ 199 N/mm, βύθιση 7–14 µm, 1ος τρόπος ~135–198 Hz για
+  κάμερα 0,10–0,25 kg (μόνο ο βραχίονας).
+- **Τυφλή ζώνη** πριν από την πρώτη επαφή με το flywheel: κορυφή μπάλας
+  216–224 mm, ολόκληρη μπάλα 282–290 mm (−3/0/+20).
+- **`camera_link` για το (β):** base_link xyz `0.3905 0 0.255`, rpy
+  `0 0.436332 0`.
+
+Κατάσταση: `P2_99E_FIT_CHECK`.
+
+### P2-99c (β): OAK-D S2 στη θέση B / 25° και τροχοί flywheel από μετρήσεις
+
+Αλλαγές στο sim:
+
+- **`camera_link`:** μέσω D1 από τα CAD [508, 0, 300] → base_link
+  `0.3905 0 0.255`, pitch 0,436332 rad (25°). RGB/depth HFOV 1,204 rad (69°,
+  FF). Visual = enclosure S2 97,1 × 29,7 × 23,4 mm πίσω από τον φακό.
+- **Η OAK-D S2 ΔΕΝ έχει αγοραστεί:** η μάζα (το sim κρατά 0,03 kg
+  placeholder) και η παραλλαγή FF/AF εκκρεμούν· το tap test του βραχίονα
+  γίνεται μετά την αγορά.
+- **Τροχοί flywheel (ordered-parts A1, 19/11):** OD 0,200 m (η περιφέρεια στην
+  πίεση λειτουργίας εκκρεμεί), πλάτος πέλματος **0,040 m μετρημένο** (η
+  σήμανση 200×50 είναι ονομαστική), κέντρο με ρουλεμάν 39 mm, μάζα 0,754 kg.
+- **Αδράνεια — ΥΠΟΘΕΣΗ, όχι μέτρηση:** ζάντα+κέντρο+ρουλεμάν 0,35 kg ως
+  συμπαγής δίσκος Ø106 × 39 mm, ελαστικό+αεροθάλαμος 0,404 kg ως παχύς
+  δακτύλιος R53…R100 × 40 mm → spin 0,003079, transverse 0,001638 kg·m². Άξονες
+  στο Y±129 (nip 58 mm για D200).
+- **Το frozen CAD έχει ακόμη D200×60:** η ενημέρωση του πλάτους είναι
+  ξεχωριστό CAD task.
+
+| Gate | Αποτέλεσμα |
+| --- | --- |
+| render / `check_urdf` / SDF | PASS |
+| pytest | 1052 passed / 22 skipped (+2: θέση `camera_link`, μετρημένος τροχός· ο κανόνας Z375 χωρίς εξαίρεση κάμερας) |
+| `/scan` (αρχή, −3, 0, +20) | 0 self-hits, 0° τυφλές |
+| Σώματα στο πεδίο της OAK (μόνο το ρομπότ, φόντο magenta) | **0,000 %** στις −3/0/+20· έλεγχος ελέγχου στις 60°: 21,46 % (το τεστ βλέπει όντως το ρομπότ) |
+| Εικόνα στο γήπεδο −3/0/+20 | ορίζοντας ορατός (φράχτης/ουρανός πάνω ~8 %), κανένα σώμα του ρομπότ |
+| Perception από τη νέα θέση | ball_02 (1,21 m μπροστά) και ball_09 (2,07 m) σε **κάθε** frame και στις 4 στάσεις, σφάλμα θέσης 3,8 / 4,7 cm. Οι μπάλες στο πεδίο στα 6,6–19,6 m (≤ ~5 px) δεν ανιχνεύονται· η ανάλυση και το HFOV δεν άλλαξαν, η παλιά θέση δεν ξαναμετρήθηκε |
+| Tilt / flywheels | PASS (όπως στο δ1β, με τον νέο τροχό) |
+| Survey (PC) | δίχτυ +0,007 / −0,034, κολώνες ≤ 0,034, 136 s· 3 obstacles (πριν 4) |
+| Nav2 μέσω Pi (Wi-Fi AP, 3 runs × 5 goals) | **14/15**. Το r1 goal 4 (t=120 s) έγινε ABORTED: `RPPPathHandler` «extrapolation into the future», ~40 ms πίσω, μέσα στο Wi-Fi jitter (RTT μέσο 146 ms, max 1,0–1,8 s, απώλειες 0,6–0,8 %). Το goal 5 του ίδιου run πέτυχε· τα r2/r3 πέτυχαν 5/5. Οι συνθήκες είναι ίδιες με το δ1β (RTT 110–136 ms, ίδια σφάλματα extrapolation, 15/15). Χωρίς image/depth στο Wi-Fi, χωρίς χρήση της /dev/ttyACM0, και τίποτα δεν έμεινε να τρέχει στο Pi |
+
+Η επιβεβαίωση συλλογής εξαρτάται πλέον **μόνο από τις δέσμες D36/D37**: η
+τυφλή ζώνη της κάμερας είναι 216–290 mm πριν από την επαφή με το flywheel. Η
+θέση των δεσμών στο κοινό flywheel είναι **ανοιχτό θέμα CAD υψηλής
+προτεραιότητας**.
+
+Απόφαση χρήστη: το 14/15 καταγράφεται ως **Wi-Fi jitter**, και το (β) γίνεται push.
+Στο επόμενο Nav2 gate τα runs επαναλαμβάνονται **με καλώδιο** (Pi στο eth0).
+
+**Ανοιχτό (όχι τώρα):** μέγιστη απόσταση ανίχνευσης μπάλας από το YOLO, με
+κριτήριο ≥ 90 % των frames, στη νέα θέση B / 25° έναντι της παλιάς (sim πριν
+το P2-99c). Εδώ ανιχνεύθηκαν μόνο οι μπάλες στα 1,2–2,1 m· στα 6,6–19,6 m όχι.
+Η σύγκριση επηρεάζει τη στρατηγική αναζήτησης και τις στάσεις του 360° scan.
+
+Κατάσταση: `P2_99C_B_DONE` (Nav2 14/15 μέσω Wi-Fi).
+
+### P2-99e-b — παραληφθείσα OAK-D-Lite FF (2026-12-11)
+
+Η παραληφθείσα κάμερα είναι Lite FF, όχι S2: 62 g, 92×28×18 mm. Το επίσημο
+DM9095 drawing/STEP δίνει VESA 75 και M4 βάθος 6,5 mm. Η πλάκα έγινε για
+σχισμές ±2,5 mm, δύο αποστάτες 3 mm, M4×14, ανοικτό διάκενο πτερυγίων και
+USB-C/cable keep-out. Το RGB datum `[508,0,300]`, οι 25° και το `camera_link`
+έμειναν αμετάβλητα. Sim mass 0,062 kg και Lite envelope/inertias.
+
+Printability PASS (1 body, 0 floating, tower 2,91/3, downward 0 mm², slices
+PASS). FOV Lite RGB/stereo: 0% robot bodies στις −3/0/+20. Το canonical scene
+έδωσε 44 pairs και κανένα pair με `p299e_oak_bracket`· ο παλιός αριθμός 48
+δεν είναι πλέον ο τρέχων baseline. Πλήρης αναφορά:
+`docs/hardware/p2-99e-b-oak-d-lite-ff-el.md`.
+
+Κατάσταση: `P2_99E_B_FIT_CHECK`.

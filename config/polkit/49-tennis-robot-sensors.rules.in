@@ -1,0 +1,9 @@
+// Permit only @USER@ to start/stop only the physical sensors unit.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        subject.user == "@USER@" &&
+        action.lookup("unit") == "tennis-robot-sensors.service" &&
+        (action.lookup("verb") == "start" || action.lookup("verb") == "stop")) {
+        return polkit.Result.YES;
+    }
+});

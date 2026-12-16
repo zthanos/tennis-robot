@@ -1,0 +1,42 @@
+Mouser PN,MPN,Quantity,Price EUR ex VAT,Ref / reason
+306-S03BPASK2LFSN,S03B-PASK-2(LF)(SN),2,0.329,J31 5V source; 1 robot + 1 spare
+306-S04BPASK2LFSN,S04B-PASK-2(LF)(SN),2,0.355,J5 LF encoder; 1 robot + 1 spare
+306-S05BPASK2LFSN,S05B-PASK-2(LF)(SN),2,0.4,J6 LR encoder; 1 robot + 1 spare
+306-S06BPASK2LFSN,S06B-PASK-2(LF)(SN),2,0.408,J7 RF encoder; 1 robot + 1 spare
+306-S07BPASK2LFSN,S07B-PASK-2(LF)(SN),2,0.471,J8 RR encoder; 1 robot + 1 spare
+306-S08BPASK2LFSN,S08B-PASK-2(LF)(SN),2,0.506,J2 user panel; 1 robot + 1 spare
+306-S09BPASK2LFSN,S09B-PASK-2(LF)(SN),2,0.551,J11 MPU6050; 1 robot + 1 spare
+306-S10BPASK2LFSN,S10B-PASK-2(LF)(SN),2,0.586,J12 AS5600; 1 robot + 1 spare
+306-S11BPASK2LFSN,S11B-PASK-2(LF)(SN),2,0.728,J13 IR sensors; 1 robot + 1 spare
+306-S12BPASK2LFSN,S12B-PASK-2(LF)(SN),2,0.657,J21 BTS7960 left; 1 robot + 1 spare
+306-S13BPASK2LFSN,S13B-PASK-2(LF)(SN),2,0.808,J22 BTS7960 right; 1 robot + 1 spare
+306-S14BPASK2LFSN,S14B-PASK-2(LF)(SN),2,0.844,J23 BTS7960 tilt; 1 robot + 1 spare; backorder snapshot
+306-S15BPASK2LFSN,S15B-PASK-2(LF)(SN),2,0.799,J30 FLYWHEEL_EXP header only; housing deferred to January
+306-PAP-03V-S,PAP-03V-S,2,0.098,J31 harness housing; 1 robot + 1 spare
+306-PAP-04V-S,PAP-04V-S,2,0.107,J5 harness housing; 1 robot + 1 spare
+306-PAP-05V-S,PAP-05V-S,2,0.133,J6 harness housing; 1 robot + 1 spare
+306-PAP-06V-S,PAP-06V-S,2,0.133,J7 harness housing; 1 robot + 1 spare
+306-PAP-07V-S,PAP-07V-S,2,0.142,J8 harness housing; 1 robot + 1 spare; backorder snapshot
+306-PAP-08V-S,PAP-08V-S,2,0.142,J2 harness housing; 1 robot + 1 spare; backorder snapshot
+306-PAP-09V-S,PAP-09V-S,2,0.142,J11 harness housing; 1 robot + 1 spare
+306-PAP-10V-S,PAP-10V-S,2,0.151,J12 harness housing; 1 robot + 1 spare
+306-PAP-11V-S,PAP-11V-S,2,0.222,J13 harness housing; 1 robot + 1 spare; backorder snapshot
+306-PAP-12V-S,PAP-12V-S,2,0.142,J21 harness housing; 1 robot + 1 spare
+306-PAP-13V-S,PAP-13V-S,2,0.293,J22 harness housing; 1 robot + 1 spare
+306-PAP-14V-S,PAP-14V-S,2,0.151,J23 harness housing; 1 robot + 1 spare
+306-APAPA22K203,APAPA22K203,70,0.277,PA double-ended pre-crimp lead; assembly and repair reserve
+710-61205022121,61205022121,3,3.75,J1 main PCB horizontal IDC with latches; 1 fitted + 2 spares
+710-61205021621,61205021621,3,1.3,J1 Mega adapter vertical shrouded IDC; 1 fitted + 2 spares
+710-61205023021,61205023021,5,1.61,IDC 2x25 cable socket with strain relief; 2 fitted + 3 spares
+538-22-01-3087,22-01-3087,5,0.207,J11 plus J21/J22/J23 opposite-end KK-254 housings; includes spare
+538-22-01-3077,22-01-3077,2,0.213,J12 opposite-end KK-254 housing; 1 fitted + 1 spare
+538-08-50-0032,08-50-0032,60,0.102,"KK-254 30-22 AWG crimp contacts; build, crimp practice and repairs"
+306-XHP-6,XHP-6,5,0.089,FIT0403 encoder transitions; 4 fitted + 1 spare
+306-B6BXHALFSN,B6B-XH-A(LF)(SN),5,0.204,FIT0403 encoder transition headers; 4 fitted + 1 spare
+306-XHP-2,XHP-2,3,0.089,IR emitter housings; 2 fitted + 1 spare
+306-B2BXHALFSNP,B2B-XH-A(LF)(SN),3,0.089,IR emitter transition headers; 2 fitted + 1 spare
+306-XHP-3,XHP-3,3,0.089,IR receiver housings; 2 fitted + 1 spare
+306-B3BXHALFSNP,B3B-XH-A(LF)(SN),3,0.115,IR receiver transition headers; 2 fitted + 1 spare; backorder snapshot
+306-SXH-001T-P0.6,SXH-001T-P0.6,100,0.036,"JST XH 22-28 AWG crimp contacts; build, practice and repairs"
+710-61300311121,61300311121,2,0.115,Source-select 1x3 2.54 mm THT header; 1 fitted + 1 spare
+710-60900213421,60900213421,2,0.275,Source-select 2.54 mm shunt with test point; 1 fitted + 1 spare

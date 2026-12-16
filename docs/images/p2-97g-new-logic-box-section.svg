@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+  <title id="title">P2-97g τομή ύψους 82 mm</title>
+  <desc id="desc">Τομή του νέου logic box με κάτω tray, Pi case 42 mm, 10 mm plenum, επάνω open-frame tray, standoffs, P2-100 με side-entry JST PA και conditional perfboard envelope.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#334155"/></marker>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#f59e0b" stroke-width="3"/></pattern>
+    <style>
+      .t{font-family:Arial,sans-serif;font-size:28px;font-weight:700;fill:#172033}.h{font-family:Arial,sans-serif;font-size:19px;font-weight:700;fill:#172033}.l{font-family:Arial,sans-serif;font-size:16px;fill:#243044}.s{font-family:Arial,sans-serif;font-size:14px;fill:#475569}.wall{fill:#cbd5e1;stroke:#475569;stroke-width:3}.tray{fill:#dbe4ee;stroke:#334155;stroke-width:2}.pi{fill:#bbf7d0;stroke:#15803d;stroke-width:3}.mega{fill:#bfdbfe;stroke:#1d4ed8;stroke-width:3}.pcb{fill:#fde68a;stroke:#a16207;stroke-width:3}.air{fill:#dcfce7;stroke:#16a34a;stroke-width:2;stroke-dasharray:8 6}.dim{stroke:#334155;stroke-width:2;marker-start:url(#arrow);marker-end:url(#arrow)}.gate{fill:#fff7ed;stroke:#b45309;stroke-width:2}.keep{fill:#ffedd5;stroke:#b45309;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1280" height="820" fill="#f8fafc"/>
+  <text x="48" y="45" class="t">P2 97g · μελέτη ονομαστικού ύψους 82 mm</text>
+  <text x="48" y="73" class="s">Planning datums only · P2-100 fits nominally · current perfboard awaits thickness/top/bottom measurements</text>
+
+  <g transform="translate(95 120)">
+    <rect x="0" y="0" width="560" height="600" fill="#fff" stroke="#334155" stroke-width="4"/>
+    <rect x="0" y="0" width="20" height="600" class="wall"/><rect x="540" y="0" width="20" height="600" class="wall"/>
+    <rect x="0" y="0" width="560" height="28" class="keep"/>
+    <text x="280" y="20" text-anchor="middle" class="s">Z+82 interface · collar ribs / L-beam keep-outs</text>
+    <rect x="20" y="570" width="520" height="30" class="wall"/>
+    <text x="450" y="592" class="s">floor / seam</text>
+
+    <!-- scale: 6 px/mm, z=0 at y=600 -->
+    <rect x="35" y="564" width="490" height="19" class="tray"/>
+    <text x="420" y="558" class="s">lower tray top Z+6</text>
+    <rect x="80" y="312" width="215" height="252" rx="7" class="pi"/>
+    <text x="187" y="405" text-anchor="middle" class="h">Pi case 42 mm</text>
+    <text x="187" y="432" text-anchor="middle" class="s">metal · top/side vents</text>
+    <rect x="330" y="456" width="155" height="108" rx="7" class="mega"/>
+    <text x="407" y="500" text-anchor="middle" class="h">Mega</text>
+    <text x="407" y="525" text-anchor="middle" class="s">adapter top ~31 mm</text>
+
+    <rect x="35" y="252" width="490" height="60" class="air"/>
+    <text x="280" y="286" text-anchor="middle" class="h" fill="#15803d">10 mm clear airflow plenum</text>
+    <rect x="35" y="233" width="490" height="19" class="tray"/>
+    <text x="360" y="248" class="s">upper frame Z+58…61,2</text>
+    <line x1="150" y1="233" x2="150" y2="196" stroke="#64748b" stroke-width="6"/>
+    <line x1="410" y1="233" x2="410" y2="196" stroke="#64748b" stroke-width="6"/>
+    <rect x="105" y="186" width="350" height="10" class="pcb"/>
+    <text x="280" y="179" text-anchor="middle" class="s">P2-100 top ~Z+68,8 · t=1,6</text>
+    <rect x="115" y="144" width="75" height="42" rx="3" fill="#fbbf24" stroke="#a16207" stroke-width="2"/>
+    <text x="55" y="151" class="s">JST PA side-entry</text>
+    <text x="55" y="171" class="s">top ~Z+75,8</text>
+
+    <rect x="320" y="116" width="150" height="70" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="9 7"/>
+    <text x="395" y="137" text-anchor="middle" class="s" fill="#b91c1c">perfboard top</text>
+    <text x="395" y="157" text-anchor="middle" class="s" fill="#b91c1c">conditional</text>
+    <path d="M345 196L345 226M365 196L365 226M385 196L385 226" stroke="#dc2626" stroke-width="4"/>
+    <text x="395" y="221" text-anchor="middle" class="s" fill="#b91c1c">bottom wires ≤4 mm</text>
+
+    <line x1="590" y1="600" x2="590" y2="0" class="dim"/>
+    <text x="608" y="305" class="h">82 mm</text>
+    <line x1="630" y1="312" x2="630" y2="252" class="dim"/>
+    <text x="648" y="284" class="h">10</text>
+    <line x1="630" y1="144" x2="630" y2="28" class="dim"/>
+    <text x="648" y="82" class="h">~6,2</text>
+    <text x="648" y="102" class="s">PA→roof</text>
+
+    <text x="-58" y="588" class="l">Z+0</text><text x="-58" y="570" class="l">+6</text>
+    <text x="-58" y="318" class="l">+48</text><text x="-58" y="258" class="l">+58</text>
+    <text x="-58" y="202" class="l">+67,2</text><text x="-58" y="150" class="l">+75,8</text><text x="-58" y="14" class="l">+82</text>
+  </g>
+
+  <g transform="translate(785 125)">
+    <text x="0" y="0" class="h">82 mm verdict</text>
+    <rect x="0" y="24" width="410" height="115" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>
+    <text x="18" y="55" class="h" fill="#166534">P2-100: nominal PASS</text>
+    <text x="18" y="84" class="l">~6,2 mm μέχρι Z+82, πριν από exact</text>
+    <text x="18" y="108" class="l">collar/rib intersections και ανοχές.</text>
+    <text x="18" y="130" class="s">Δεν εγκρίνει ακόμη CAD ή εκτύπωση.</text>
+
+    <rect x="0" y="165" width="410" height="150" rx="8" class="gate"/>
+    <text x="18" y="197" class="h" fill="#92400e">Perfboard: measurement gate</text>
+    <text x="18" y="228" class="l">Ζητούνται t_board, h_bottom, h_top,</text>
+    <text x="18" y="252" class="l">standoff και assembled mass.</text>
+    <text x="18" y="282" class="s">Target: h_bottom ≤4 mm και</text>
+    <text x="18" y="304" class="s">t_board + h_top ≤12,8 mm.</text>
+
+    <text x="0" y="355" class="h">Αν αποτύχει</text>
+    <text x="0" y="388" class="l">A  κρατάμε 82: cut-outs / lower standoffs</text>
+    <text x="0" y="420" class="l">B  προσωρινό external perfboard fixture</text>
+    <text x="0" y="452" class="l">C  +ΔH box: panel/C1/scan ανεβαίνουν +ΔH</text>
+    <text x="22" y="477" class="s">ή νέο κοντύτερο pedestal για fixed scan plane</text>
+
+    <rect x="0" y="520" width="410" height="110" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+    <text x="18" y="552" class="h" fill="#3730a3">Permanent gates after approval</text>
+    <text x="18" y="581" class="l">• tray sweep: 0 mm³ σε κάθε θέση</text>
+    <text x="18" y="607" class="l">• static scene: 48 pairs, κανένα νέο</text>
+  </g>
+</svg>
