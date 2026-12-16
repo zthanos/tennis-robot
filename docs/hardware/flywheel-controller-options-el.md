@@ -39,6 +39,24 @@ Team (18–21 V). Η απόφαση ελεγκτή κλειδώνει στο P2-
 | Τιμή (×1) | 149 USD + heat spreader (ξεχωριστά) | ~59–79 USD (retailer) | ~74 USD |
 | Πηγές | [S1 datasheet](https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html), [shop S1](https://shop.odriverobotics.com/products/odrive-s1), [σύγκριση](https://docs.odriverobotics.com/v/latest/hardware/odrive-comparison.html) | [moteus hardware](https://mjbots.github.io/moteus/reference/hardware), [reach.dog](https://reach.dog/shop/mjbots-robotic-systems/products/moteus-r4-11) | [Flipsky Mini 6.7 PRO](https://flipsky.net/products/mini-fsesc6-7-pro-70a) |
 
+### Φθηνή επιλογή διπλού άξονα: Makerbase MKS XDrive / ODrive 3.6 56V (clone)
+
+Απόφαση χρήστη 2026-12-16: το ODrive S1 (149 USD/τεμ.) **απορρίπτεται λόγω κόστους**.
+
+| | Makerbase MKS XDrive 3.6 56V (ODrive v3.6 clone) |
+|---|---|
+| Άξονες | **2 σε μία πλακέτα** (και τα δύο D5065) |
+| Τάση / ρεύμα | 12–56 V, ~50–60 A συνεχές, 120 A αιχμή (στοιχεία πωλητών, ασυνεπή) |
+| Έλεγχος | USB, **UART (και οι δύο άξονες σε ένα UART)**, PWM, CAN, STEP/DIR |
+| Firmware | legacy ODrive v0.5.x (ανοιχτό λογισμικό, το επίσημο v3.6 είναι NRND) |
+| Encoder | εξωτερικοί (ABZ/Hall/SPI) ή sensorless velocity mode |
+| Τιμή | ~57–70 € σε πωλητές (μεγάλη διακύμανση έως 249 USD — έλεγχος μοντέλου/πωλητή) |
+| Κίνδυνοι | clone με ασυνεπή specs ανά πωλητή· το «Mini» είναι διαφορετικό (μονός άξονας, μία πηγή λέει 28 V max)· μία πλακέτα = κοινό σημείο αστοχίας· χρειάζεται brake resistor |
+| Πηγές | [Makerbase XDrive3.6 manual](https://manuals.plus/ae/1005007495795042), [kamami ODrive3.6 56V](https://kamami.pl/en/esc-40-79-a/1187442-makerbase-odrive36-2-channel-esc-controller-for-56v-60a-brushless-motors.html), [OnBuy](https://www.onbuy.com/ie/p/odrive36-56v-foc-bldc-servo-dual-motor-controller-stm32f4-support-multiple-encoder-odrive36-motor-control-board-12-56v~p236218280/), [ODrive v3.6 NRND](https://eu.odriverobotics.com/shop/odrive-v36) |
+
+Ταιριάζει στη J30 χωρίς πρόσθετο υλικό: **ένα UART από το Mega ελέγχει και διαβάζει και τα
+δύο flywheels**. Εναλλακτικά 2× VESC (~70–75 USD/τεμ.) με UART + CAN forwarding.
+
 ## Διασύνδεση με το ρομπότ (P2-100)
 
 Η J30 FLYWHEEL_EXP δίνει **ένα** UART (Serial3, D14/D15), **δύο** PWM (D7/D8) και δύο GPIO
