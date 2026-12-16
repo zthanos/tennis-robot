@@ -50,7 +50,7 @@ Team (18–21 V). Η απόφαση ελεγκτή κλειδώνει στο P2-
 | Έλεγχος | USB, **UART (και οι δύο άξονες σε ένα UART)**, PWM, CAN, STEP/DIR |
 | Firmware | legacy ODrive v0.5.x (ανοιχτό λογισμικό, το επίσημο v3.6 είναι NRND) |
 | Encoder | εξωτερικοί (ABZ/Hall/SPI) ή sensorless velocity mode |
-| Τιμή | ~57–70 € σε πωλητές (μεγάλη διακύμανση έως 249 USD — έλεγχος μοντέλου/πωλητή) |
+| Τιμή | **Kamami (PL, ΕΕ): 112,01 € με ΦΠΑ / 91,07 € χωρίς**, 35 σε απόθεμα, αποστολή 24 h (screenshot χρήστη 2026-12-16, ID 1187442, EAN 5906623467075)· άλλοι πωλητές ~57–70 € (μεγάλη διακύμανση έως 249 USD — έλεγχος μοντέλου/πωλητή) |
 | Κίνδυνοι | clone με ασυνεπή specs ανά πωλητή· το «Mini» είναι διαφορετικό (μονός άξονας, μία πηγή λέει 28 V max)· μία πλακέτα = κοινό σημείο αστοχίας· χρειάζεται brake resistor |
 | Πηγές | [Makerbase XDrive3.6 manual](https://manuals.plus/ae/1005007495795042), [kamami ODrive3.6 56V](https://kamami.pl/en/esc-40-79-a/1187442-makerbase-odrive36-2-channel-esc-controller-for-56v-60a-brushless-motors.html), [OnBuy](https://www.onbuy.com/ie/p/odrive36-56v-foc-bldc-servo-dual-motor-controller-stm32f4-support-multiple-encoder-odrive36-motor-control-board-12-56v~p236218280/), [ODrive v3.6 NRND](https://eu.odriverobotics.com/shop/odrive-v36) |
 
