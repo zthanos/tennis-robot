@@ -25,8 +25,10 @@ for spec in "p293d_knee:knee:z:20" "p293d_mast:mast:y:0" \
   bash "$printability_check" "$here/print-arch/${name}_R.stl" 1
 done
 "$openscad_bin" --backend=manifold -D 'part="p293d_oak_mount"' \
-  -o "$here/print-arch/oak_mount_x1.stl" "$here/p293d-arch-candidate.scad"
-bash "$printability_check" "$here/print-arch/oak_mount_x1.stl" 1
+  -o "$here/../archive/arch-tilt-p293/legacy-unclassified/print-arch/oak_mount_x1.stl" \
+  "$here/p293d-arch-candidate.scad"
+bash "$printability_check" \
+  "$here/../archive/arch-tilt-p293/legacy-unclassified/print-arch/oak_mount_x1.stl" 1
 for name in coupon_foot_seats coupon_knee_pins; do
   "$openscad_bin" --backend=manifold -D "part=\"$name\"" \
     -o "$here/print-arch/$name.stl" "$here/p296-coupons.scad"
