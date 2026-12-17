@@ -111,4 +111,4 @@ rear clearance 120 mm και 40 mm overhang.
 - Static calculation: `engineering/chassis-strength-bench/results/shared_flywheel_phase2/p247_tall_open_static.json`.
 - Frozen r6 criteria: `engineering/shared-flywheel-isolated-bench/criteria_5c2_p247_r6.json`.
 - Matrix/aggregate: `engineering/chassis-strength-bench/results/shared_flywheel_phase2/gazebo_5c2_p247_r6/condition_matrix.csv` και `summary.json`.
-- Dependent concept CAD: `cad/modular-test-chassis/shared-flywheel-basket-entry-p247.scad`.
+- Dependent concept CAD: `cad/archive/modular-test-chassis/p247/shared-flywheel-basket-entry-p247.scad`.

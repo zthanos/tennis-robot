@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 O="${OPENSCAD_BIN:-/snap/bin/openscad-nightly}"
-SCAD=body-panels-v3.scad
+SCAD="../../../body-panels/archive/concepts-a-e/body-panels-v3.scad"
 mkdir -p renders-v3
 r() { local out=$1 cam=$2 proj=$3; shift 3
   "$O" -q --render --backend=Manifold -o "renders-v3/$out.png" --imgsize=1600,1000 \

@@ -1,7 +1,7 @@
 // P2-66 concept CAD / kinematics only. No STL release.
 // Units mm; +X front, +Y left, +Z up. P2-40 core remains frozen.
-use <modular-chassis-v3.scad>
-use <shared-flywheel-transition-p252.scad>
+use <../../../modular-test-chassis/modular-chassis-v3.scad>
+use <../../../modular-test-chassis/shared-flywheel-transition-p252.scad>
 
 p266_view = "section";          // section | assembly | gate_sweep | launcher_sweep_qa
 p266_angle = -3;                // launcher: -3 collect, 0 transport, +15..20 launch

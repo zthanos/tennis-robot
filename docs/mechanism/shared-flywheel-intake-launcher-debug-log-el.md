@@ -1949,7 +1949,7 @@ FAIL εφόσον παραμένουν ≥40, δεν υπάρχει βλάβη �
 #### Εξαρτώμενο CAD και printability
 
 Προστέθηκε το
-`cad/modular-test-chassis/shared-flywheel-basket-p248-panels.scad`, χωρίς
+`cad/archive/modular-test-chassis/p248/shared-flywheel-basket-p248-panels.scad`, χωρίς
 STL export. Το `part` selector καλύπτει assembly, wall/floor quadrants,
 common bridge, tails 247/260/275, seam straps, corner angles, eight M4
 mount ears, port frame και blind plate. Στον τελικό έλεγχο προστέθηκαν δύο
@@ -1962,7 +1962,7 @@ mount ears, port frame και blind plate. Στον τελικό έλεγχο π
 CAD syntax/selector check (το `<selector>` επαναλήφθηκε για τους 20
 δηλωμένους selectors):
 
-`/snap/bin/openscad-nightly -D 'part="<selector>"' -o /tmp/p248-<selector>.csg cad/modular-test-chassis/shared-flywheel-basket-p248-panels.scad`
+`/snap/bin/openscad-nightly -D 'part="<selector>"' -o /tmp/p248-<selector>.csg cad/archive/modular-test-chassis/p248/shared-flywheel-basket-p248-panels.scad`
 
 Πλαϊνά: clear grid opening 38 mm ≤40. Βάση: διαμήκη νεύρα στη φορά +X,
 clear opening 18 mm ≤20 και συμπαγής κεντρική λωρίδα 86 mm. Η βάση πέφτει
@@ -2055,7 +2055,7 @@ FIT0403/Ugreen/Parkside gaps παραμένουν 32/27,5/82,5 mm και η εξ
 timing/interlock και singulation μένουν 5d.
 
 CAD:
-`cad/modular-test-chassis/shared-flywheel-basket-p249-separated.scad`.
+`cad/archive/modular-test-chassis/p249/shared-flywheel-basket-p249-separated.scad`.
 Οι τέσσερις όψεις `section_collect`, `section_launch`, `top_flow`,
 `assembly` μεταγλωττίστηκαν σε προσωρινά CSG χωρίς error. Παράχθηκαν μόνο
 τα PNG `p249-section-collection.png`, `p249-section-launch.png` και
@@ -2063,7 +2063,7 @@ CAD:
 
 CAD check template, με `<view>` μία από τις τέσσερις τιμές:
 
-`/snap/bin/openscad-nightly -D 'view="<view>"' -o /tmp/p249-<view>.csg cad/modular-test-chassis/shared-flywheel-basket-p249-separated.scad`
+`/snap/bin/openscad-nightly -D 'view="<view>"' -o /tmp/p249-<view>.csg cad/archive/modular-test-chassis/p249/shared-flywheel-basket-p249-separated.scad`
 
 Πλήρης αναφορά:
 `docs/mechanism/shared-flywheel-basket-p249-el.md`.
@@ -2153,7 +2153,7 @@ contact-model sensitivity του DART και όχι φυσικό συμπέρα�
 περιλάμβανε τις μετρημένες απώλειες throat/R125.
 
 Ενημερώθηκε το εξαρτώμενο
-`cad/modular-test-chassis/shared-flywheel-basket-p249-separated.scad` με
+`cad/archive/modular-test-chassis/p249/shared-flywheel-basket-p249-separated.scad` με
 R125 και continuous 20 mm rails. OpenSCAD CSG PASS και render
 `p250-section-collection-r125.png`. Δεν έγινε STL.
 
@@ -2230,7 +2230,7 @@ peak 5,54–20,0 A, saturation 0–0,020 s. Η αύξηση σε 10/14 m/s ήτ�
 #### Εξαρτώμενο CAD, καλάθι και απόφαση
 
 Προστέθηκε χωρίς STL το
-`cad/modular-test-chassis/shared-flywheel-basket-p251-ballistic.scad`.
+`cad/archive/modular-test-chassis/p251/shared-flywheel-basket-p251-ballistic.scad`.
 Το καλάθι X−85…278/Y±172 ανακτά τον όγκο της βαθιάς ράμπας, έχει πάτο
 περίπου 4,4° προς το ανεξάρτητο χαμηλό feed channel, side rim Z320 και
 τοπικό backboard Z375 (15 mm κάτω από LiDAR Z390). Static net 30,20 L,
@@ -3485,7 +3485,7 @@ tolerance μένει physical gate.
 Ενημερώθηκαν `shared-flywheel-p268-upright-wall.scad` και
 `full-robot-v3.scad`. Report:
 `docs/mechanism/outboard-selector-rails-p274-el.md`. QA:
-`cad/modular-test-chassis/shared-flywheel-p274-outboard-selector.scad`.
+`cad/archive/modular-test-chassis/p274/shared-flywheel-p274-outboard-selector.scad`.
 Χωρίς STL/Gazebo/firmware/commit/push/PR. Κατάσταση:
 `P2_74_SELECTOR_RAILS_Y52_EXACT_SOLID_PASS`. ΠΑΥΣΗ.
 

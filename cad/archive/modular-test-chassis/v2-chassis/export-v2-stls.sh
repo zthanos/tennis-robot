@@ -4,6 +4,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 out="$here/stl-v2"
 openscad_bin="${OPENSCAD_BIN:-/snap/bin/openscad-nightly}"
+src="$here/../../../modular-test-chassis/modular-chassis-v2.scad"
 mkdir -p "$out"
 
 parts=(
@@ -28,7 +29,7 @@ for part in "${parts[@]}"; do
   "$openscad_bin" -q \
     -D "part=\"$part\"" \
     -o "$out/$part.stl" \
-    "$here/modular-chassis-v2.scad"
+    "$src"
 done
 
 "$openscad_bin" -q \
@@ -37,6 +38,6 @@ done
   --autocenter \
   -D 'part="assembly"' \
   -o "$here/modular-chassis-v2-assembly.png" \
-  "$here/modular-chassis-v2.scad"
+  "$src"
 
 echo "Exported ${#parts[@]} integration parts to $out"

@@ -164,5 +164,5 @@ fit coupon πριν εκτυπωθεί όλο το σασί.
 Εξαγωγή:
 
 ```bash
-cad/modular-test-chassis/archive/v2-chassis/export-v2-stls.sh
+cad/archive/modular-test-chassis/v2-chassis/export-v2-stls.sh
 ```

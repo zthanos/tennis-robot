@@ -58,7 +58,7 @@ field-of-view validation της κάμερας.
 ## Εξαρτώμενο CAD και εκτυπώσιμη διαίρεση
 
 Το παραμετρικό αρχείο είναι
-`cad/modular-test-chassis/shared-flywheel-basket-p248-panels.scad`. Η
+`cad/archive/modular-test-chassis/p248/shared-flywheel-basket-p248-panels.scad`. Η
 συναρμολόγηση φαίνεται στα:
 
 ![P2-48 basket assembly](../../cad/modular-test-chassis/p248-basket-panels-assembly.png)

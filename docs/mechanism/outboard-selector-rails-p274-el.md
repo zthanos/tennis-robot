@@ -64,7 +64,7 @@ selector nose. Τα rails του σταθερού καναλιού παραμέ�
 Το `full-robot-v3.scad` ενημερώθηκε και έκανε compile με angle +20°.
 
 QA πηγή:
-`cad/modular-test-chassis/shared-flywheel-p274-outboard-selector.scad`.
+`cad/archive/modular-test-chassis/p274/shared-flywheel-p274-outboard-selector.scad`.
 
 Δεν παράχθηκε STL και δεν έγινε Gazebo, firmware, commit, push ή PR.
 

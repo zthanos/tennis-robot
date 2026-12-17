@@ -1,6 +1,6 @@
 // Exact-solid P2-77 checks. Empty STL output is PASS.
-use <../../p277-torsion-node.scad>
-use <../../shared-flywheel-p273-bolted-ski.scad>
+use <../../../modular-test-chassis/p277-torsion-node.scad>
+use <../../../modular-test-chassis/shared-flywheel-p273-bolted-ski.scad>
 
 qa="ski_brackets";
 

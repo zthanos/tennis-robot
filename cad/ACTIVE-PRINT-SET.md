@@ -319,7 +319,7 @@ Coupon και fixtures δεν έχουν robot-installed pose· παραμένο
 | `rear-pod/stl-v2/ugreen_clamp_caps.stl` | FIT-CHECK | Εκκρεμεί post/clamp coupon |
 | `rear-pod/stl-v2/ugreen_rear_retainer.stl` | CONCEPT | 172,6 mm³ overlap με holder· blocking |
 | `rear-pod/stl-v2/panel_posts.stl` | FIT-CHECK | Ιστορικά τυπωμένο/συναρμολογημένο· P2-95 full-scene FAIL, δεν υπάρχει νέο release |
-| `rear-pod/stl-v2/control_panel.stl` | CONCEPT | **SUPERSEDED για P2-99b** από `print-stack/p299_panel_collar.stl`· το ιστορικά τυπωμένο panel δεν συνδυάζεται με το νέο collar |
+| `archive/rear-pod/legacy-unclassified/stl-v2/control_panel.stl` | CONCEPT | **SUPERSEDED για P2-99b** από `print-stack/p299_panel_collar.stl`· το ιστορικά τυπωμένο panel δεν συνδυάζεται με το νέο collar |
 | `rear-pod/stl-v2/component_pins.stl` | FIT-CHECK | Μη φέρον fit part· πρώτα draft/coupon |
 | `rear-pod/stl-v2/component_clips.stl` | FIT-CHECK | Μη φέρον fit part· πρώτα draft/coupon |
 | `rear-pod/stl-v2/bts_spacers.stl` | FIT-CHECK | Μη φέρον fit part· πρώτα draft/coupon |

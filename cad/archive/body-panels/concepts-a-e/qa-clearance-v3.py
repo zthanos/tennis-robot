@@ -17,11 +17,14 @@ import importlib.util, json, os, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("q1", os.path.join(HERE, "qa-clearance.py"))
+SOURCE_DIR = os.path.abspath(os.path.join(
+    HERE, "..", "..", "..", "body-panels", "archive", "concepts-a-e"
+))
+spec = importlib.util.spec_from_file_location("q1", os.path.join(SOURCE_DIR, "qa-clearance.py"))
 q1 = importlib.util.module_from_spec(spec); spec.loader.exec_module(q1)
 load, sample, min_dist, volume_cm3 = q1.load, q1.sample, q1.min_dist, q1.volume_cm3
 
-SCAD = os.path.join(HERE, "body-panels-v3.scad")
+SCAD = os.path.join(SOURCE_DIR, "body-panels-v3.scad")
 BUILD = os.path.join(HERE, "_build", "qa3")
 OPENSCAD = os.environ.get("OPENSCAD_BIN", "/snap/bin/openscad-nightly")
 ANGLES = list(range(-10, 21))
@@ -114,7 +117,7 @@ def main():
     styles = sys.argv[1:] or ["curved", "faceted"]
     np.random.seed(1)
     tg = targets()
-    res = {"scad": "cad/body-panels/body-panels-v3.scad",
+    res = {"scad": "cad/body-panels/archive/concepts-a-e/body-panels-v3.scad",
            "context": "full-robot-v3.scad defaults (P2-65..P2-71), 2026-10-17",
            "method": "exact-solid zero-intersection (Manifold) + 2.5 mm sample pass and exact "
                      "point-to-triangle refinement, +/-1 mm; plan radius about X117",

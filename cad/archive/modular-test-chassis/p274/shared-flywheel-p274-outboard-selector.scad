@@ -1,9 +1,9 @@
 // P2-74 dependent-only selector-rail study.
 // Only the P2-68 selector-nose rail Y positions may change.
 // Units mm; +X front, +Y left, +Z up.
-use <shared-flywheel-transition-p252.scad>
-use <shared-flywheel-p267-tilted-arch.scad>
-use <shared-flywheel-p268-upright-wall.scad>
+use <../../../modular-test-chassis/shared-flywheel-transition-p252.scad>
+use <../../../modular-test-chassis/shared-flywheel-p267-tilted-arch.scad>
+use <../../../modular-test-chassis/shared-flywheel-p268-upright-wall.scad>
 
 p274_view = "assembly";
 p274_angle = 15;

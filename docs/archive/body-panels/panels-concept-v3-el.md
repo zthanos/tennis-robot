@@ -29,7 +29,7 @@ read-only με `use` από το ίδιο σύνολο αρχείων που σ�
 | Αρχείο | Περιεχόμενο |
 |---|---|
 | `cad/body-panels/archive/concepts-a-e/body-panels-v3.scad` | Πρόταση D, `style="curved"` ή `"faceted"`, keep-outs και QA views |
-| `cad/body-panels/archive/concepts-a-e/render-v3.sh` | Όλα τα renders (μόνο PNG, πλήρες Manifold render) |
+| `cad/archive/body-panels/concepts-a-e/render-v3.sh` | Όλα τα renders (μόνο PNG, πλήρες Manifold render) |
 | `cad/body-panels/qa-clearance-v3.py` | Exact-solid gates, αριθμητικά διάκενα, ακτίνα κάτοψης, μάζα |
 | `cad/body-panels/archive/concepts-a-e/qa-results-v3.json` | Πλήρη αποτελέσματα και των δύο στυλ |
 | `cad/body-panels/archive/concepts-a-e/renders-v3/*.png` | Ισομετρικά, πλάγιες, κατόψεις, τομές, keep-outs |
@@ -279,7 +279,7 @@ Faceted: ίδια νούμερα ±1,6 mm. Brow FOV 13,6 mm, fender_front κιν
 ## 7. Αναπαραγωγή
 
 ```bash
-cad/body-panels/archive/concepts-a-e/render-v3.sh
+cad/archive/body-panels/concepts-a-e/render-v3.sh
 ```
 
 ```bash

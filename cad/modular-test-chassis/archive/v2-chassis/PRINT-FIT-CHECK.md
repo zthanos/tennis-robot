@@ -61,5 +61,5 @@
 Αναλυτική καταγραφή, SHA-256 και διαστάσεις:
 `engineering/chassis-strength-bench/results/front_print_fit/report.json`.
 Αναπαραγωγή ιστορικού set: πρώτα
-`bash cad/modular-test-chassis/archive/v2-chassis/export-v2-stls.sh`, μετά
+`bash cad/archive/modular-test-chassis/v2-chassis/export-v2-stls.sh`, μετά
 `python3 engineering/chassis-strength-bench/check_front_print_fit.py`.

@@ -1,6 +1,6 @@
 // Review assembly for P2-75. Printable geometry is in rear-pod-v1.scad.
 use <../../../modular-test-chassis/modular-chassis-v3.scad>
-use <rear-pod-v1.scad>
+use <../../../rear-pod/archive/stl-v1/rear-pod-v1.scad>
 
 view = "pod"; // pod | robot | top | side
 show_envelope_context = true;

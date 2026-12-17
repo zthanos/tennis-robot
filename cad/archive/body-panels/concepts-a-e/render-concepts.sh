@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 O="${OPENSCAD_BIN:-/snap/bin/openscad-nightly}"
-SCAD=body-panels-concepts.scad
+SCAD="../../../body-panels/archive/concepts-a-e/body-panels-concepts.scad"
 CS="Tomorrow Night"
 mkdir -p renders
 r() { # out camera projection extra-defines...
