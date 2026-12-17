@@ -92,12 +92,52 @@ superseded μόνο όταν υπάρχει ρητή ένδειξη replacement/
 
 ## Commit και verification gate της Φάσης Α
 
-Η Φάση Α εκτελείται σε δύο commits:
+Η Φάση Α εκτελέστηκε στα εξής commits:
 
-1. μόνο `git mv`, χωρίς αλλαγή περιεχομένου,
-2. ενημέρωση αναφορών και προσθήκη archive README.
+1. `9fd21d63`: μόνο `git mv`, χωρίς αλλαγή περιεχομένου,
+2. `96a1133e`: ενημέρωση αναφορών και προσθήκη archive README,
+3. `38f6b549`: διορθωτική επαναφορά των 11 fixtures που αποδείχθηκε ότι
+   καταναλώνονται από ενεργά tests, μαζί με τη διόρθωση των CSV/README.
 
-Μετά απαιτούνται αμετάβλητα αποτελέσματα από current scene (98 σώματα και 44
-ζεύγη), printability/assemblability gates, ενεργά export scripts, `pytest` και
-resolution των Gazebo mesh paths. Η προσομοίωση Gazebo δεν εκτελείται χωρίς
-ξεχωριστή έγκριση.
+Δεν έγινε αλλαγή γεωμετρίας και δεν διαγράφηκε αρχείο. Το τελικό σύνολο της
+Φάσης Α είναι 131 μετακινήσεις· τα 11 fixtures έχουν `phase=later-review` στον
+πλήρη πίνακα και παραμένουν στα αρχικά subsystem paths.
+
+## Αποτελέσματα verification μετά τη Φάση Α
+
+- **Current scene:** ακριβώς 98 σώματα, 0 duplicates, 0 export failures και 44
+  collision pairs στις γωνίες −10°/−3°/0°/+15°/+20°. Το
+  `check-current-scene.sh` επιστρέφει status 1 επειδή το ίδιο το gate θεωρεί τα
+  γνωστά 44 ζεύγη failure· οι μετρήσεις του baseline δεν άλλαξαν.
+- **Export/QA:** πέρασαν τα ενεργά dry-run exports P2-93, rear-pod v2, chassis
+  v3, P2-77 MPU, ski mounts και F rear panels. Το P2-93 QA, τα exact-solid
+  checks, τα rear-pod printed-joint checks και το chassis-hole alignment
+  πέρασαν. Το rear-pod wrapper σταματά στο παραπάνω status 1 της current scene,
+  αφού πρώτα ολοκληρώσει επιτυχώς τα δικά του 21 exports και checks.
+- **Pytest χωρίς ROS:** `1044 passed, 19 skipped` με το προδιαγεγραμμένο
+  plugin isolation και `scipy`, εξαιρώντας μόνο τα δύο tests που εκτελέστηκαν
+  χωριστά. Το console app έδωσε επιπλέον `22 passed`.
+- **ROS contract:** απομονωμένο build του `tennis_robot_msgs` και εκτέλεση στο
+  Jazzy container έδωσαν `8 passed` για
+  `tests/test_perception_contract_ros.py`. Δεν εκτελέστηκε Gazebo simulation.
+- **Gazebo/URDF paths:** όλα τα XML `package://tennis_robot/meshes/...` και
+  `model://...` references σε SDF/world/URDF/xacro επιλύονται σε υπάρχοντα
+  αρχεία.
+- **Assemblability:** τα exact-solid, tool-approach, insertion, part-install,
+  printed-joint και chassis-hole gates περνούν. Η αλυσίδα σταματά στο
+  προϋπάρχον `p285-qa.sh`: η τρέχουσα OpenSCAD nightly γράφει το αναμενόμενο
+  empty top-level ως `ERROR`, ενώ το script το ταξινομεί πριν από τον κλάδο
+  `EMPTY`; επιπλέον το ενεργό `body-panels-f.scad` καλεί το παλιό
+  `oak_s2_envelope`, το οποίο δεν ορίζεται στο ενεργό P2-99e-b αρχείο. Κανένα
+  από τα inputs αυτών των failures δεν μετακινήθηκε ή τροποποιήθηκε στη Φάση Α.
+- **Printability blockers:** το τρέχον tower gate αποτυγχάνει, χωρίς αλλαγή των
+  αντίστοιχων meshes, στα `foot_L`/`foot_R` (3,29),
+  `mast_cap_L`/`mast_cap_R` (3,06), `p299_c1_pedestal` (3,39/4,59/4,59) και
+  `p299_panel_collar` (8,76), με όριο 3. Τα υπόλοιπα ελεγμένα ενεργά P2-93,
+  P2-97g και P2-99 meshes πέρασαν.
+
+Άρα το κριτήριο «ίδια αποτελέσματα» ικανοποιείται ως προς τη scene, τα exports,
+τα tests και τα paths, αλλά το repository δεν έχει συνολικά πράσινο gate πριν ή
+μετά τη Φάση Α: τα 44 scene pairs, το `p285-qa.sh` και τα παραπάνω tower ratios
+είναι καταγεγραμμένοι baseline blockers. Η διόρθωσή τους θα ήταν αλλαγή πέρα
+από το εγκεκριμένο move-only scope και δεν έγινε.
