@@ -1,9 +1,12 @@
+// ACTIVE legacy pod-envelope interface extracted by P2-107a Phase B.
+// Only modules still consumed by body/context QA are retained; the assembly
+// renderer remains archived and is not a datum for the real rear stack.
 // P2-70 rear electronics / energy pod -- packaging proposal only.
 // No manufacturing geometry and no STL release.
 // Units mm; +X front, +Y left, +Z up.
 use <modular-chassis-v3.scad>
 use <p253-transition-active.scad>
-use <shared-flywheel-p267-tilted-arch.scad>
+use <p267-context-active.scad>
 
 p270_view = "assembly"; // assembly | top | side | qa_basket | qa_drive | qa_frame
 p270_angle = 0;
@@ -149,32 +152,4 @@ module p270_rear_pod(show_contents=true,show_shell=true) {
   p270_mounts();
   if(show_contents) p270_reserved_contents();
   p270_controls();
-}
-
-module p270_fixed_world_without_old_power() {
-  frame_assembly(); drive_package_envelopes(); pivot_supports();
-  p267_arch(); p267_sensors(); p251_basket_exact(); p251_feed_exact();
-  p267_ski(75); p267_soft_deflector();
-  d5065_controller_envelopes();
-}
-
-module p270_assembly(angle=p270_angle) {
-  p270_fixed_world_without_old_power();
-  p253_frozen_launcher(angle); p253_actuator(angle);
-  p253_as5600(); p253_stops(); p253_cables(angle);
-  p270_rear_pod(true,true);
-}
-
-if(p270_view=="assembly") p270_assembly(p270_angle);
-else if(p270_view=="top") projection(cut=false) p270_assembly(p270_angle);
-else if(p270_view=="side") projection(cut=false) rotate([90,0,0]) p270_assembly(p270_angle);
-else if(p270_view=="qa_basket") intersection(){
-  p270_outer_envelope(); union(){p251_basket_exact();p251_feed_exact();p267_soft_deflector();}
-}
-else if(p270_view=="qa_drive") intersection(){
-  p270_outer_envelope(); drive_package_envelopes();
-}
-else if(p270_view=="qa_frame") intersection(){
-  union(){ p270_outer_envelope(); p270_mounts(); }
-  frame_assembly();
 }

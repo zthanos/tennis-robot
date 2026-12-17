@@ -25,10 +25,10 @@ include <../arch-tilt-p293/p299e-oak-lite.scad> // P2-99e-b OAK-D-Lite FF envelo
 use <body-panels-f-support.scad>
 use <../modular-test-chassis/modular-chassis-v3.scad>
 use <../modular-test-chassis/p253-transition-active.scad>
-use <../modular-test-chassis/shared-flywheel-p267-tilted-arch.scad>
-use <../modular-test-chassis/shared-flywheel-p268-upright-wall.scad>
-use <../modular-test-chassis/shared-rear-pod-p270.scad>
-use <../modular-test-chassis/shared-flywheel-p271-basket-grid.scad>
+use <../modular-test-chassis/p267-context-active.scad>
+use <../modular-test-chassis/p268-feed-interface-active.scad>
+use <../modular-test-chassis/p270-rear-pod-interface-active.scad>
+use <../modular-test-chassis/p271-basket-interface-active.scad>
 
 colorway = "terracotta";  // [terracotta, bone]
 bp_view = "assembly";

@@ -2,8 +2,8 @@
 // Units mm; +X front, +Y left, +Z up. No launcher/arch attachment.
 use <modular-chassis-v3.scad>
 use <p253-transition-active.scad>
-use <shared-flywheel-p267-tilted-arch.scad>
-use <shared-flywheel-p268-upright-wall.scad>
+use <p267-context-active.scad>
+use <p268-feed-interface-active.scad>
 
 p273_part = "assembly";
 p273_angle = 15;

@@ -1,10 +1,10 @@
 // P2-71 simplified basket walls -- CAD/geometry only, no STL release.
 // Units mm; +X front, +Y left, +Z up.
-use <modular-chassis-v3.scad>
-use <p253-transition-active.scad>
-use <shared-flywheel-p267-tilted-arch.scad>
-use <shared-flywheel-p268-upright-wall.scad>
-use <shared-rear-pod-p270.scad>
+use <../../../modular-test-chassis/modular-chassis-v3.scad>
+use <../p252/shared-flywheel-transition-p252.scad>
+use <../p267/shared-flywheel-p267-tilted-arch.scad>
+use <../p268/shared-flywheel-p268-upright-wall.scad>
+use <../p270/shared-rear-pod-p270.scad>
 
 p271_view = "assembly"; // assembly | section | qa_front_flight | qa_rear_pod
 p271_angle = 0;

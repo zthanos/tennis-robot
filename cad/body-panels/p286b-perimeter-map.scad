@@ -4,7 +4,7 @@
 use <body-panels-f-rear-v2.scad>
 use <body-panels-f-support.scad>
 use <../modular-test-chassis/modular-chassis-v3.scad>
-use <../modular-test-chassis/shared-flywheel-p267-tilted-arch.scad>
+use <../modular-test-chassis/p267-context-active.scad>
 
 map_view = "top";
 $fn = 48;

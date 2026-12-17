@@ -1,7 +1,7 @@
 // P2-67 dependent CAD / kinematics only. No STL release.
 // Units mm; +X front, +Y left, +Z up.
-use <modular-chassis-v3.scad>
-use <p253-transition-active.scad>
+use <../../../modular-test-chassis/modular-chassis-v3.scad>
+use <../p252/shared-flywheel-transition-p252.scad>
 
 p267_view = "assembly"; // assembly | section | gate_sweep | qa_arch_sweep | qa_basket_sweep
 p267_angle = -3;

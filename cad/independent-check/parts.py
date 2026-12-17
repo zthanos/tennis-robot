@@ -13,7 +13,7 @@ SOURCES = {
     "ffront": "use <{cad}/body-panels/body-panels-f.scad>",
     "p293": "use <{cad}/arch-tilt-p293/p293-arch-tilt-release.scad>",
     "p293d": "use <{cad}/arch-tilt-p293/p293d-arch-candidate.scad>",
-    "basket": "use <{cad}/modular-test-chassis/shared-flywheel-p271-basket-grid.scad>",
+    "basket": "use <{cad}/modular-test-chassis/p271-basket-interface-active.scad>",
     "launcher": "use <{cad}/modular-test-chassis/p253-transition-active.scad>",
     "phase1": "use <{cad}/modular-test-chassis/p240-moving-module-active.scad>",
     "p293+phase1": "use <{cad}/arch-tilt-p293/p293-arch-tilt-release.scad>\nuse <{cad}/modular-test-chassis/p240-moving-module-active.scad>",

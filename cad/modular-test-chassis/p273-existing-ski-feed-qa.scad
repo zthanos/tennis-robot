@@ -1,7 +1,7 @@
 // P2-73 first gate: exact-solid check of the already accepted P2-67 ski
 // against the already accepted P2-68 launch feed path. No new geometry.
-use <shared-flywheel-p267-tilted-arch.scad>
-use <shared-flywheel-p268-upright-wall.scad>
+use <p267-context-active.scad>
+use <p268-feed-interface-active.scad>
 
 view = "intersection"; // intersection | side
 angle = 15;            // 15 or 20

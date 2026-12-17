@@ -5,15 +5,15 @@
 // rails, corners, P2-78 socket/sleeve crossbars and paired short side braces)
 // and keeps every
 // other P2-51..P2-54 modules unchanged. No STL; dependent P2-68 clearance
-// checks live in shared-flywheel-p268-upright-wall.scad.
+// checks live in p268-feed-interface-active.scad.
 use <modular-chassis-v3.scad>
 use <p253-transition-active.scad>
 use <drive-test-control-console.scad>
-use <shared-flywheel-p267-tilted-arch.scad>
-use <shared-flywheel-p268-upright-wall.scad>
+use <p267-context-active.scad>
+use <p268-feed-interface-active.scad>
 use <shared-flywheel-p273-bolted-ski.scad>
-use <shared-rear-pod-p270.scad>
-use <shared-flywheel-p271-basket-grid.scad>
+use <p270-rear-pod-interface-active.scad>
+use <p271-basket-interface-active.scad>
 
 angle = 0;            // flywheel module tilt: -3 collect, 0 transport, +20 launch
 show_console = true;  // temporary drive-test button console on the left rail

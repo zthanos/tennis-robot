@@ -1,9 +1,9 @@
 // P2-93 report-only views. Not an STL source.
 use <p293-arch-tilt-release.scad>
 use <../modular-test-chassis/modular-chassis-v3.scad>
-use <../modular-test-chassis/shared-flywheel-p271-basket-grid.scad>
+use <../modular-test-chassis/p271-basket-interface-active.scad>
 use <../modular-test-chassis/shared-flywheel-p273-bolted-ski.scad>
-use <../modular-test-chassis/shared-rear-pod-p270.scad>
+use <../modular-test-chassis/p270-rear-pod-interface-active.scad>
 use <../body-panels/body-panels-f.scad>
 
 view="integration";
