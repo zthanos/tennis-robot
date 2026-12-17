@@ -89,6 +89,29 @@ Bambu: **supports OFF, χωρίς auto-orient, brim 6 mm, τουλάχιστον
 τοιχώματα**. Τα STL έχουν ήδη τη σωστή print pose. Export/gates:
 `bash arch-tilt-p293/export-p299g-sensor-beam.sh`.
 
+## P2-106b — νέα P2-40, μόνο interface coupons / torque screen
+
+Η νέα αυτοτελής ενεργή πηγή είναι
+`shared-flywheel-p240/p240-datums-coupons.scad`. Δεν εισάγει archive ή
+`CONTEXT ONLY` γεωμετρία. Σε αυτό το βήμα **δεν** έχει αποδεσμευτεί πλαίσιο,
+motor station, wheel adapter ή πλήρης κινούμενη μονάδα.
+
+| STL | Ποσότητα | Κατάσταση / blocker |
+| --- | ---: | --- |
+| `shared-flywheel-p240/print-coupons/wheel_interface_coupon.stl` | 1 | **FIT-CHECK — ΤΥΠΩΣΕ ΠΡΩΤΑ.** D9,8 pilot για τη μετρημένη οπή D10, 4×D4,6 παράθυρα στο PCD58 και ανοικτός nominal gauge 39 mm για το αξονικό πλάτος του κέντρου. Μετριέται πρώτα το ίδιο το τυπωμένο gauge. Δεν παγώνει διάμετρο βίδας/σπείρωμα ή torque adapter. |
+| `shared-flywheel-p240/print-coupons/d5065_face_shaft_coupon.stl` | 1 | **FIT-CHECK — γεωμετρικό dummy, όχι μοτέρ.** Face D50, PCD30/4×D4 και άξονας D8×30 με flat 0,5×24. Η πραγματική εφαρμογή, οι ανοχές και η συγκράτηση περιμένουν φυσικό D5065. |
+
+Και τα δύο STL περνούν one-body, floating-island, tower, downward-face και
+slice gates. Bambu: supports OFF, χωρίς auto-orient, brim 4–6 mm και
+τουλάχιστον 4 τοιχώματα. Εξαγωγή:
+`OPENSCAD_BIN=/snap/bin/openscad-nightly bash shared-flywheel-p240/export-p240-coupons.sh`.
+
+Το reproducible screen `shared-flywheel-p240/p240-tilt-mass.py` δίνει
+4,208 kg και 8,270 N·m στα +20° με τις ρητές provisional θέσεις/μάζες του.
+Το 1,5× screen είναι 12,405 N·m και η ευαισθησία στα άγνωστα frame/controller
+7,565…8,976 N·m. Αυτά είναι **SCREEN ONLY**: το FIT0186+Tr8 δεν
+αποδεσμεύεται και κανένα provisional CoM δεν αποτελεί manufacturing datum.
+
 ## P2-96b — ενεργό print set αψίδας, όχι RELEASED
 
 Μοναδική πηγή εκτύπωσης: `arch-tilt-p293/print-arch/`.

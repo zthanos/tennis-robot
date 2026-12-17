@@ -1,0 +1,21 @@
+# P2-106b — νέα ενεργή P2-40, πρώτο CAD
+
+Το `p240-datums-coupons.scad` είναι νέα αυτοτελής ενεργή πηγή χωρίς imports
+από archive ή από τα έξι `CONTEXT ONLY` αρχεία. Σε αυτό το βήμα δεν αποδεσμεύει
+πλαίσιο, motor station, adapter ή πλήρη moving assembly.
+
+Εξαγωγή:
+
+```bash
+OPENSCAD_BIN=/snap/bin/openscad-nightly bash cad/shared-flywheel-p240/export-p240-coupons.sh
+```
+
+Τύπωσε πρώτα τα δύο coupons:
+
+- `print-coupons/wheel_interface_coupon.stl`: D9,8 pilot για bore D10,
+  4×D4,6 παράθυρα σε PCD58 και ανοικτό nominal gauge 39 mm για το αξονικό
+  πλάτος του hub. Μέτρησε το τυπωμένο gauge πριν ερμηνεύσεις το fit.
+- `print-coupons/d5065_face_shaft_coupon.stl`: πλάκα D50, PCD30/4×D4 και
+  dummy shaft D8×30 με flat 0,5×24 mm. Δεν υποκαθιστά φυσικό D5065.
+
+Και τα δύο είναι FIT-CHECK, όχι φέροντα ή περιστρεφόμενα μέρη.

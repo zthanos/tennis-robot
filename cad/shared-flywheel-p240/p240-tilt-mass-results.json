@@ -1,0 +1,74 @@
+{
+  "status": "SCREEN_ONLY_NOT_RELEASED",
+  "pivot_xz_mm": [
+    387.0,
+    51.837
+  ],
+  "items": [
+    {
+      "name": "two_A1_wheels",
+      "mass_kg": 1.508,
+      "com_x_mm": 180.0,
+      "com_z_mm": 140.0,
+      "evidence": "measured 2x754 g; placement screen"
+    },
+    {
+      "name": "two_D5065",
+      "mass_kg": 0.9,
+      "com_x_mm": 180.0,
+      "com_z_mm": 220.0,
+      "evidence": "approved budget 2x450 g; placement screen"
+    },
+    {
+      "name": "Makerbase_ODrive36",
+      "mass_kg": 0.3,
+      "com_x_mm": 350.0,
+      "com_z_mm": 100.0,
+      "evidence": "mass/placement estimate near pivot"
+    },
+    {
+      "name": "new_P240_frame",
+      "mass_kg": 1.3,
+      "com_x_mm": 245.0,
+      "com_z_mm": 150.0,
+      "evidence": "first-CAD mass/CoM budget"
+    },
+    {
+      "name": "two_metal_adapters",
+      "mass_kg": 0.2,
+      "com_x_mm": 180.0,
+      "com_z_mm": 140.0,
+      "evidence": "mass budget only; geometry open"
+    }
+  ],
+  "total_mass_kg": 4.208,
+  "angle0_com_xz_mm": [
+    212.20057034220534,
+    157.34790874524714
+  ],
+  "gravity_torque_Nm_signed": {
+    "-3": -6.977963949902026,
+    "0": -7.21580436,
+    "15": -8.097228740489857,
+    "20": -8.270320852924849
+  },
+  "gravity_torque_Nm_abs": {
+    "-3": 6.977963949902026,
+    "0": 7.21580436,
+    "15": 8.097228740489857,
+    "20": 8.270320852924849
+  },
+  "design_screen_1p5_at_20deg_Nm": 12.405481279387274,
+  "sensitivity_20deg_Nm_abs": {
+    "frame_0.9_controller_0.2": 7.5647055591253265,
+    "frame_0.9_controller_0.3": 7.614973316737889,
+    "frame_0.9_controller_0.4": 7.665241074350453,
+    "frame_1.3_controller_0.2": 8.220053095312286,
+    "frame_1.3_controller_0.3": 8.270320852924849,
+    "frame_1.3_controller_0.4": 8.320588610537412,
+    "frame_1.7_controller_0.2": 8.875400631499247,
+    "frame_1.7_controller_0.3": 8.92566838911181,
+    "frame_1.7_controller_0.4": 8.975936146724372
+  },
+  "fit0186_tr8_released": false
+}
