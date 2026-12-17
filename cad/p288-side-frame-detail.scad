@@ -1,4 +1,4 @@
-use <rear-pod/rear-pod-v2.scad>
+use <rear-pod/rear-pod-active.scad>
 
 color([.78,.56,.12]) {
   translate([0,0,55]) { base_half_v2(-1); base_half_v2(1); }

@@ -449,7 +449,7 @@ OPENSCAD_BIN=/snap/bin/openscad-nightly bash cad/arch-tilt-p293/export-p293-stls
 > `base_left.stl`, `base_right.stl` και `corner_tie.stl`. Τα P2-86 base STL
 > είναι superseded. Χρησιμοποίησε μόνο τα τρέχοντα αρχεία του `stl-v2/`.
 
-Κύριες πηγές: `rear-pod/rear-pod-v2.scad`, `rear-pod/params-v2.scad`.
+Κύριες πηγές: `rear-pod/rear-pod-active.scad`, `rear-pod/params-v2.scad`.
 Ενεργός κατάλογος: `rear-pod/stl-v2/`.
 
 | Φυσικό κομμάτι | Ενεργό STL (ποσότητα) | P2 | Βίδες / σύνδεση | Κατάσταση |

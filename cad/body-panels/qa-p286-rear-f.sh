@@ -4,7 +4,7 @@ set -euo pipefail
 root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 openscad_bin="${OPENSCAD_BIN:-/snap/bin/openscad-nightly}"
 scad_file="$root_dir/body-panels-f-rear-v2.scad"
-pod_scad="$root_dir/../rear-pod/rear-pod-v2.scad"
+pod_scad="$root_dir/../rear-pod/rear-pod-active.scad"
 qa_dir="$(mktemp -d "$root_dir/.qa-p286.XXXXXX")"
 trap 'rm -rf "$qa_dir"' EXIT
 

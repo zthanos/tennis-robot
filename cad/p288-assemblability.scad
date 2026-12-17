@@ -2,7 +2,7 @@
 // A non-empty export is a collision. This file tests the external 60 mm
 // driver/wrench approaches; the separate hole-axis gate tests the bores.
 // Neither gate subtracts a mating/interface volume from an intersection.
-use <rear-pod/rear-pod-v2.scad>
+use <rear-pod/rear-pod-active.scad>
 use <modular-test-chassis/modular-chassis-v3.scad>
 
 check = "side_frame_front_driver";

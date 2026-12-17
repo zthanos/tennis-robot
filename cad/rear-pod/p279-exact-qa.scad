@@ -1,5 +1,5 @@
 // P2-79 exact-solid regression probes. Every selectable QA view must be empty.
-use <rear-pod-v2.scad>
+use <rear-pod-active.scad>
 use <../modular-test-chassis/modular-chassis-v3.scad>
 
 qa = "chassis";

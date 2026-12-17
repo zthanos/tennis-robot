@@ -44,7 +44,7 @@ for selector in qa_p288_reservation_overflow qa_p288_ugreen_device_collision; do
   log="$out/$selector.log"
   status=0
   "$openscad_bin" -o "$mesh" -D "part=\"$selector\"" \
-    "$here/rear-pod/rear-pod-v2.scad" >"$log" 2>&1 || status=$?
+    "$here/rear-pod/rear-pod-active.scad" >"$log" 2>&1 || status=$?
   if has_positive_volume "$mesh"; then
     cat "$log" >&2
     echo "ASSEMBLABILITY FAIL: $selector" >&2

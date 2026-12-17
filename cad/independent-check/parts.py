@@ -8,7 +8,7 @@ No body is ever trimmed or subtracted: the check measures what will be printed.
 SOURCES = {
     "chassis": "use <{cad}/modular-test-chassis/modular-chassis-v3.scad>",
     "ski": "use <{cad}/modular-test-chassis/shared-flywheel-p273-bolted-ski.scad>",
-    "pod": "use <{cad}/rear-pod/rear-pod-v2.scad>\ninclude <{cad}/rear-pod/params-v2.scad>",
+    "pod": "use <{cad}/rear-pod/rear-pod-active.scad>\ninclude <{cad}/rear-pod/params-v2.scad>",
     "frear": "use <{cad}/body-panels/body-panels-f-rear-v2.scad>",
     "ffront": "use <{cad}/body-panels/body-panels-f.scad>",
     "p293": "use <{cad}/arch-tilt-p293/p293-arch-tilt-release.scad>",

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-scad_file="$root_dir/rear-pod-v2.scad"
+scad_file="$root_dir/rear-pod-active.scad"
 release_dir="$root_dir/stl-v2"
 openscad_bin="${OPENSCAD_BIN:-/snap/bin/openscad-nightly}"
 component_check="$root_dir/../check-stl-components.py"

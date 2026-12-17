@@ -2,7 +2,7 @@
 
 Η μοναδική ενεργή print release είναι:
 
-- πηγή `rear-pod-v2.scad` + `params-v2.scad`,
+- πηγή `rear-pod-active.scad` + `params-v2.scad`,
 - STL στο `stl-v2/`,
 - πλήρεις οδηγίες/βίδες στο `stl-v2/README.md`,
 - συνολικό manifest στο `../ACTIVE-PRINT-SET.md`.

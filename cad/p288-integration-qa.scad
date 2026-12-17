@@ -1,5 +1,5 @@
 // P2-88 integration exact-solid gates.  Any non-empty export is a failure.
-use <rear-pod/rear-pod-v2.scad>
+use <rear-pod/rear-pod-active.scad>
 use <body-panels/body-panels-f-rear-v2.scad>
 use <modular-test-chassis/modular-chassis-v3.scad>
 

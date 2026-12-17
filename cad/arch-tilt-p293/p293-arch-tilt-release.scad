@@ -6,7 +6,7 @@ use <../modular-test-chassis/modular-chassis-v3.scad>
 use <../modular-test-chassis/p253-transition-active.scad>
 use <../modular-test-chassis/p271-basket-interface-active.scad>
 use <../modular-test-chassis/shared-flywheel-p273-bolted-ski.scad>
-use <../rear-pod/rear-pod-v2.scad>
+use <../rear-pod/rear-pod-active.scad>
 use <../body-panels/body-panels-f.scad>
 
 part = "assembly";

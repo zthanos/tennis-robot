@@ -1,7 +1,7 @@
 // P2-80 analysis-only rear cage shared by rear pod v2 and body concept F.
 // No printable part selectors and no STL release. Units mm.
 
-use <rear-pod-v2.scad>
+use <rear-pod-active.scad>
 use <../modular-test-chassis/modular-chassis-v3.scad>
 use <../body-panels/body-panels-f-support.scad>
 use <../body-panels/body-panels-f.scad>

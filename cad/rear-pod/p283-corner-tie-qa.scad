@@ -1,5 +1,5 @@
 // P2-83 exact-solid and review views for the one-piece inner corner tie.
-use <rear-pod-v2.scad>
+use <rear-pod-active.scad>
 use <../modular-test-chassis/modular-chassis-v3.scad>
 
 qa = "assembly";

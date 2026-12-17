@@ -38,7 +38,7 @@ regression και απορρίπτει direct masks και QA helpers τύπου
 
 - `modular-test-chassis/modular-chassis-v3.scad` + `stl-v3/` (P2-78),
 - `modular-test-chassis/stl-ski-mount/` (P2-85 bracket + wall forks),
-- `rear-pod/rear-pod-v2.scad` + `rear-pod/stl-v2/` (P2-86b panel interface),
+- `rear-pod/rear-pod-active.scad` + `rear-pod/stl-v2/` (P2-86b panel interface),
 - `body-panels/stl-f-rear/` (P2-86b σχεδιασμένο, αναμονή — δεν τυπώνεται),
 - `body-panels/p286b-perimeter-map.scad` και
   `../docs/design/body-panels/p286b-perimeter-map-el.md` (P2-87 interface map),
@@ -65,7 +65,7 @@ Current mechanical sources of truth:
 - `ACTIVE-PRINT-SET.md`
 - `modular-test-chassis/modular-chassis-v3.scad`
 - `modular-test-chassis/full-robot-v3.scad` (assembly/check only)
-- `rear-pod/rear-pod-v2.scad`
+- `rear-pod/rear-pod-active.scad`
 - `body-panels/body-panels-f-rear-v2.scad`
 - `../docs/current-design-el.md`
 - `../docs/mechanism/shared-flywheel-intake-launcher-debug-log-el.md`

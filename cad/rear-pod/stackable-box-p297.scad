@@ -2,7 +2,7 @@
 // One tower, continuous three-sided shear seams and four lift-retention M3
 // screws per seam into Ruthex RX-M3x5.7 inserts. Select with -D 'part="..."'.
 
-use <rear-pod-v2.scad>
+use <rear-pod-active.scad>
 include <params-v2.scad>
 
 part = "p297_assembly";

@@ -1,7 +1,7 @@
 # Rear-pod archive — ΜΗΝ ΤΥΠΩΣΕΙΣ
 
 Recoverable historical rear-pod material. Active release:
-`../rear-pod-v2.scad`, `../params-v2.scad` and `../stl-v2/` as listed in
+`../rear-pod-active.scad`, `../params-v2.scad` and `../stl-v2/` as listed in
 `../../ACTIVE-PRINT-SET.md`.
 
 - `stl-v0/`: P2-72 prototype CAD/STL and review images; replaced by P2-75.

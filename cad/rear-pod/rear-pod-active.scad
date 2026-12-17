@@ -1,3 +1,6 @@
+// ACTIVE rear-stack module/export interface extracted by P2-107a Phase B.
+// Every retained module or dispatcher branch is consumed by the current
+// print exporter, scene composition or active rear-pod QA.
 // P2-76 printable rear pod v2 — upright electronics carrier.
 // Select a printable part with -D 'part="..."'.
 

@@ -5,7 +5,7 @@
 // fork openings remain real during the sweep.
 
 include <rear-pod/params-v2.scad>
-use <rear-pod/rear-pod-v2.scad>
+use <rear-pod/rear-pod-active.scad>
 use <body-panels/body-panels-f-rear-v2.scad>
 use <modular-test-chassis/modular-chassis-v3.scad>
 

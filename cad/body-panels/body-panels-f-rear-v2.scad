@@ -4,7 +4,7 @@
 
 use <body-panels-f.scad>
 use <body-panels-f-support.scad>
-use <../rear-pod/rear-pod-v2.scad>
+use <../rear-pod/rear-pod-active.scad>
 use <../modular-test-chassis/modular-chassis-v3.scad>
 use <../modular-test-chassis/p240-moving-module-active.scad>
 
