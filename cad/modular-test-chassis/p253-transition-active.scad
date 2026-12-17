@@ -1,3 +1,4 @@
+// CONTEXT ONLY — ιστορική γεωμετρία για collision context της σκηνής. ΔΕΝ είναι datum για νέο P2-40, καλάθι ή F. Αντικαθίσταται από το νέο P2-40.
 // ACTIVE compatibility interface extracted by P2-107a Phase B.
 // Only the P2-53 closure consumed by current CAD and QA is retained;
 // standalone selectors and rejected P2-57 variants remain archived.

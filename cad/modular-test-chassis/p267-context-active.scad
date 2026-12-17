@@ -1,3 +1,4 @@
+// CONTEXT ONLY — ιστορική γεωμετρία για collision context της σκηνής. ΔΕΝ είναι datum για νέο P2-40, καλάθι ή F. Αντικαθίσταται από το νέο P2-40.
 // ACTIVE compatibility interface extracted by P2-107a Phase B.
 // Retains only the arch/sensor/ski/deflector/gate modules consumed by current
 // body, ski and scene CAD; historical assembly/QA dispatch stays archived.

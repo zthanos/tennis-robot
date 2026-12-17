@@ -1,3 +1,4 @@
+// CONTEXT ONLY — ιστορική γεωμετρία για collision context της σκηνής. ΔΕΝ είναι datum για νέο P2-40, καλάθι ή F. Αντικαθίσταται από το νέο P2-40.
 // ACTIVE P2-40 geometry interface extracted by P2-107a Phase B.
 // Contains the module/function closure consumed by the current scene, P2-85
 // ski QA and P2-93 tilt release. Historical standalone views remain archived.

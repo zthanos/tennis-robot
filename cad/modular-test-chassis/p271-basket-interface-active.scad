@@ -1,3 +1,4 @@
+// CONTEXT ONLY — ιστορική γεωμετρία για collision context της σκηνής. ΔΕΝ είναι datum για νέο P2-40, καλάθι ή F. Αντικαθίσταται από το νέο P2-40.
 // ACTIVE current-scene basket interface extracted by P2-107a Phase B.
 // Retains only the P2-71 basket/front modules required until P2-105a replaces
 // them; historical assembly/QA dispatch stays archived.

@@ -1,3 +1,4 @@
+// CONTEXT ONLY — ιστορική γεωμετρία για collision context της σκηνής. ΔΕΝ είναι datum για νέο P2-40, καλάθι ή F. Αντικαθίσταται από το νέο P2-40.
 // ACTIVE legacy pod-envelope interface extracted by P2-107a Phase B.
 // Only modules still consumed by body/context QA are retained; the assembly
 // renderer remains archived and is not a datum for the real rear stack.

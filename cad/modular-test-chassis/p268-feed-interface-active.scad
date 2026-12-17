@@ -1,3 +1,4 @@
+// CONTEXT ONLY — ιστορική γεωμετρία για collision context της σκηνής. ΔΕΝ είναι datum για νέο P2-40, καλάθι ή F. Αντικαθίσταται από το νέο P2-40.
 // ACTIVE feed-interface closure extracted by P2-107a Phase B.
 // Historical assembly and sweep dispatch remain in the archived P2-68 source.
 // P2-68 dependent CAD / kinematics only. No STL or manufacturing release.

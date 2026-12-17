@@ -1,5 +1,11 @@
 # Ενεργό σύνολο εκτύπωσης — P2-93e / P2-95 gate
 
+> `p240-moving-module-active.scad`, `p253-transition-active.scad`,
+> `p267-context-active.scad`, `p268-feed-interface-active.scad`,
+> `p270-rear-pod-interface-active.scad` και `p271-basket-interface-active.scad`:
+> **CONTEXT ONLY — ιστορική γεωμετρία για collision context της σκηνής. ΔΕΝ
+> είναι datum για νέο P2-40, καλάθι ή F. Αντικαθίσταται από το νέο P2-40.**
+
 ## P2-97g — νέο logic box, coupon gate
 
 | STL | Ποσότητα | Κατάσταση / blocker |
