@@ -1,7 +1,7 @@
 // P2-53 geometry re-audit of P2-52. Frozen P2-40 geometry; no STL release.
 // Units mm, +X front, +Y left, +Z up.
 p253_include_guard=true;
-include <shared-flywheel-intake-launcher-phase1.scad>
+include <../legacy-unclassified/shared-flywheel-intake-launcher-phase1.scad>
 
 p253_view="assembly"; p253_angle=0; clearance_probe_p253=0; $fn=40;
 p257_variant="p257_shield_m100";

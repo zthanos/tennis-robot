@@ -1,7 +1,7 @@
 // P2-93 exact-solid and interface gates. Empty top-level objects are PASS.
 use <p293-arch-tilt-release.scad>
 use <../modular-test-chassis/modular-chassis-v3.scad>
-use <../modular-test-chassis/shared-flywheel-transition-p252.scad>
+use <../modular-test-chassis/p253-transition-active.scad>
 use <../modular-test-chassis/shared-flywheel-p271-basket-grid.scad>
 use <../modular-test-chassis/shared-flywheel-p273-bolted-ski.scad>
 use <../modular-test-chassis/shared-rear-pod-p270.scad>

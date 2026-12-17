@@ -14,9 +14,9 @@ SOURCES = {
     "p293": "use <{cad}/arch-tilt-p293/p293-arch-tilt-release.scad>",
     "p293d": "use <{cad}/arch-tilt-p293/p293d-arch-candidate.scad>",
     "basket": "use <{cad}/modular-test-chassis/shared-flywheel-p271-basket-grid.scad>",
-    "launcher": "use <{cad}/modular-test-chassis/shared-flywheel-transition-p252.scad>",
-    "phase1": "use <{cad}/modular-test-chassis/shared-flywheel-intake-launcher-phase1.scad>",
-    "p293+phase1": "use <{cad}/arch-tilt-p293/p293-arch-tilt-release.scad>\nuse <{cad}/modular-test-chassis/shared-flywheel-intake-launcher-phase1.scad>",
+    "launcher": "use <{cad}/modular-test-chassis/p253-transition-active.scad>",
+    "phase1": "use <{cad}/modular-test-chassis/p240-moving-module-active.scad>",
+    "p293+phase1": "use <{cad}/arch-tilt-p293/p293-arch-tilt-release.scad>\nuse <{cad}/modular-test-chassis/p240-moving-module-active.scad>",
 }
 
 PIVOT = "[387,0,55.84]"

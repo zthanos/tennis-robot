@@ -1,7 +1,7 @@
 // P2-68 dependent CAD / kinematics only. No STL or manufacturing release.
 // Units mm; +X front, +Y left, +Z up.
 use <modular-chassis-v3.scad>
-use <shared-flywheel-transition-p252.scad>
+use <p253-transition-active.scad>
 use <shared-flywheel-p267-tilted-arch.scad>
 
 p268_view = "assembly"; // assembly | section | door_sweep | qa_wall_sweep | qa_fixed_channel_sweep | qa_closed_selector_sweep

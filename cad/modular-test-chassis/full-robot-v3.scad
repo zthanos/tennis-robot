@@ -7,7 +7,7 @@
 // other P2-51..P2-54 modules unchanged. No STL; dependent P2-68 clearance
 // checks live in shared-flywheel-p268-upright-wall.scad.
 use <modular-chassis-v3.scad>
-use <shared-flywheel-transition-p252.scad>
+use <p253-transition-active.scad>
 use <drive-test-control-console.scad>
 use <shared-flywheel-p267-tilted-arch.scad>
 use <shared-flywheel-p268-upright-wall.scad>

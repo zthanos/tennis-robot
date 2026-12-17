@@ -1,7 +1,7 @@
 // P2-71 simplified basket walls -- CAD/geometry only, no STL release.
 // Units mm; +X front, +Y left, +Z up.
 use <modular-chassis-v3.scad>
-use <shared-flywheel-transition-p252.scad>
+use <p253-transition-active.scad>
 use <shared-flywheel-p267-tilted-arch.scad>
 use <shared-flywheel-p268-upright-wall.scad>
 use <shared-rear-pod-p270.scad>

@@ -1,7 +1,7 @@
 // P2-73/P2-74 printable R75/75 ski and X300 mounting brackets.
 // Units mm; +X front, +Y left, +Z up. No launcher/arch attachment.
 use <modular-chassis-v3.scad>
-use <shared-flywheel-transition-p252.scad>
+use <p253-transition-active.scad>
 use <shared-flywheel-p267-tilted-arch.scad>
 use <shared-flywheel-p268-upright-wall.scad>
 

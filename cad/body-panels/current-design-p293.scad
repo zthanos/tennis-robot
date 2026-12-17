@@ -11,7 +11,7 @@ use <../arch-tilt-p293/p293-arch-tilt-release.scad>
 use <../arch-tilt-p293/p293d-arch-candidate.scad>
 use <../arch-tilt-p293/p293g-tilt-candidate.scad>
 use <../modular-test-chassis/modular-chassis-v3.scad>
-use <../modular-test-chassis/shared-flywheel-transition-p252.scad>
+use <../modular-test-chassis/p253-transition-active.scad>
 use <../modular-test-chassis/shared-flywheel-p271-basket-grid.scad>
 use <../modular-test-chassis/shared-flywheel-p273-bolted-ski.scad>
 use <../modular-test-chassis/p277-torsion-node.scad>

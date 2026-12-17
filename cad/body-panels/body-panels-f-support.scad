@@ -3,7 +3,7 @@
 // No panel geometry lives here.
 
 use <../modular-test-chassis/modular-chassis-v3.scad>
-use <../modular-test-chassis/shared-flywheel-transition-p252.scad>
+use <../modular-test-chassis/p253-transition-active.scad>
 use <../modular-test-chassis/shared-flywheel-p267-tilted-arch.scad>
 use <../modular-test-chassis/shared-flywheel-p268-upright-wall.scad>
 use <../modular-test-chassis/shared-rear-pod-p270.scad>

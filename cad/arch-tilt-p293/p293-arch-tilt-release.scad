@@ -3,7 +3,7 @@
 // Hardware dimensions are manufacturer nominal until the user's fit check.
 
 use <../modular-test-chassis/modular-chassis-v3.scad>
-use <../modular-test-chassis/shared-flywheel-transition-p252.scad>
+use <../modular-test-chassis/p253-transition-active.scad>
 use <../modular-test-chassis/shared-flywheel-p271-basket-grid.scad>
 use <../modular-test-chassis/shared-flywheel-p273-bolted-ski.scad>
 use <../rear-pod/rear-pod-v2.scad>

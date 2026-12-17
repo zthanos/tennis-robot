@@ -24,7 +24,7 @@
 include <../arch-tilt-p293/p299e-oak-lite.scad> // P2-99e-b OAK-D-Lite FF envelope/pose
 use <body-panels-f-support.scad>
 use <../modular-test-chassis/modular-chassis-v3.scad>
-use <../modular-test-chassis/shared-flywheel-transition-p252.scad>
+use <../modular-test-chassis/p253-transition-active.scad>
 use <../modular-test-chassis/shared-flywheel-p267-tilted-arch.scad>
 use <../modular-test-chassis/shared-flywheel-p268-upright-wall.scad>
 use <../modular-test-chassis/shared-rear-pod-p270.scad>

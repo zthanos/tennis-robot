@@ -2,7 +2,7 @@
 // No manufacturing geometry and no STL release.
 // Units mm; +X front, +Y left, +Z up.
 use <modular-chassis-v3.scad>
-use <shared-flywheel-transition-p252.scad>
+use <p253-transition-active.scad>
 use <shared-flywheel-p267-tilted-arch.scad>
 
 p270_view = "assembly"; // assembly | top | side | qa_basket | qa_drive | qa_frame
