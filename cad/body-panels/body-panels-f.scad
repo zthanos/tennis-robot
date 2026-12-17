@@ -241,7 +241,7 @@ module cam_box(c){ oak_lite_envelope(); } // P2-99e-b: real Lite envelope at the
 module ko_camera_fov_f(){ dx = cam_x()-410; hull(){ translate([cam_x(),0,cam_z()]) sphere(d=8);
   for(p=[[605,-120,33],[605,120,33],[490,-70,33],[490,70,33]]) translate(p+[dx,0,0]) sphere(d=8); } }
 module camera_proposal(){   // P2-99e-b: OAK-D-Lite FF at position B
-  color([0.08,0.09,0.11]) oak_s2_envelope();
+  color([0.08,0.09,0.11]) oak_lite_envelope();
 }
 
 // ---------------------------------------------------------------- FRONT CONTINUATION
@@ -298,7 +298,7 @@ module fb_hangers(){ for(s=[-1,1]) hull(){
 // along the optical axis through the face, plus the RGB/stereo field of view
 // where it crosses the face. Follows oak_pitch_deg (p299e-oak-lite.scad).
 module cam_eye(){
-  hull(){ oak_s2_envelope(3); oak_frame() translate([60,0,0]) cube([2, oak_size[1]+6, oak_size[2]+6], center=true); }
+  hull(){ oak_lite_envelope(3); oak_frame() translate([60,0,0]) cube([2, oak_size[1]+6, oak_size[2]+6], center=true); }
   intersection(){ minkowski(){ oak_fov(80); sphere(r=3,$fn=8); } slab([480,-80,150],[530,80,340]); }
 }
 module front_continuation(){ front_band(); }

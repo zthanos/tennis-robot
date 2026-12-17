@@ -12,14 +12,19 @@ fi
 src="$here/shared-flywheel-p273-bolted-ski.scad"
 panel_src="$here/p285-body-panels-qa.scad"
 fail=0
+has_fatal_log_error() {
+  local log=$1
+  grep -Eq "Parser error|Ignoring unknown module" "$log" ||
+    grep '^ERROR:' "$log" | grep -Fqv "Current top level object is empty."
+}
 run() { # name extra-defines...
   local name="$1"; shift
   local tag="$name$(printf '_%s' "$@" | tr -c 'A-Za-z0-9_' '_')"
   local log="$out/$tag.log"
   "$O" --backend=manifold -o "$out/$tag.stl" -D "p273_part=\"$name\"" "$@" "$src" >"$log" 2>&1
-  if grep -Eq "ERROR:|Parser error|Ignoring unknown module" "$log"; then
+  if has_fatal_log_error "$log"; then
     echo "ERROR  $name $*"; tail -5 "$log"; fail=1
-  elif grep -q "top level object is empty" "$log" || { [[ -s "$out/$tag.stl" ]] && python3 "$here/p285-stl-stats.py" "$out/$tag.stl" | grep -q "vol=-\?0\.0[0-9]* "; }; then
+  elif grep -qi "top level object is empty" "$log" || { [[ -s "$out/$tag.stl" ]] && python3 "$here/p285-stl-stats.py" "$out/$tag.stl" | grep -q "vol=-\?0\.0[0-9]* "; }; then
     echo "EMPTY  $name $*"
   elif [[ -s "$out/$tag.stl" ]]; then
     echo "SOLID  $name $*  $(python3 "$here/p285-stl-stats.py" "$out/$tag.stl" | cut -d: -f2)"; fail=1
@@ -58,9 +63,9 @@ run_panel() {
   local name="$1" log="$out/body-panels-$1.log" stl="$out/body-panels-$1.stl"
   "$O" --backend=manifold -o "$stl" -D "p285_panel_qa=\"$name\"" \
     "$panel_src" >"$log" 2>&1
-  if grep -Eq "ERROR:|Parser error|Ignoring unknown module" "$log"; then
+  if has_fatal_log_error "$log"; then
     echo "ERROR  body_panels_$name"; tail -5 "$log"; fail=1
-  elif grep -q "top level object is empty" "$log"; then
+  elif grep -qi "top level object is empty" "$log"; then
     echo "EMPTY  body_panels_$name"
   elif [[ -s "$stl" ]]; then
     echo "SOLID  body_panels_$name  $(python3 "$here/p285-stl-stats.py" "$stl" | cut -d: -f2)"
