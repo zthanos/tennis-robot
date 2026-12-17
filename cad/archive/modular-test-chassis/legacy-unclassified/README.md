@@ -9,3 +9,9 @@ datum σε νέο CAD. Διατηρούνται για ιστορικό, reprodu
 Αρχεία της Φάσης Α σε αυτό το phase tree:
 
 - `shared-flywheel-drive-collision-qa.stl`
+
+Προσθήκη Φάσης Β:
+
+- `shared-flywheel-intake-launcher-phase1.scad`: η ενεργή closure της P2-40
+  εξήχθη στο `cad/modular-test-chassis/p240-moving-module-active.scad`. Η
+  αρχειοθετημένη πηγή παραμένει μόνο για ιστορικό και δεν αποτελεί datum.

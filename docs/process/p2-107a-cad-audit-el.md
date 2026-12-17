@@ -141,3 +141,6 @@ superseded μόνο όταν υπάρχει ρητή ένδειξη replacement/
 μετά τη Φάση Α: τα 44 scene pairs, το `p285-qa.sh` και τα παραπάνω tower ratios
 είναι καταγεγραμμένοι baseline blockers. Η διόρθωσή τους θα ήταν αλλαγή πέρα
 από το εγκεκριμένο move-only scope και δεν έγινε.
+
+Η εγκεκριμένη Φάση Β, οι οκτώ εξαγωγές interface και η ανάλυση του tower gate
+καταγράφονται στο `docs/process/p2-107a-phase-b-el.md`.
