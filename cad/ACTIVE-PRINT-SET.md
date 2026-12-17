@@ -14,7 +14,8 @@
 | Ski R75 P2-85 και μπροστινές βάσεις | ✓ | Συναρμολογημένα. |
 | Αψίδα P2-93: πόδια | ✓ | **Η ακριβής έκδοση των τυπωμένων ποδιών χρειάζεται επιβεβαίωση από τον χρήστη.** |
 | Αψίδα P2-93: σκέλη, masts, mast caps και crossbar | ✓ | Συναρμολογημένα. |
-| Πάνω δοκός `lidar_half_L/R` + `sensor_joint_sleeve` | ✓ | Συναρμολογημένη αλλά με ορατή γωνία στην κεντρική ένωση· μοναδική εγκεκριμένη εξαίρεση αντικατάστασης από P2-99g. |
+| Παλιά πάνω δοκός `lidar_half_L/R` + `sensor_joint_sleeve` | ✓ | Φυσικά τυπωμένη/συναρμολογημένη, αλλά αποσύρεται λόγω ορατής γωνίας στην κεντρική ένωση. Τα STL είναι πλέον στο archive και αντικαθίστανται από P2-99g. |
+| Νέα ενιαία πάνω δοκός P2-99g `sensor_beam` | ✗ | **FIT-CHECK**· πρώτα τυπώνεται/δοκιμάζεται μόνο το `p299g_end_coupon`. Εγκεκριμένη εξαίρεση αντικατάστασης της παλιάς πάνω δοκού. |
 | Rear-pod base | ✓ | Συναρμολογημένη στο σασί. |
 | Logic box P2-97g | ✓ | Τυπωμένο· στις φωτογραφίες είναι απλώς ακουμπισμένο, όχι βιδωμένο. |
 | Panel collar P2-99b με E-stop, START, LED και γενικό διακόπτη | ✓ | Τυπωμένο/εξοπλισμένο· στις φωτογραφίες είναι απλώς ακουμπισμένο, όχι βιδωμένο. |
@@ -71,6 +72,23 @@ Nominal CAD: κέντρο C1 panel-local `[0,+110]`, βάση Z390, scan Z419,8,
 ~122 g συμπαγές PETG. Εκτύπωση: `bash arch-tilt-p293/export-p299e-oak.sh`. Αντικαθιστά
 το `oak_mount_x1.stl`. Το «μάτι» του body F ακολουθεί την ίδια παράμετρο.
 
+## P2-99g — ενιαία πάνω δοκός, FIT-CHECK
+
+| STL | Ποσότητα | Κατάσταση / blocker |
+| --- | ---: | --- |
+| `arch-tilt-p293/print-arch/p299g_end_coupon.stl` | 1 | **ΤΥΠΩΣΕ ΠΡΩΤΑ ΜΟΝΟ ΑΥΤΟ.** Άκρο 50 mm με υποδοχή 18×14, M4 mast-cap και support-free μετάβαση. Όλα τα CAD print gates PASS· απαιτείται physical fit στο πραγματικό mast cap πριν από την πλήρη δοκό. |
+| `arch-tilt-p293/print-arch/sensor_beam.stl` | 1 | **FIT-CHECK — ΜΗΝ ΤΥΠΩΣΕΙΣ πριν περάσει το coupon.** Ενιαία 276×24×20 mm, ήδη διαγώνια, 212,132×212,132 mm footprint. Scene 96 σώματα/44 pairs, mast-cap και P2-99e-b exact-solid fit PASS. |
+
+Πηγή: `arch-tilt-p293/p299g-sensor-beam.scad`, χωρίς archive/CONTEXT ONLY
+imports. Οι ζώνες Y=−45…−25 και Y=25…45 γύρω από τα OAK M4 είναι πλήρως
+συμπαγείς. Η μακριά κοιλότητα σταματά πριν από τα mast M4· η χωριστή τυφλή
+υποδοχή δέχεται το υπάρχον spigot, το οποίο λειτουργεί ως compression insert.
+Οι μεταβάσεις κλείνουν σε 14 mm με κλίση τουλάχιστον 45°.
+
+Bambu: **supports OFF, χωρίς auto-orient, brim 6 mm, τουλάχιστον 4
+τοιχώματα**. Τα STL έχουν ήδη τη σωστή print pose. Export/gates:
+`bash arch-tilt-p293/export-p299g-sensor-beam.sh`.
+
 ## P2-96b — ενεργό print set αψίδας, όχι RELEASED
 
 Μοναδική πηγή εκτύπωσης: `arch-tilt-p293/print-arch/`.
@@ -88,9 +106,10 @@ Nominal CAD: κέντρο C1 panel-local `[0,+110]`, βάση Z390, scan Z419,8,
 | 9 | `arch_joint_sleeve_x2.stl` | 2 |
 | 10 | `mast_L.stl`, `mast_R.stl` | 1+1· έτοιμα στο bed |
 | 11 | `mast_cap_L.stl`, `mast_cap_R.stl` | 1+1· έτοιμα στο bed |
-| 12 | `lidar_half_L.stl`, `lidar_half_R.stl` | 1+1· έτοιμα στο bed |
-| 13 | `sensor_joint_sleeve_x1.stl` | 1 |
-| 14 | ~~`oak_mount_x1.stl`~~ → **`p299e_oak_bracket.stl`** | 1· **P2-99e αντικαθιστά** το oak_mount_x1 (50° στο X450). Το παλιό: **ΜΗΝ ΤΥΠΩΣΕΙΣ** |
+| 12 | `p299g_end_coupon.stl` | 1· **πρώτα μόνο αυτό**, physical fit στο πραγματικό mast cap |
+| 13 | `sensor_beam.stl` | 1· P2-99g FIT-CHECK, μόνο μετά από επιτυχές coupon· ήδη διαγώνια |
+| 14 | ~~`lidar_half_L/R.stl` + `sensor_joint_sleeve_x1.stl`~~ | Αρχειοθετημένα· **ΜΗΝ ΤΥΠΩΣΕΙΣ** |
+| 15 | ~~`oak_mount_x1.stl`~~ → **`p299e_oak_bracket.stl`** | 1· **P2-99e αντικαθιστά** το oak_mount_x1 (50° στο X450). Το παλιό: **ΜΗΝ ΤΥΠΩΣΕΙΣ** |
 
 Τα coupons είναι test-only, όχι installed parts. Οι χρόνοι τους είναι
 planning estimates και απαιτούν επιβεβαίωση από πραγματικό slicer. Όλα τα

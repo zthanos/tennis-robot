@@ -7,7 +7,7 @@ root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "print-arch")
 vertex = re.compile(r"^\s*vertex\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)")
 pairs = {
     "foot": "y", "knee": "z", "crown": "z", "crossbar_end": "y",
-    "mast": "y", "mast_cap": "y", "lidar_half": "y",
+    "mast": "y", "mast_cap": "y",
 }
 
 def vertices(path: pathlib.Path):

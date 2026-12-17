@@ -7,7 +7,7 @@ release_dir="$here/print-arch"
 openscad_bin="${OPENSCAD_BIN:-/snap/bin/openscad-nightly}"
 printability_check="$here/../check-stl-printability.sh"
 
-parts=(arch_crossbar_center arch_joint_sleeve sensor_joint_sleeve)
+parts=(arch_crossbar_center arch_joint_sleeve)
 
 if [[ "${DRY_RUN:-0}" == "1" ]]; then
   out_dir="$(mktemp -d "$here/.dry-run.XXXXXX")"
@@ -23,7 +23,6 @@ for name in "${parts[@]}"; do
   case "$name" in
     arch_crossbar_center) out_name="crossbar_center_x1" ;;
     arch_joint_sleeve) out_name="arch_joint_sleeve_x2" ;;
-    sensor_joint_sleeve) out_name="sensor_joint_sleeve_x1" ;;
   esac
   "$openscad_bin" --backend=Manifold -o "$out_dir/$out_name.stl" \
     -D "part=\"$name\"" "$source_scad"
@@ -36,7 +35,6 @@ for name in "${parts[@]}"; do
   case "$name" in
     arch_crossbar_center) mesh="$out_dir/crossbar_center_x1.stl" ;;
     arch_joint_sleeve) mesh="$out_dir/arch_joint_sleeve_x2.stl" ;;
-    sensor_joint_sleeve) mesh="$out_dir/sensor_joint_sleeve_x1.stl" ;;
   esac
   awk -v mesh="$mesh" '
     /facet normal/ { nz=$5; vi=0; next }

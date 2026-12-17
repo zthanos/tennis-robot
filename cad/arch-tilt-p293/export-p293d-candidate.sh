@@ -8,7 +8,7 @@ right_source=""
 trap '[[ -z "$right_source" ]] || rm -f -- "$right_source"' EXIT
 mkdir -p "$here/print-arch"
 for spec in "p293d_knee:knee:z:20" "p293d_mast:mast:y:0" \
-            "p293d_lidar_half:lidar_half:y:0" "p293d_mast_cap:mast_cap:y:0"; do
+            "p293d_mast_cap:mast_cap:y:0"; do
   IFS=: read -r part name axis height <<<"$spec"
   "$openscad_bin" --backend=manifold -D "part=\"$part\"" \
     -D 'side_mark="L"' \

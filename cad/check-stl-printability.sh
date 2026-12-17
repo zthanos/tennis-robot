@@ -29,8 +29,6 @@ case "$(basename "$mesh")" in
   crown_R.stl)
     downward_args+=(--allow-z "5.9:6.1:designed crown bridge")
     downward_args+=(--allow-z "26.7:26.9:designed crown bridge") ;;
-  lidar_half_L.stl|lidar_half_R.stl)
-    downward_args+=(--allow-z "16.9:17.1:short tube bridge") ;;
   mast_cap_L.stl|mast_cap_R.stl)
     downward_args+=(--allow-z "13.9:14.1:24 mm cap bridge") ;;
 esac

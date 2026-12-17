@@ -3,6 +3,7 @@
 use <p293d-arch-candidate.scad>
 use <p293-arch-tilt-release.scad>
 use <p299e-oak-bracket.scad>
+use <p299g-sensor-beam.scad>
 part="assembly";
 side_mark="";
 angle=0;
@@ -122,13 +123,12 @@ module p293g_arch_assembly(){
  for(side=[-1,1]){
   translate([0,side*221.6,0])p293d_knee();
   translate([0,side*221.6,0])if(side>0)p293g_crown();else mirror([0,1,0])p293g_crown();
-  if(side>0){p293g_crossbar_end();p293d_mast();p293d_lidar_half();p293d_mast_cap();}
-  else mirror([0,1,0]){p293g_crossbar_end();p293d_mast();p293d_lidar_half();p293d_mast_cap();}
+  if(side>0){p293g_crossbar_end();p293d_mast();p293d_mast_cap();}
+  else mirror([0,1,0]){p293g_crossbar_end();p293d_mast();p293d_mast_cap();}
  }
+ p299g_sensor_beam();
  translate([390,0,245])rotate([0,0,90])arch_crossbar_center();
  for(side=[-1,1])translate([390,side*100,245])rotate([0,0,90])joint_sleeve_x([20,26],48);
- translate([390,0,354])rotate([0,0,90])
-  joint_sleeve_x([24,20],44,[-11,11]);
  // P2-99e-b: OAK-D-Lite FF bracket (position B, 25 deg) replaces p293d_oak_mount.
  p299e_oak_bracket();
  p293g_foot();mirror([0,1,0])p293g_foot();
