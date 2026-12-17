@@ -196,6 +196,9 @@ Motion control board + safety chain + drive mechanics. Σύνολο: `€56.20` 
 > (άνοδος μέσω R130) ενώ στο footprint `LED_0805_2012Metric` το pad 1 είναι κάθοδος. Ζητήθηκε μέσω
 > **Assembly remark** (status Added) περιστροφή D10 κατά 180° και νέα εικόνα πριν από το Confirm Parts Placement.
 > Συνέπεια αν μείνει: απλώς δεν ανάβει το LED 5V (2,2 kΩ), επισκευή με το χέρι.
+> **2026-12-17:** μετά από «NOT» + σχόλιο στο Confirm Parts Placement (οδηγία JLC chat), το νέο corrected
+> placement δείχνει **D10 με άνοδο κάτω** (σωστό) και **C2 αμετάβλητο** (+ κάτω). Ο χρήστης επιβεβαιώνει την τοποθέτηση.
+> Το κουπόνι PCBA $9 δεν εφαρμόστηκε στην πληρωμή (Order Total $101,37).
 > **Για Rev 2:** σύμβολο LED με A/K και έλεγχος πολικότητας όλων των πολωμένων εξαρτημάτων απέναντι στο footprint.
 > Κονέκτορες/harness: Mouser `p2-100-mouser-import.csv` (~€94 με ΦΠΑ, DDP)· `PAP-15V-S` (J30) αναβάλλεται για τον
 > Ιανουάριο μαζί με τα υλικά flywheel.
