@@ -15,12 +15,12 @@
 | Αψίδα P2-93: πόδια | ✓ | **Τελευταία έκδοση P2-93g/P2-97b**, με κοινή οβάλ υποδοχή ροδελών X240 και χάραξη L/R· επιβεβαίωση χρήστη και φωτογραφίες 2026-12-18. |
 | Αψίδα P2-93: σκέλη, masts, mast caps και crossbar | ✓ | Συναρμολογημένα. |
 | Παλιά πάνω δοκός `lidar_half_L/R` + `sensor_joint_sleeve` | ✓ | Φυσικά τυπωμένη/συναρμολογημένη, αλλά αποσύρεται λόγω ορατής γωνίας στην κεντρική ένωση. Τα STL είναι πλέον στο archive και αντικαθίστανται από P2-99g. |
-| Νέα ενιαία πάνω δοκός P2-99g `sensor_beam` | ✗ | **FIT-CHECK**· πρώτα τυπώνεται/δοκιμάζεται μόνο το `p299g_end_coupon`. Εγκεκριμένη εξαίρεση αντικατάστασης της παλιάς πάνω δοκού. |
+| Νέα ενιαία πάνω δοκός P2-99g `sensor_beam` | ✓ | Coupon άκρου PASS, δοκός τυπωμένη/τοποθετημένη και σταθερή· επιβεβαίωση χρήστη 2026-12-18. |
 | Rear-pod base | ✓ | Συναρμολογημένη στο σασί. |
 | Logic box P2-97g | ✓ | Τυπωμένο· στις φωτογραφίες είναι απλώς ακουμπισμένο, όχι βιδωμένο. |
 | Panel collar P2-99b με E-stop, START, LED και γενικό διακόπτη | ✓ | Τυπωμένο/εξοπλισμένο· στις φωτογραφίες είναι απλώς ακουμπισμένο, όχι βιδωμένο. |
 | Βάση C1 P2-99f | ✓ | Τυπωμένη. |
-| Βάση OAK P2-99e-b | ✗ | Μπορεί να επανασχεδιαστεί, αλλά το P2-99g ελέγχεται πρώτα για συμβατότητα χωρίς αλλαγή της. |
+| Βάση OAK P2-99e-b | ✓ | Τοποθετείται με OAK στην P2-99g με M3×35 + ροδέλα στα ένθετα M3· επιβεβαίωση χρήστη 2026-12-18. |
 | Κομμάτια tilt: FIT0186, Tr8, AS5600 | ✗ | Δεν έχουν τυπωθεί· μπορούν να επανασχεδιαστούν. |
 | Βάση MPU6050 P2-77 | ✗ | Δεν έχει τυπωθεί· μπορεί να επανασχεδιαστεί. |
 
@@ -59,11 +59,11 @@ Nominal CAD: κέντρο C1 panel-local `[0,+110]`, βάση Z390, scan Z419,8,
 προς Ruthex είναι ασύμμετρο κλειδί θέσης. Το μετρημένο housing 13×10×4 mm
 περνά από το αμετάβλητο άνοιγμα XH 17×10. URDF δεν άλλαξε.
 
-## P2-99e-b — βραχίονας OAK-D-Lite FF, FIT-CHECK
+## P2-99e-b — βραχίονας OAK-D-Lite FF, εγκατεστημένος
 
 | STL | Ποσότητα | Κατάσταση / blocker |
 | --- | ---: | --- |
-| `arch-tilt-p293/print-arch/p299e_oak_bracket.stl` | 1 | **FIT-CHECK — ΜΗΝ ΤΥΠΩΣΕΙΣ ακόμη**. OAK-D-Lite FF 62 g· σχισμές ±2,5 mm για VESA 75· αποστάτες 3 mm· M4×14. Printability PASS, FOV 0% σώματα −3/0/+20, κανένα νέο scene pair. Εκκρεμούν hardware fit, cable/thermal και tap test. |
+| `arch-tilt-p293/print-arch/p299e_oak_bracket.stl` | 1 | **ΤΥΠΩΜΕΝΟ / ΕΓΚΑΤΕΣΤΗΜΕΝΟ 2026-12-18.** OAK-D-Lite FF 62 g· σύνδεση στη νέα P2-99g με M3×35 + ροδέλα στα ένθετα M3. |
 
 Θέση B: φακός CAD [508, 0, 300], `oak_pitch_deg` 25° (παράμετρος στο
 `p299e-oak-lite.scad`). Στήριξη στις δύο υπάρχουσες M4 οπές της άνω δοκού
@@ -72,12 +72,12 @@ Nominal CAD: κέντρο C1 panel-local `[0,+110]`, βάση Z390, scan Z419,8,
 ~122 g συμπαγές PETG. Εκτύπωση: `bash arch-tilt-p293/export-p299e-oak.sh`. Αντικαθιστά
 το `oak_mount_x1.stl`. Το «μάτι» του body F ακολουθεί την ίδια παράμετρο.
 
-## P2-99g — ενιαία πάνω δοκός, FIT-CHECK
+## P2-99g — ενιαία πάνω δοκός, εγκατεστημένη
 
 | STL | Ποσότητα | Κατάσταση / blocker |
 | --- | ---: | --- |
-| `arch-tilt-p293/print-arch/p299g_end_coupon.stl` | 1 | **ΤΥΠΩΣΕ ΠΡΩΤΑ ΜΟΝΟ ΑΥΤΟ.** Άκρο 50 mm με υποδοχή 18×14, M4 mast-cap και support-free μετάβαση. Όλα τα CAD print gates PASS· απαιτείται physical fit στο πραγματικό mast cap πριν από την πλήρη δοκό. |
-| `arch-tilt-p293/print-arch/sensor_beam.stl` | 1 | **FIT-CHECK — ΜΗΝ ΤΥΠΩΣΕΙΣ πριν περάσει το coupon.** Ενιαία 276×24×20 mm, ήδη διαγώνια, 212,132×212,132 mm footprint. Scene 96 σώματα/44 pairs, mast-cap και P2-99e-b exact-solid fit PASS. |
+| `arch-tilt-p293/print-arch/p299g_end_coupon.stl` | 1 | **PHYSICAL PASS 2026-12-18.** Εφαρμογή στο πραγματικό mast cap επιβεβαιωμένη. |
+| `arch-tilt-p293/print-arch/sensor_beam.stl` | 1 | **ΤΥΠΩΜΕΝΗ / ΤΟΠΟΘΕΤΗΜΕΝΗ / ΣΤΑΘΕΡΗ.** P2-99e-b + OAK με M3×35 και ροδέλα στα ένθετα M3. |
 
 Πηγή: `arch-tilt-p293/p299g-sensor-beam.scad`, χωρίς archive/CONTEXT ONLY
 imports. Οι ζώνες Y=−45…−25 και Y=25…45 γύρω από τα OAK M4 είναι πλήρως
@@ -98,7 +98,7 @@ motor station, wheel adapter ή πλήρης κινούμενη μονάδα.
 
 | STL | Ποσότητα | Κατάσταση / blocker |
 | --- | ---: | --- |
-| `shared-flywheel-p240/print-coupons/wheel_interface_coupon.stl` | 1 | **FIT-CHECK — ΤΥΠΩΣΕ ΠΡΩΤΑ.** D9,8 pilot για τη μετρημένη οπή D10, 4×D4,6 παράθυρα στο PCD58 και ανοικτός nominal gauge 39 mm για το αξονικό πλάτος του κέντρου. Μετριέται πρώτα το ίδιο το τυπωμένο gauge. Δεν παγώνει διάμετρο βίδας/σπείρωμα ή torque adapter. |
+| `shared-flywheel-p240/print-coupons/wheel_interface_coupon.stl` | 1 | **PHYSICAL PASS 2026-12-18.** PCD58 και pilot Ø9,8/bore10 PASS· βίδες ζάντας M6. Το 39 διορθώθηκε σε OD hub, όχι αξονικό πλάτος. |
 | `shared-flywheel-p240/print-coupons/d5065_face_shaft_coupon.stl` | 1 | **FIT-CHECK — γεωμετρικό dummy, όχι μοτέρ.** Face D50, PCD30/4×D4 και άξονας D8×30 με flat 0,5×24. Η πραγματική εφαρμογή, οι ανοχές και η συγκράτηση περιμένουν φυσικό D5065. |
 
 Και τα δύο STL περνούν one-body, floating-island, tower, downward-face και
@@ -112,6 +112,18 @@ slice gates. Bambu: supports OFF, χωρίς auto-orient, brim 4–6 mm και
 7,565…8,976 N·m. Αυτά είναι **SCREEN ONLY**: το FIT0186+Tr8 δεν
 αποδεσμεύεται και κανένα provisional CoM δεν αποτελεί manufacturing datum.
 
+## P2-106c — adapter A1 ↔ D5065, μόνο fit coupons
+
+| STL | Ποσότητα | Κατάσταση / blocker |
+| --- | ---: | --- |
+| `shared-flywheel-p240/print-coupons-p240c/p240c_wheel_flange_coupon.stl` | 1 | **FIT-CHECK — ΤΥΠΩΣΕ ΠΡΩΤΑ.** Socket Ø39,4×12,8 γύρω από το OD39 hub, 4×Ø6,6 σε PCD58 και Ø13×3 washer/head seats. Καμία περιστροφή. |
+| `shared-flywheel-p240/print-coupons-p240c/p240c_dshaft_clamp_coupon.stl` | 1 | **FIT-CHECK — ΤΥΠΩΣΕ ΠΡΩΤΑ.** D8,3 D-bore με flat registration, 21,5 mm engagement, blind axial stop και δύο M4 pinch axes· ελέγχεται μόνο στον τυπωμένο dummy. |
+
+Και τα δύο είναι PETG gauges, όχι adapter. **Απαγορεύεται να περιστραφούν με
+τον τροχό.** Ο τελικός adapter απαιτεί μέταλλο, δυναμική ζυγοστάθμιση,
+runout και guarded overspeed test. Export:
+`OPENSCAD_BIN=/snap/bin/openscad-nightly bash cad/shared-flywheel-p240/export-p240c-adapter-coupons.sh`.
+
 ## P2-108b — tilt bench χωρίς αγορές, μόνο coupons
 
 Αυτοτελής πηγή: `tilt-p2108/p2108b-bench.scad`. Δεν εισάγει archive,
@@ -121,10 +133,10 @@ FIT0186/KFL08/παξιμαδιού, το ομοίωμα και τα τελικά
 
 | STL | Ποσότητα | Κατάσταση / blocker |
 | --- | ---: | --- |
-| `tilt-p2108/print-coupons/arch_pin_interface_coupon.stl` | 1 | **FIT-CHECK — ΤΥΠΩΣΕ ΠΡΩΤΑ.** Ελέγχει μόνο το pitch 34 mm και τις δύο υπάρχουσες M4 της τελευταίας αψίδας. Δεν είναι φέρον. |
-| `tilt-p2108/print-coupons/pivot_trunnion_coupon.stl` | 1 | **FIT-CHECK — ΤΥΠΩΣΕ ΠΡΩΤΑ.** Τοπική εφαρμογή M4/χειροκίνητη περιστροφή, όχι άρθρωση πλήρους φορτίου. |
-| `tilt-p2108/print-coupons/stop_fixed_coupon.stl` | 1 | **FIT-CHECK — ΤΥΠΩΣΕ ΠΡΩΤΑ.** Ελέγχει μόνο τη support-free επιφάνεια επαφής 45° και τη φορά εκτύπωσης. |
-| `tilt-p2108/print-coupons/stop_striker_coupon.stl` | 1 | **FIT-CHECK — ΤΥΠΩΣΕ ΠΡΩΤΑ.** Συζευγμένο coupon επαφής· δεν επιτρέπεται proof-load 12,41 N·m με αυτά τα coupons. |
+| `tilt-p2108/print-coupons/arch_pin_interface_coupon.stl` | 1 | **PHYSICAL PASS 2026-12-18.** Οι δύο M4/pitch34 εφαρμόζουν χωρίς πίεση. Δεν είναι φέρον. |
+| `tilt-p2108/print-coupons/pivot_trunnion_coupon.stl` | 1 | **PHYSICAL PASS 2026-12-18.** Χωρίς τζόγο και χωρίς πίεση· όχι άρθρωση πλήρους φορτίου. |
+| `tilt-p2108/print-coupons/stop_fixed_coupon.stl` | 1 | **PHYSICAL PASS 2026-12-18.** Επίπεδη επαφή 45°· όχι proof-load. |
+| `tilt-p2108/print-coupons/stop_striker_coupon.stl` | 1 | **PHYSICAL PASS 2026-12-18.** Επίπεδη συζευγμένη επαφή 45°· όχι proof-load. |
 
 Όλα περνούν one-body, floating-island, tower, downward-face και slice
 gates. Το 200 mm Tr8 καλύπτει στο bench −3°…+20° μόνο με το νέο σημείο
@@ -150,10 +162,10 @@ PETG 0,4/0,28. Εξαγωγή/έλεγχοι:
 | 9 | `arch_joint_sleeve_x2.stl` | 2 |
 | 10 | `mast_L.stl`, `mast_R.stl` | 1+1· έτοιμα στο bed |
 | 11 | `mast_cap_L.stl`, `mast_cap_R.stl` | 1+1· έτοιμα στο bed |
-| 12 | `p299g_end_coupon.stl` | 1· **πρώτα μόνο αυτό**, physical fit στο πραγματικό mast cap |
-| 13 | `sensor_beam.stl` | 1· P2-99g FIT-CHECK, μόνο μετά από επιτυχές coupon· ήδη διαγώνια |
+| 12 | `p299g_end_coupon.stl` | 1· **PHYSICAL PASS 2026-12-18** |
+| 13 | `sensor_beam.stl` | 1· **τυπωμένη/τοποθετημένη/σταθερή**, ήδη διαγώνια |
 | 14 | ~~`lidar_half_L/R.stl` + `sensor_joint_sleeve_x1.stl`~~ | Αρχειοθετημένα· **ΜΗΝ ΤΥΠΩΣΕΙΣ** |
-| 15 | ~~`oak_mount_x1.stl`~~ → **`p299e_oak_bracket.stl`** | 1· **P2-99e αντικαθιστά** το oak_mount_x1 (50° στο X450). Το παλιό: **ΜΗΝ ΤΥΠΩΣΕΙΣ** |
+| 15 | ~~`oak_mount_x1.stl`~~ → **`p299e_oak_bracket.stl`** | 1· **τυπωμένο/εγκατεστημένο** με OAK και M3×35 + ροδέλα στα ένθετα M3. Το παλιό: **ΜΗΝ ΤΥΠΩΣΕΙΣ** |
 
 Τα coupons είναι test-only, όχι installed parts. Οι χρόνοι τους είναι
 planning estimates και απαιτούν επιβεβαίωση από πραγματικό slicer. Όλα τα

@@ -13,9 +13,20 @@ OPENSCAD_BIN=/snap/bin/openscad-nightly bash cad/shared-flywheel-p240/export-p24
 Τύπωσε πρώτα τα δύο coupons:
 
 - `print-coupons/wheel_interface_coupon.stl`: D9,8 pilot για bore D10,
-  4×D4,6 παράθυρα σε PCD58 και ανοικτό nominal gauge 39 mm για το αξονικό
-  πλάτος του hub. Μέτρησε το τυπωμένο gauge πριν ερμηνεύσεις το fit.
+  4×D4,6 παράθυρα σε PCD58 και ιστορικό ανοικτό gauge 39 mm. Η φυσική
+  δοκιμή 2026-12-18 απέδειξε ότι το 39 είναι **OD hub**, όχι αξονικό πλάτος.
 - `print-coupons/d5065_face_shaft_coupon.stl`: πλάκα D50, PCD30/4×D4 και
   dummy shaft D8×30 με flat 0,5×24 mm. Δεν υποκαθιστά φυσικό D5065.
 
 Και τα δύο είναι FIT-CHECK, όχι φέροντα ή περιστρεφόμενα μέρη.
+
+## P2-106c
+
+Το `p240c-wheel-adapter-fit.scad` και το
+`export-p240c-adapter-coupons.sh` δίνουν δύο νέα, χωριστά fit coupons:
+
+- wheel flange: socket Ø39,4×12,8, 4×Ø6,6 σε PCD58 και Ø13 washer seats,
+- D5065 shaft clamp: D8,3 D-bore, 21,5 mm engagement, split και δύο M4
+  pinch axes.
+
+Είναι αυστηρά gauges. Δεν επιτρέπεται περιστροφή τους με τον τροχό.
