@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "required_minimum_mm": 18.0,
+  "angles_deg": [
+    -3,
+    0,
+    15,
+    20
+  ],
+  "minimums_mm": {
+    "motor": {
+      "basket_mm": 28.37729901790874,
+      "arch_feet_knees_mm": 28.845162632452784,
+      "drive_wheels_mm": 85.86090201743414
+    },
+    "tr8": {
+      "basket_mm": 50.895539031591206,
+      "arch_feet_knees_mm": 21.199999999999996,
+      "drive_wheels_mm": 71.50446616280276
+    },
+    "nut": {
+      "basket_mm": 116.1709669010541,
+      "arch_feet_knees_mm": 18.12175518228871,
+      "drive_wheels_mm": 64.50445775869072
+    },
+    "kfl08": {
+      "basket_mm": 34.18202670187341,
+      "arch_feet_knees_mm": 64.12368031098504,
+      "drive_wheels_mm": 77.3990087520126
+    },
+    "gas_strut": {
+      "basket_mm": 45.0087712549569,
+      "arch_feet_knees_mm": 23.199999999999996,
+      "drive_wheels_mm": 73.5040208912389
+    }
+  },
+  "failures": [],
+  "intentional_contacts_excluded": [
+    "cassette to existing arch M4 interfaces X258/Z80,Z114",
+    "pivot M4 trunnions",
+    "hard-stop contact faces"
+  ],
+  "keep_outs": {
+    "actuator_plus_10mm": {
+      "min_xyz_mm": [
+        209.98,
+        -214.0,
+        109.15
+      ],
+      "max_xyz_mm": [
+        430.24,
+        -131.5,
+        287.23
+      ],
+      "included_margin_mm": 10
+    },
+    "future_gas_strut_plus_10mm": {
+      "min_xyz_mm": [
+        238.0,
+        148.0,
+        133.2
+      ],
+      "max_xyz_mm": [
+        414.76,
+        192.0,
+        242.0
+      ],
+      "included_margin_mm": 10
+    }
+  },
+  "containment": "P2-108c actuator solids fit inside approved P2-108b conservative capsules",
+  "basket_F_envelope": "P2-105a X-120..225, Y+/-172 tapering to +/-125, floor Z126->99.5, roof Z375->250"
+}

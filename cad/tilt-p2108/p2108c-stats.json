@@ -1,0 +1,197 @@
+{
+  "status": "GEOMETRY_ONLY_NOT_SLICER_ESTIMATE",
+  "density_g_cm3": 1.24,
+  "parts": [
+    {
+      "part": "cassette_plate_L",
+      "quantity": 1,
+      "volume_each_cm3": 78.35,
+      "solid_PLA_mass_total_g": 97.2,
+      "bbox_mm": [
+        161.0,
+        94.16,
+        10.0
+      ]
+    },
+    {
+      "part": "cassette_plate_R",
+      "quantity": 1,
+      "volume_each_cm3": 78.35,
+      "solid_PLA_mass_total_g": 97.2,
+      "bbox_mm": [
+        161.0,
+        94.16,
+        10.0
+      ]
+    },
+    {
+      "part": "arch_spacer",
+      "quantity": 4,
+      "volume_each_cm3": 3.32,
+      "solid_PLA_mass_total_g": 16.5,
+      "bbox_mm": [
+        18.0,
+        18.0,
+        14.0
+      ]
+    },
+    {
+      "part": "pivot_half_L",
+      "quantity": 1,
+      "volume_each_cm3": 70.1,
+      "solid_PLA_mass_total_g": 86.9,
+      "bbox_mm": [
+        204.0,
+        30.0,
+        12.0
+      ]
+    },
+    {
+      "part": "pivot_half_R",
+      "quantity": 1,
+      "volume_each_cm3": 70.1,
+      "solid_PLA_mass_total_g": 86.9,
+      "bbox_mm": [
+        204.0,
+        30.0,
+        12.0
+      ]
+    },
+    {
+      "part": "dummy_side_arm",
+      "quantity": 2,
+      "volume_each_cm3": 86.77,
+      "solid_PLA_mass_total_g": 215.2,
+      "bbox_mm": [
+        239.0,
+        139.0,
+        10.0
+      ]
+    },
+    {
+      "part": "ballast_beam",
+      "quantity": 1,
+      "volume_each_cm3": 117.93,
+      "solid_PLA_mass_total_g": 146.2,
+      "bbox_mm": [
+        230.0,
+        38.0,
+        18.0
+      ]
+    },
+    {
+      "part": "ballast_cradle",
+      "quantity": 2,
+      "volume_each_cm3": 49.67,
+      "solid_PLA_mass_total_g": 123.2,
+      "bbox_mm": [
+        90.0,
+        58.0,
+        28.0
+      ]
+    },
+    {
+      "part": "nut_carriage",
+      "quantity": 1,
+      "volume_each_cm3": 54.61,
+      "solid_PLA_mass_total_g": 67.7,
+      "bbox_mm": [
+        62.0,
+        48.0,
+        32.0
+      ]
+    },
+    {
+      "part": "actuator_trunnion",
+      "quantity": 1,
+      "volume_each_cm3": 125.0,
+      "solid_PLA_mass_total_g": 155.0,
+      "bbox_mm": [
+        124.0,
+        88.0,
+        36.0
+      ]
+    },
+    {
+      "part": "fit0186_clamp",
+      "quantity": 1,
+      "volume_each_cm3": 36.64,
+      "solid_PLA_mass_total_g": 45.4,
+      "bbox_mm": [
+        54.0,
+        46.0,
+        30.0
+      ]
+    },
+    {
+      "part": "stop_fixed_low",
+      "quantity": 1,
+      "volume_each_cm3": 18.07,
+      "solid_PLA_mass_total_g": 22.4,
+      "bbox_mm": [
+        48.0,
+        30.0,
+        26.0
+      ]
+    },
+    {
+      "part": "stop_fixed_high",
+      "quantity": 1,
+      "volume_each_cm3": 18.07,
+      "solid_PLA_mass_total_g": 22.4,
+      "bbox_mm": [
+        48.0,
+        30.0,
+        26.0
+      ]
+    },
+    {
+      "part": "stop_striker",
+      "quantity": 1,
+      "volume_each_cm3": 18.07,
+      "solid_PLA_mass_total_g": 22.4,
+      "bbox_mm": [
+        48.0,
+        30.0,
+        26.0
+      ]
+    },
+    {
+      "part": "switch_mount",
+      "quantity": 2,
+      "volume_each_cm3": 7.02,
+      "solid_PLA_mass_total_g": 17.4,
+      "bbox_mm": [
+        42.0,
+        24.0,
+        27.0
+      ]
+    },
+    {
+      "part": "as5600_mount",
+      "quantity": 1,
+      "volume_each_cm3": 10.03,
+      "solid_PLA_mass_total_g": 12.4,
+      "bbox_mm": [
+        40.0,
+        34.0,
+        33.0
+      ]
+    },
+    {
+      "part": "magnet_cap",
+      "quantity": 1,
+      "volume_each_cm3": 1.84,
+      "solid_PLA_mass_total_g": 2.3,
+      "bbox_mm": [
+        18.0,
+        18.0,
+        8.0
+      ]
+    }
+  ],
+  "solid_equivalent_all_g": 1236.8,
+  "solid_equivalent_moving_frame_g": 750.9,
+  "dummy_target_total_g": 1900,
+  "ballast_rule": "weigh printed moving frame plus hardware; add retained ballast to 1900 g and verify CoM [-174.8,0,105.5]"
+}

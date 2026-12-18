@@ -13,3 +13,11 @@ OPENSCAD_BIN=/snap/bin/openscad-nightly \
 Τα JSON παράγονται από τα `p2108b-kinematics.py` και
 `p2108b-clearance.py`. Κανένα αποτέλεσμα δεν εγκρίνει πλήρη κασέτα, stop,
 gas strut, firmware ή αγορά.
+
+## P2-108c — πλήρες bench CAD
+
+Το `p2108c-bench.scad` είναι το αυτοτελές πλήρες assembly μετά τα φυσικά
+PASS των coupons. Το `export-p2108c-hold.sh` εξάγει στο
+`stl-p2108c-hold/` και τρέχει τα μόνιμα gates. Τα meshes είναι **HOLD FOR
+PRINT REVIEW** και δεν αποτελούν άδεια εκτύπωσης φερόντων. Τα μη μετρημένα
+footprints G14/G15/G19/AZ1 παραμένουν ρυθμιζόμενες διεπαφές FIT-CHECK.

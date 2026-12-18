@@ -406,6 +406,7 @@ Coupon και fixtures δεν έχουν robot-installed pose· παραμένο
 | `arch-tilt-p293/stl/tilt_as5600_pod.stl` | FIT-CHECK | Εκκρεμεί AS5600 coupon |
 | `arch-tilt-p293/stl/tilt_as5600_cover.stl` | FIT-CHECK | Εκκρεμεί AS5600 coupon |
 | `arch-tilt-p293/stl/tilt_magnet_cap.stl` | CONCEPT | Συγκρούεται με το launcher surrogate και δεν έχει κλειστή installed geometry |
+| `tilt-p2108/stl-p2108c-hold/p2108c_*.stl` (17 meshes) | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ** | P2-108c πλήρες bench CAD· όλα τα print gates PASS, αλλά απαιτούνται review φέρουσας διαδρομής και dry-fit των G14/G15/G19/AZ1 πριν αποδεσμευτεί οποιοδήποτε φέρον. Τα P2-108b coupons έχουν physical PASS. |
 | `rear-pod/stl-v2/base_left.stl` | FIT-CHECK | Ιστορικά τυπωμένο/συναρμολογημένο· P2-95 full-scene FAIL, δεν υπάρχει νέο release |
 | `rear-pod/stl-v2/base_right.stl` | FIT-CHECK | Ιστορικά τυπωμένο/συναρμολογημένο· P2-95 full-scene FAIL, δεν υπάρχει νέο release |
 | `rear-pod/stl-v2/corner_tie.stl` | FIT-CHECK | Εκκρεμεί τυπωμένο tie/base coupon |
