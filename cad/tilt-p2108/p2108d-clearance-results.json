@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "required_minimum_mm": 18.0,
+  "angles_deg": [
+    -3,
+    0,
+    15,
+    20
+  ],
+  "minimum_checked_clearance_mm": 18.0,
+  "flywheel_A1": [
+    {
+      "angle_deg": -3,
+      "basket_x_gap_mm": 115.75327202997056,
+      "drive_wheel_y_gap_mm": 26.5,
+      "ground_gap_mm": 18.759188413479368,
+      "chassis_front_x_gap_mm": 10.75327202997056,
+      "ski_conservative_gap_mm": 10.75327202997056
+    },
+    {
+      "angle_deg": 0,
+      "basket_x_gap_mm": 117.0,
+      "drive_wheel_y_gap_mm": 26.5,
+      "ground_gap_mm": 26.837000000000003,
+      "chassis_front_x_gap_mm": 12.0,
+      "ski_conservative_gap_mm": 12.0
+    },
+    {
+      "angle_deg": 15,
+      "basket_x_gap_mm": 112.06286168942893,
+      "drive_wheel_y_gap_mm": 26.5,
+      "ground_gap_mm": 16.041997313159868,
+      "chassis_front_x_gap_mm": 7.062861689428928,
+      "ski_conservative_gap_mm": 7.062861689428928
+    },
+    {
+      "angle_deg": 20,
+      "basket_x_gap_mm": 111.16332848149233,
+      "drive_wheel_y_gap_mm": 26.5,
+      "ground_gap_mm": 12.953778030697208,
+      "chassis_front_x_gap_mm": 6.163328481492329,
+      "ski_conservative_gap_mm": 6.163328481492329
+    }
+  ],
+  "actuator_to_arch_mm": {
+    "carrier": 18.0,
+    "FIT0186": 19.5,
+    "KFL08": 19.0,
+    "GT2_guard": 22.0,
+    "Tr8": 34.0,
+    "G14_nut": 22.0
+  },
+  "actuator_to_basket_by_angle_mm": {
+    "-3": 35.0,
+    "0": 35.0,
+    "15": 35.0,
+    "20": 35.0
+  },
+  "gas_strut_corridor_mm": {
+    "basket": 29.0,
+    "arch": 24.0,
+    "drive_wheels": 67.0,
+    "flywheel_A1": 31.0
+  },
+  "failures": [],
+  "notes": [
+    "cassette/arch M4 lands, pivot and hard-stop faces are intended contacts and excluded",
+    "ski/chassis X values are directional screens; exact mesh gates are required before print release",
+    "KFL08/G14/pulleys remain FIT-CHECK until user measurements"
+  ]
+}

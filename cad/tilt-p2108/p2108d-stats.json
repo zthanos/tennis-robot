@@ -1,0 +1,350 @@
+{
+  "status": "HOLD_SOLID_EQUIVALENT_SCREEN",
+  "density_g_cm3": 1.27,
+  "moving_mass_g": 3489.0,
+  "moving_com_local_mm": [
+    59.41,
+    0.2,
+    10.42
+  ],
+  "gravity_torque_Nm": {
+    "-3": 2.049,
+    "0": 2.033,
+    "15": 1.871,
+    "20": 1.788
+  },
+  "with_2x450g_future_ballast_after_gas_strut_only": {
+    "mass_g": 4389.0,
+    "gravity_torque_Nm": {
+      "-3": 2.57,
+      "0": 2.518,
+      "15": 2.159,
+      "20": 2.005
+    }
+  },
+  "parts": [
+    {
+      "part": "deck_upper_L",
+      "mass_g": 174.5,
+      "local_com_mm": [
+        67.02,
+        -84.33,
+        43.0
+      ],
+      "bbox_mm": [
+        195.0,
+        157.0,
+        8.0
+      ]
+    },
+    {
+      "part": "deck_upper_R",
+      "mass_g": 174.5,
+      "local_com_mm": [
+        67.02,
+        84.33,
+        43.0
+      ],
+      "bbox_mm": [
+        195.0,
+        157.0,
+        8.0
+      ]
+    },
+    {
+      "part": "deck_lower_L",
+      "mass_g": 146.6,
+      "local_com_mm": [
+        67.5,
+        -75.68,
+        -43.0
+      ],
+      "bbox_mm": [
+        195.0,
+        157.0,
+        8.0
+      ]
+    },
+    {
+      "part": "deck_lower_R",
+      "mass_g": 146.6,
+      "local_com_mm": [
+        67.5,
+        75.68,
+        -43.0
+      ],
+      "bbox_mm": [
+        195.0,
+        157.0,
+        8.0
+      ]
+    },
+    {
+      "part": "deck_joiner",
+      "mass_g": 27.1,
+      "local_com_mm": [
+        72.6,
+        -0.0,
+        36.5
+      ],
+      "bbox_mm": [
+        185.0,
+        24.0,
+        5.0
+      ]
+    },
+    {
+      "part": "deck_joiner",
+      "mass_g": 27.1,
+      "local_com_mm": [
+        72.6,
+        -0.0,
+        -49.5
+      ],
+      "bbox_mm": [
+        185.0,
+        24.0,
+        5.0
+      ]
+    },
+    {
+      "part": "frame_standoff",
+      "mass_g": 21.8,
+      "local_com_mm": [
+        -22.0,
+        -136.0,
+        0.0
+      ],
+      "bbox_mm": [
+        70.0,
+        18.0,
+        14.0
+      ]
+    },
+    {
+      "part": "frame_standoff",
+      "mass_g": 21.8,
+      "local_com_mm": [
+        -22.0,
+        154.0,
+        0.0
+      ],
+      "bbox_mm": [
+        70.0,
+        18.0,
+        14.0
+      ]
+    },
+    {
+      "part": "frame_standoff",
+      "mass_g": 21.8,
+      "local_com_mm": [
+        148.0,
+        -136.0,
+        0.0
+      ],
+      "bbox_mm": [
+        70.0,
+        18.0,
+        14.0
+      ]
+    },
+    {
+      "part": "frame_standoff",
+      "mass_g": 21.8,
+      "local_com_mm": [
+        148.0,
+        154.0,
+        0.0
+      ],
+      "bbox_mm": [
+        70.0,
+        18.0,
+        14.0
+      ]
+    },
+    {
+      "part": "cheek_L",
+      "mass_g": 354.1,
+      "local_com_mm": [
+        65.79,
+        -170.0,
+        14.35
+      ],
+      "bbox_mm": [
+        223.0,
+        190.0,
+        10.0
+      ]
+    },
+    {
+      "part": "cheek_R",
+      "mass_g": 353.7,
+      "local_com_mm": [
+        65.86,
+        170.0,
+        14.26
+      ],
+      "bbox_mm": [
+        223.0,
+        190.0,
+        10.0
+      ]
+    },
+    {
+      "part": "d5065_dummy",
+      "mass_g": 102.8,
+      "local_com_mm": [
+        55.0,
+        -129.0,
+        78.74
+      ],
+      "bbox_mm": [
+        64.0,
+        64.0,
+        95.0
+      ]
+    },
+    {
+      "part": "static_wheel_flange",
+      "mass_g": 32.4,
+      "local_com_mm": [
+        55.0,
+        -129.0,
+        30.13
+      ],
+      "bbox_mm": [
+        80.0,
+        80.0,
+        17.8
+      ]
+    },
+    {
+      "part": "adapter_spider",
+      "mass_g": 12.4,
+      "local_com_mm": [
+        55.0,
+        -129.0,
+        37.4
+      ],
+      "bbox_mm": [
+        59.5,
+        59.5,
+        17.8
+      ]
+    },
+    {
+      "part": "short_dclamp",
+      "mass_g": 7.2,
+      "local_com_mm": [
+        56.84,
+        -129.0,
+        42.6
+      ],
+      "bbox_mm": [
+        31.0,
+        30.0,
+        8.8
+      ]
+    },
+    {
+      "part": "d5065_dummy",
+      "mass_g": 102.8,
+      "local_com_mm": [
+        55.0,
+        129.0,
+        78.74
+      ],
+      "bbox_mm": [
+        64.0,
+        64.0,
+        95.0
+      ]
+    },
+    {
+      "part": "static_wheel_flange",
+      "mass_g": 32.4,
+      "local_com_mm": [
+        55.0,
+        129.0,
+        30.13
+      ],
+      "bbox_mm": [
+        80.0,
+        80.0,
+        17.8
+      ]
+    },
+    {
+      "part": "adapter_spider",
+      "mass_g": 12.4,
+      "local_com_mm": [
+        55.0,
+        129.0,
+        37.4
+      ],
+      "bbox_mm": [
+        59.5,
+        59.5,
+        17.8
+      ]
+    },
+    {
+      "part": "short_dclamp",
+      "mass_g": 7.2,
+      "local_com_mm": [
+        56.84,
+        129.0,
+        42.6
+      ],
+      "bbox_mm": [
+        31.0,
+        30.0,
+        8.8
+      ]
+    },
+    {
+      "part": "A1_real_wheel",
+      "mass_g": 754.0,
+      "local_com_mm": [
+        55,
+        -129,
+        0
+      ],
+      "bbox_mm": [
+        200,
+        200,
+        50
+      ]
+    },
+    {
+      "part": "A1_real_wheel",
+      "mass_g": 754.0,
+      "local_com_mm": [
+        55,
+        129,
+        0
+      ],
+      "bbox_mm": [
+        200,
+        200,
+        50
+      ]
+    },
+    {
+      "part": "moving_fasteners_and_G14_allowance",
+      "mass_g": 180.0,
+      "local_com_mm": [
+        45,
+        0,
+        25
+      ],
+      "bbox_mm": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "note": "Printed masses are conservative solid-volume PETG equivalents; weigh the built moving set before powered test."
+}

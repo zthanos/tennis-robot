@@ -1,0 +1,9 @@
+{
+  "method": "2 mm target surface grid; 0.5 deg/2 mm wheel grid; values are upper-bound samples",
+  "angle_deg": -3,
+  "chassis_sampled_gap_mm": 28.91,
+  "chassis_target_samples": 8813198,
+  "ski_sampled_gap_mm": 6.6,
+  "ski_target_samples": 683265,
+  "ground_analytical_gap_mm": 18.76
+}
