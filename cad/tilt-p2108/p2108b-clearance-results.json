@@ -1,0 +1,176 @@
+{
+  "status": "CONSERVATIVE_ENVELOPE_SCREEN",
+  "basis": {
+    "basket": "P2-105a user envelope X-120..225, Y172->125, floor126->99.5, roof375->250",
+    "wheels": "active measured envelope centres X-65/300,Y+/-297,Z85,D170,width83",
+    "arch": "confirmed P2-93g/P2-97b foot bases plus conservative knee capsule",
+    "actuator": "Tr8 line moved from historical Y-205 to Y-180; FIT0186 moved from outboard Y-255 to balanced inboard Y-160 before coupon release",
+    "gas": "future 24 mm OD keep-out moved from Y205 to Y170 before CAD release"
+  },
+  "clearance_by_angle": {
+    "-3": {
+      "motor": {
+        "basket_mm": 28.37729901790874,
+        "arch_feet_knees_mm": 32.111536309373925,
+        "drive_wheels_mm": 93.0791431182597
+      },
+      "tr8": {
+        "basket_mm": 50.895539031591206,
+        "arch_feet_knees_mm": 21.199999999999996,
+        "drive_wheels_mm": 74.7857774327088
+      },
+      "nut": {
+        "basket_mm": 155.13813251625854,
+        "arch_feet_knees_mm": 35.17939814128699,
+        "drive_wheels_mm": 70.41224104507339
+      },
+      "kfl08": {
+        "basket_mm": 34.18202670187341,
+        "arch_feet_knees_mm": 64.12368031098504,
+        "drive_wheels_mm": 77.3990087520126
+      },
+      "gas_strut": {
+        "basket_mm": 45.0087712549569,
+        "arch_feet_knees_mm": 23.199999999999996,
+        "drive_wheels_mm": 76.41489039446974
+      }
+    },
+    "0": {
+      "motor": {
+        "basket_mm": 28.776471310844258,
+        "arch_feet_knees_mm": 31.794253998083825,
+        "drive_wheels_mm": 92.50488370133739
+      },
+      "tr8": {
+        "basket_mm": 50.9261757044482,
+        "arch_feet_knees_mm": 21.199999999999996,
+        "drive_wheels_mm": 74.3889243559636
+      },
+      "nut": {
+        "basket_mm": 149.78902885844843,
+        "arch_feet_knees_mm": 31.952373915247016,
+        "drive_wheels_mm": 69.0962741987245
+      },
+      "kfl08": {
+        "basket_mm": 34.21853771431682,
+        "arch_feet_knees_mm": 64.20164887886494,
+        "drive_wheels_mm": 77.52639551889513
+      },
+      "gas_strut": {
+        "basket_mm": 45.0087712549569,
+        "arch_feet_knees_mm": 23.199999999999996,
+        "drive_wheels_mm": 76.0614699572498
+      }
+    },
+    "15": {
+      "motor": {
+        "basket_mm": 32.26007941022594,
+        "arch_feet_knees_mm": 29.62645314973299,
+        "drive_wheels_mm": 87.9366453922411
+      },
+      "tr8": {
+        "basket_mm": 51.220854449164385,
+        "arch_feet_knees_mm": 21.199999999999996,
+        "drive_wheels_mm": 71.92557074044787
+      },
+      "nut": {
+        "basket_mm": 124.07394765508178,
+        "arch_feet_knees_mm": 20.341407827989258,
+        "drive_wheels_mm": 64.92539507305209
+      },
+      "kfl08": {
+        "basket_mm": 34.58607567267891,
+        "arch_feet_knees_mm": 64.71024292317844,
+        "drive_wheels_mm": 78.53117872264448
+      },
+      "gas_strut": {
+        "basket_mm": 45.0087712549569,
+        "arch_feet_knees_mm": 23.199999999999996,
+        "drive_wheels_mm": 73.87590135711898
+      }
+    },
+    "20": {
+      "motor": {
+        "basket_mm": 34.07358884037411,
+        "arch_feet_knees_mm": 28.845162632452784,
+        "drive_wheels_mm": 85.86090201743414
+      },
+      "tr8": {
+        "basket_mm": 51.39638560344938,
+        "arch_feet_knees_mm": 21.199999999999996,
+        "drive_wheels_mm": 71.50446616280276
+      },
+      "nut": {
+        "basket_mm": 116.1709669010541,
+        "arch_feet_knees_mm": 18.12175518228871,
+        "drive_wheels_mm": 64.50445775869072
+      },
+      "kfl08": {
+        "basket_mm": 34.81290738871534,
+        "arch_feet_knees_mm": 64.86348627914592,
+        "drive_wheels_mm": 78.9862044886398
+      },
+      "gas_strut": {
+        "basket_mm": 45.0087712549569,
+        "arch_feet_knees_mm": 23.199999999999996,
+        "drive_wheels_mm": 73.5040208912389
+      }
+    }
+  },
+  "minimums_mm": {
+    "motor": {
+      "basket_mm": 28.37729901790874,
+      "arch_feet_knees_mm": 28.845162632452784,
+      "drive_wheels_mm": 85.86090201743414
+    },
+    "tr8": {
+      "basket_mm": 50.895539031591206,
+      "arch_feet_knees_mm": 21.199999999999996,
+      "drive_wheels_mm": 71.50446616280276
+    },
+    "nut": {
+      "basket_mm": 116.1709669010541,
+      "arch_feet_knees_mm": 18.12175518228871,
+      "drive_wheels_mm": 64.50445775869072
+    },
+    "kfl08": {
+      "basket_mm": 34.18202670187341,
+      "arch_feet_knees_mm": 64.12368031098504,
+      "drive_wheels_mm": 77.3990087520126
+    },
+    "gas_strut": {
+      "basket_mm": 45.0087712549569,
+      "arch_feet_knees_mm": 23.199999999999996,
+      "drive_wheels_mm": 73.5040208912389
+    }
+  },
+  "keep_outs": {
+    "actuator_plus_10mm": {
+      "min_xyz_mm": [
+        209.98,
+        -214.0,
+        109.15
+      ],
+      "max_xyz_mm": [
+        430.24,
+        -131.5,
+        287.23
+      ],
+      "included_margin_mm": 10
+    },
+    "future_gas_strut_plus_10mm": {
+      "min_xyz_mm": [
+        238.0,
+        148.0,
+        133.2
+      ],
+      "max_xyz_mm": [
+        414.76,
+        192.0,
+        242.0
+      ],
+      "included_margin_mm": 10
+    }
+  },
+  "method": "capsule envelopes; 0.5 mm basket-X sampling; solid drive-cylinder and conservative arch envelopes"
+}
