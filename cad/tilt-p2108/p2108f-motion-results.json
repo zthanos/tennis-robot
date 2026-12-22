@@ -1,0 +1,619 @@
+{
+  "stage": "P2-108f Stage 1.1 motion",
+  "status": "PASS",
+  "limits_deg": [
+    -3,
+    20
+  ],
+  "theory_gate": [
+    {
+      "angle_deg": -3,
+      "theory": [
+        392.8,
+        161.7,
+        145.0,
+        23.7
+      ],
+      "cad": [
+        392.757,
+        161.687,
+        145.0,
+        23.713
+      ],
+      "difference": [
+        -0.043,
+        -0.013,
+        -0.0,
+        0.013
+      ],
+      "pass": true
+    },
+    {
+      "angle_deg": 0,
+      "theory": [
+        387.0,
+        161.8,
+        139.7,
+        24.6
+      ],
+      "cad": [
+        387.0,
+        161.837,
+        139.685,
+        24.607
+      ],
+      "difference": [
+        0.0,
+        0.037,
+        -0.015,
+        0.006
+      ],
+      "pass": true
+    },
+    {
+      "angle_deg": 15,
+      "theory": [
+        358.5,
+        158.1,
+        116.4,
+        32.1
+      ],
+      "cad": [
+        358.53,
+        158.089,
+        116.366,
+        32.143
+      ],
+      "difference": [
+        0.03,
+        -0.011,
+        -0.034,
+        0.043
+      ],
+      "pass": true
+    },
+    {
+      "angle_deg": 20,
+      "theory": [
+        349.4,
+        155.2,
+        110.4,
+        35.9
+      ],
+      "cad": [
+        349.378,
+        155.204,
+        110.395,
+        35.941
+      ],
+      "difference": [
+        -0.022,
+        0.004,
+        -0.005,
+        0.041
+      ],
+      "pass": true
+    }
+  ],
+  "sweep": [
+    {
+      "angle_deg": -3,
+      "nut_mm": [
+        392.757,
+        -180.0,
+        161.6866
+      ],
+      "rod_mm": 144.9995,
+      "inclination_deg": 23.7134,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": -2,
+      "nut_mm": [
+        390.8389,
+        -180.0,
+        161.7704
+      ],
+      "rod_mm": 143.2115,
+      "inclination_deg": 23.9914,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": -1,
+      "nut_mm": [
+        388.9198,
+        -180.0,
+        161.8206
+      ],
+      "rod_mm": 141.4396,
+      "inclination_deg": 24.2889,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 0,
+      "nut_mm": [
+        387.0,
+        -180.0,
+        161.8374
+      ],
+      "rod_mm": 139.685,
+      "inclination_deg": 24.6065,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 1,
+      "nut_mm": [
+        385.0802,
+        -180.0,
+        161.8206
+      ],
+      "rod_mm": 137.9489,
+      "inclination_deg": 24.9449,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 2,
+      "nut_mm": [
+        383.1611,
+        -180.0,
+        161.7704
+      ],
+      "rod_mm": 136.2327,
+      "inclination_deg": 25.3044,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 3,
+      "nut_mm": [
+        381.243,
+        -180.0,
+        161.6866
+      ],
+      "rod_mm": 134.5375,
+      "inclination_deg": 25.6858,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 4,
+      "nut_mm": [
+        379.3268,
+        -180.0,
+        161.5694
+      ],
+      "rod_mm": 132.8647,
+      "inclination_deg": 26.0895,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 5,
+      "nut_mm": [
+        377.4129,
+        -180.0,
+        161.4188
+      ],
+      "rod_mm": 131.2156,
+      "inclination_deg": 26.5161,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 6,
+      "nut_mm": [
+        375.5019,
+        -180.0,
+        161.2348
+      ],
+      "rod_mm": 129.5918,
+      "inclination_deg": 26.9662,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 7,
+      "nut_mm": [
+        373.5944,
+        -180.0,
+        161.0174
+      ],
+      "rod_mm": 127.9946,
+      "inclination_deg": 27.4401,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 8,
+      "nut_mm": [
+        371.691,
+        -180.0,
+        160.7669
+      ],
+      "rod_mm": 126.4256,
+      "inclination_deg": 27.9384,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 9,
+      "nut_mm": [
+        369.7922,
+        -180.0,
+        160.4831
+      ],
+      "rod_mm": 124.8863,
+      "inclination_deg": 28.4615,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 10,
+      "nut_mm": [
+        367.8987,
+        -180.0,
+        160.1662
+      ],
+      "rod_mm": 123.3783,
+      "inclination_deg": 29.01,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 11,
+      "nut_mm": [
+        366.011,
+        -180.0,
+        159.8164
+      ],
+      "rod_mm": 121.9033,
+      "inclination_deg": 29.5841,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 12,
+      "nut_mm": [
+        364.1297,
+        -180.0,
+        159.4336
+      ],
+      "rod_mm": 120.4628,
+      "inclination_deg": 30.1842,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 13,
+      "nut_mm": [
+        362.2554,
+        -180.0,
+        159.0181
+      ],
+      "rod_mm": 119.0586,
+      "inclination_deg": 30.8105,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 14,
+      "nut_mm": [
+        360.3886,
+        -180.0,
+        158.5699
+      ],
+      "rod_mm": 117.6925,
+      "inclination_deg": 31.4634,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 15,
+      "nut_mm": [
+        358.5299,
+        -180.0,
+        158.0892
+      ],
+      "rod_mm": 116.3662,
+      "inclination_deg": 32.143,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 16,
+      "nut_mm": [
+        356.6799,
+        -180.0,
+        157.5762
+      ],
+      "rod_mm": 115.0814,
+      "inclination_deg": 32.8493,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 17,
+      "nut_mm": [
+        354.8391,
+        -180.0,
+        157.0309
+      ],
+      "rod_mm": 113.8401,
+      "inclination_deg": 33.5825,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 18,
+      "nut_mm": [
+        353.0081,
+        -180.0,
+        156.4536
+      ],
+      "rod_mm": 112.644,
+      "inclination_deg": 34.3423,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 19,
+      "nut_mm": [
+        351.1875,
+        -180.0,
+        155.8444
+      ],
+      "rod_mm": 111.4948,
+      "inclination_deg": 35.1286,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    },
+    {
+      "angle_deg": 20,
+      "nut_mm": [
+        349.3778,
+        -180.0,
+        155.2036
+      ],
+      "rod_mm": 110.3946,
+      "inclination_deg": 35.9411,
+      "collisions_cm3": {
+        "actuator/arch": 0.0,
+        "actuator/drive": 0.0,
+        "actuator/basket": 0.0,
+        "actuator/fixed": 0.0,
+        "pivot/arch": 0.0,
+        "pivot/drive": 0.0,
+        "pivot/basket": 0.0
+      }
+    }
+  ],
+  "connectivity": [
+    {
+      "joint": "console/knee",
+      "contact_gap_mm": 0.0,
+      "axis_offset_mm": 0.0,
+      "axes": 4,
+      "pass": true
+    },
+    {
+      "joint": "cassette/knee",
+      "contact_gap_mm": 0.0,
+      "axis_offset_mm": 0.0,
+      "axes": 4,
+      "pass": true
+    },
+    {
+      "joint": "cradle/fork",
+      "contact_gap_mm": 0.0,
+      "axis_offset_mm": 0.0,
+      "axes": 2,
+      "pass": true
+    },
+    {
+      "joint": "G14/trunnion",
+      "contact_gap_mm": 0.0,
+      "axis_offset_mm": 0.0,
+      "axes": 4,
+      "pass": true
+    },
+    {
+      "joint": "trunnion/nut_arm",
+      "contact_gap_mm": 0.0,
+      "axis_offset_mm": 0.0,
+      "axes": 2,
+      "pass": true
+    },
+    {
+      "joint": "M8/608ZZ/cheek",
+      "contact_gap_mm": 0.0,
+      "axis_offset_mm": 0.0,
+      "axes": 2,
+      "pass": true
+    },
+    {
+      "joint": "AS5600/cassette",
+      "contact_gap_mm": 0.0,
+      "axis_offset_mm": 0.0,
+      "axes": 4,
+      "pass": true
+    }
+  ],
+  "max_unintended_collision_cm3": 0.0,
+  "pivot_drive_wheel_clearance_mm": 7.5,
+  "magnet_to_steel_axial_clearance_mm": 18.6,
+  "thread_remaining_mm": {
+    "at_-3_deg": 20.0,
+    "at_20_deg": 54.605
+  },
+  "notes": [
+    "Every reported collision is a mesh Boolean volume; there are no intended-intersection exemptions.",
+    "Joint contact/coaxial facts are derived from shared CAD datums and mating faces.",
+    "The AS5600 is on the +Y side but inboard, because the drive-wheel inner face is |Y|=255.5 mm."
+  ]
+}
