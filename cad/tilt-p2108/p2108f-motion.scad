@@ -216,15 +216,15 @@ module p108f_pivot_assembly(a=angle){
 module p108f_actuator(a=angle){
   color([.18,.40,.66]){p108f_console_inboard();p108f_console_outboard();}
   p108f_screw_pose(a){
-    color([.18,.40,.66])p108f_cradle();
+    color([.68,.22,.74])p108f_cradle();
     p108f_kfl08();
     p108f_fit0186();
     color([.72,.74,.76])p108f_tr8();
     p108f_pulleys_belt();
   }
-  p108f_moving(a)color([.2,.42,.68])p108f_nut_arm();
+  p108f_moving(a)color([.68,.22,.74])p108f_nut_arm();
   p108f_screw_pose(a,p108f_gp(a)){
-    color([.2,.42,.68])p108f_nut_trunnion();
+    color([.68,.22,.74])p108f_nut_trunnion();
     p108f_g14();
   }
 }

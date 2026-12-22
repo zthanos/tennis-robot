@@ -153,6 +153,17 @@ PETG 0,4/0,28. Εξαγωγή/έλεγχοι:
 | `shared-flywheel-p240/stl-p240-final/p240_wheel_flange.stl` | **ΚΛΕΙΔΩΜΕΝΗ ΓΕΩΜΕΤΡΙΑ, OPERATIONAL HOLD.** 4×Ø6,8/PCD62,4, socket Ø40,4, M6×22. Για το bench κρίνεται από το P2-108e release review· για περιστροφή P2-40 απαιτείται τελικό υλικό, runout/balance και guarded overspeed. |
 | `tilt-p2108/stl-p2108e-hold/*.stl` | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ.** Release review 2026-12-22: collision/connectivity/ball-path/inventory PASS, common printability μόνο 8/18 PASS και proof-load NOT RUN. Κανένα bench STL δεν εγκρίνεται μεμονωμένα. |
 
+## P2-108f Stage 1 — CAD PASS, PRINT HOLD
+
+Το P2-108f αντικαθιστά το P2-108e ως τρέχουσα γεωμετρία tilt bench, αλλά
+ολοκληρώθηκε μόνο το Στάδιο 1 (κίνηση/πλαίσιο/πλήρες ρομπότ). Πηγές:
+`tilt-p2108/p2108f-motion.scad`, `tilt-p2108/p2108f-frame.scad` και
+`tilt-p2108/p2108f-full-robot-scene.scad`. Όλα τα geometry, ball-path και
+full-robot gates είναι PASS. **Δεν υπάρχει released P2-108f STL και δεν
+επιτρέπεται εκτύπωση.** Stops, microswitches και print gates ανήκουν στο
+Στάδιο 2 και απαιτούν νέα έγκριση. Αναφορά:
+`docs/mechanism/p2-108f-stage1-motion-review-2026-12-22-el.md`.
+
 Αναφορές: `docs/mechanism/p2-106d-wheel-flange-coupon-el.md` και
 `docs/mechanism/p2-108e-corrected-bench-el.md`.
 

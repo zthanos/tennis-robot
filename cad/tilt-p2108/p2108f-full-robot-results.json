@@ -1,0 +1,242 @@
+{
+  "stage": "P2-108f Stage 1.3 full robot",
+  "status": "PASS",
+  "sweep": [
+    {
+      "angle_deg": -3,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 6.5815,
+      "actuator_sampled_clearance_mm": 12.4881
+    },
+    {
+      "angle_deg": -2,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 6.3055,
+      "actuator_sampled_clearance_mm": 12.7031
+    },
+    {
+      "angle_deg": -1,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 6.0757,
+      "actuator_sampled_clearance_mm": 12.9336
+    },
+    {
+      "angle_deg": 0,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.8974,
+      "actuator_sampled_clearance_mm": 13.1801
+    },
+    {
+      "angle_deg": 1,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.7755,
+      "actuator_sampled_clearance_mm": 13.443
+    },
+    {
+      "angle_deg": 2,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.7073,
+      "actuator_sampled_clearance_mm": 13.7228
+    },
+    {
+      "angle_deg": 3,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.5371,
+      "actuator_sampled_clearance_mm": 14.02
+    },
+    {
+      "angle_deg": 4,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.4252,
+      "actuator_sampled_clearance_mm": 14.335
+    },
+    {
+      "angle_deg": 5,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.3754,
+      "actuator_sampled_clearance_mm": 14.6682
+    },
+    {
+      "angle_deg": 6,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.3893,
+      "actuator_sampled_clearance_mm": 15.0202
+    },
+    {
+      "angle_deg": 7,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.4664,
+      "actuator_sampled_clearance_mm": 15.3912
+    },
+    {
+      "angle_deg": 8,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.6042,
+      "actuator_sampled_clearance_mm": 15.7818
+    },
+    {
+      "angle_deg": 9,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.7983,
+      "actuator_sampled_clearance_mm": 16.1922
+    },
+    {
+      "angle_deg": 10,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.9135,
+      "actuator_sampled_clearance_mm": 16.6227
+    },
+    {
+      "angle_deg": 11,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.6121,
+      "actuator_sampled_clearance_mm": 16.7536
+    },
+    {
+      "angle_deg": 12,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.4335,
+      "actuator_sampled_clearance_mm": 16.8204
+    },
+    {
+      "angle_deg": 13,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.3899,
+      "actuator_sampled_clearance_mm": 16.3705
+    },
+    {
+      "angle_deg": 14,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.4845,
+      "actuator_sampled_clearance_mm": 15.7878
+    },
+    {
+      "angle_deg": 15,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 5.7106,
+      "actuator_sampled_clearance_mm": 15.4129
+    },
+    {
+      "angle_deg": 16,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 6.0532,
+      "actuator_sampled_clearance_mm": 15.2594
+    },
+    {
+      "angle_deg": 17,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 6.4939,
+      "actuator_sampled_clearance_mm": 15.3321
+    },
+    {
+      "angle_deg": 18,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 7.0141,
+      "actuator_sampled_clearance_mm": 15.6265
+    },
+    {
+      "angle_deg": 19,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 7.5974,
+      "actuator_sampled_clearance_mm": 16.1288
+    },
+    {
+      "angle_deg": 20,
+      "moving_context_collision_cm3": 0.0,
+      "actuator_context_collision_cm3": 0.0,
+      "moving_sampled_clearance_mm": 7.9292,
+      "actuator_sampled_clearance_mm": 16.8193
+    }
+  ],
+  "maximum_unintended_collision_cm3": 0.0,
+  "fixed_mechanism_nonarch_collision_cm3": 0.0,
+  "minimum_sampled_clearance_mm": 5.3754,
+  "minimum_sampled_clearance_angle_deg": 5,
+  "minimum_sampled_clearance_body": "moving",
+  "ball_path": [
+    {
+      "mode": "collection",
+      "angle_deg": -3,
+      "lane": "center",
+      "robot_context_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "collection",
+      "angle_deg": -3,
+      "lane": "left",
+      "robot_context_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "collection",
+      "angle_deg": -3,
+      "lane": "right",
+      "robot_context_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "collection",
+      "angle_deg": 0,
+      "lane": "center",
+      "robot_context_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "collection",
+      "angle_deg": 0,
+      "lane": "left",
+      "robot_context_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "collection",
+      "angle_deg": 0,
+      "lane": "right",
+      "robot_context_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "launch",
+      "angle_deg": 15,
+      "ball_d_mm": 68.6,
+      "robot_context_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "launch",
+      "angle_deg": 20,
+      "ball_d_mm": 68.6,
+      "robot_context_collision_cm3": 0.0,
+      "pass": true
+    }
+  ],
+  "clearance_method": "bidirectional vertex-to-vertex cKDTree sampling after zero-volume Boolean gate",
+  "notes": [
+    "The fixed console/cassette to printed arch joints are connectivity contacts and were already proven in Stage 1.1; fixed/non-arch collision remains zero.",
+    "No intended volume intersections are exempted."
+  ]
+}

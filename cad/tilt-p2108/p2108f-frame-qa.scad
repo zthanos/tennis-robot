@@ -35,7 +35,7 @@ module q_ball_side(a=angle,side=1){
 }
 module q_ball_launch(a=angle){
   p108f_moving(a){
-    hull(){translate([-45,0,0])sphere(d=68.6);translate([55,0,0])sphere(d=68.6);}
+    hull(){translate([20,0,0])sphere(d=68.6);translate([55,0,0])sphere(d=68.6);}
     hull(){translate([55,0,0])sphere(d=68.6);translate([350,0,0])sphere(d=68.6);}
   }
 }
