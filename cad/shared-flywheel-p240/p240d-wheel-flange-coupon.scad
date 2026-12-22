@@ -1,4 +1,5 @@
-// P2-106d — wheel-flange fit coupon only.  PRINT AUTHORIZED after gates.
+// P2-106d — frozen physical-PASS fit coupon; do not derive final hole datums.
+// Its radial slots measured the final PCD62.4 used by p240-final-wheel-flange.scad.
 // Static fit gauge; it is not balanced or released for wheel rotation.
 $fn=96;
 part="wheel_flange_coupon";

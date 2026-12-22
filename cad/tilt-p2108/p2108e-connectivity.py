@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 edges=[
- ("A1 wheels","wheel flanges","face contact + four M6x22 radial slots","0.0"),
+ ("A1 wheels","wheel flanges","face contact + four M6x22 round holes at PCD62.4","0.0"),
  ("wheel flanges","adapter spiders","four existing M4 axes","0.0"),
  ("adapter spiders","D5065 dummies","D8 shaft + four existing M4 axes","engaged"),
  ("D5065 dummies","upper decks","PCD30 face + exact Z60 seat","0.0"),

@@ -98,7 +98,7 @@ motor station, wheel adapter ή πλήρης κινούμενη μονάδα.
 
 | STL | Ποσότητα | Κατάσταση / blocker |
 | --- | ---: | --- |
-| `shared-flywheel-p240/print-coupons/wheel_interface_coupon.stl` | 1 | **PHYSICAL PASS 2026-12-18.** PCD58 και pilot Ø9,8/bore10 PASS· βίδες ζάντας M6. Το 39 διορθώθηκε σε OD hub, όχι αξονικό πλάτος. |
+| `shared-flywheel-p240/print-coupons/wheel_interface_coupon.stl` | 1 | **ΙΣΤΟΡΙΚΟ / ΠΑΓΩΜΕΝΟ PHYSICAL PASS 2026-12-18.** Το PCD58 αυτού του gauge αντικαταστάθηκε από το τελικό PCD62,4· pilot Ø9,8/bore10 PASS. Το 39 διορθώθηκε σε OD hub, όχι αξονικό πλάτος. |
 | `shared-flywheel-p240/print-coupons/d5065_face_shaft_coupon.stl` | 1 | **FIT-CHECK — γεωμετρικό dummy, όχι μοτέρ.** Face D50, PCD30/4×D4 και άξονας D8×30 με flat 0,5×24. Η πραγματική εφαρμογή, οι ανοχές και η συγκράτηση περιμένουν φυσικό D5065. |
 
 Και τα δύο STL περνούν one-body, floating-island, tower, downward-face και
@@ -116,7 +116,7 @@ slice gates. Bambu: supports OFF, χωρίς auto-orient, brim 4–6 mm και
 
 | STL | Ποσότητα | Κατάσταση / blocker |
 | --- | ---: | --- |
-| `shared-flywheel-p240/print-coupons-p240c/p240c_wheel_flange_coupon.stl` | 1 | **FIT-CHECK — ΤΥΠΩΣΕ ΠΡΩΤΑ.** Socket Ø39,4×12,8 γύρω από το OD39 hub, 4×Ø6,6 σε PCD58 και Ø13×3 washer/head seats. Καμία περιστροφή. |
+| `shared-flywheel-p240/print-coupons-p240c/p240c_wheel_flange_coupon.stl` | 1 | **ΙΣΤΟΡΙΚΟ / ΑΠΟΤΥΧΗΜΕΝΟ FIT.** Socket Ø39,4 και PCD58 αντικαταστάθηκαν από Ø40,4/PCD62,4. Καμία επανεκτύπωση ή περιστροφή. |
 | `shared-flywheel-p240/print-coupons-p240c/p240c_dshaft_clamp_coupon.stl` | 1 | **FIT-CHECK — ΤΥΠΩΣΕ ΠΡΩΤΑ.** D8,3 D-bore με flat registration, 21,5 mm engagement, blind axial stop και δύο M4 pinch axes· ελέγχεται μόνο στον τυπωμένο dummy. |
 
 Και τα δύο είναι PETG gauges, όχι adapter. **Απαγορεύεται να περιστραφούν με
@@ -149,8 +149,9 @@ PETG 0,4/0,28. Εξαγωγή/έλεγχοι:
 
 | STL / ομάδα | Κατάσταση |
 | --- | --- |
-| `shared-flywheel-p240/print-coupon-p240d/p240d_wheel_flange_coupon.stl` | **ΜΟΝΟ ΑΥΤΟ ΕΠΙΤΡΕΠΕΤΑΙ ΝΑ ΤΥΠΩΘΕΙ.** Ø40,4, radial slots Ø6,6/PCD58…62, όλα τα print gates PASS. Static fit, ποτέ περιστροφή. |
-| `tilt-p2108/stl-p2108e-hold/*.stl` | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ.** 18 review meshes· collision/connectivity/ball-path PASS, αλλά κανένα φέρον print δεν έχει εγκριθεί. |
+| `shared-flywheel-p240/print-coupon-p240d/p240d_wheel_flange_coupon.stl` | **PHYSICAL PASS 2026-12-22 — ΠΑΓΩΜΕΝΟ ✓.** Ø40,4 ακριβές/επίπεδο· οι slots έδωσαν PCD62,4±0,3. Δεν χρειάζεται επανεκτύπωση και δεν είναι περιστρεφόμενο μέρος. |
+| `shared-flywheel-p240/stl-p240-final/p240_wheel_flange.stl` | **ΚΛΕΙΔΩΜΕΝΗ ΓΕΩΜΕΤΡΙΑ, OPERATIONAL HOLD.** 4×Ø6,8/PCD62,4, socket Ø40,4, M6×22. Για το bench κρίνεται από το P2-108e release review· για περιστροφή P2-40 απαιτείται τελικό υλικό, runout/balance και guarded overspeed. |
+| `tilt-p2108/stl-p2108e-hold/*.stl` | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ.** Release review 2026-12-22: collision/connectivity/ball-path/inventory PASS, common printability μόνο 8/18 PASS και proof-load NOT RUN. Κανένα bench STL δεν εγκρίνεται μεμονωμένα. |
 
 Αναφορές: `docs/mechanism/p2-106d-wheel-flange-coupon-el.md` και
 `docs/mechanism/p2-108e-corrected-bench-el.md`.

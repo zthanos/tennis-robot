@@ -35,6 +35,12 @@ OPENSCAD_BIN=/snap/bin/openscad-nightly bash cad/shared-flywheel-p240/export-p24
 
 Το `p240d-wheel-flange-coupon.scad` αντικαθιστά μόνο το αποτυχημένο coupon
 φλάντζας: socket Ø40,4 και 4× ακτινικές Ø6,6 για PCD58…62. Το
-`export-p240d-wheel-flange-coupon.sh` περνά όλα τα print gates και εξάγει
-ένα μόνο STL στο `print-coupon-p240d/`. **Μόνο αυτό το coupon επιτρέπεται να
-τυπωθεί**, static fit μόνο, με M6×22 μία-μία και ελεύθερη βαλβίδα.
+`export-p240d-wheel-flange-coupon.sh` αναπαράγει το ένα STL στο
+`print-coupon-p240d/`. Το coupon έχει ήδη τυπωθεί και περάσει: μένει
+**παγωμένο ✓, χωρίς ανάγκη επανεκτύπωσης**, static fit μόνο και ποτέ περιστροφή.
+
+**PHYSICAL PASS 2026-12-22:** δύο ανεξάρτητες μετρήσεις κλείδωσαν
+PCD=62,4±0,3 mm. Το τυπωμένο coupon μένει παγωμένο ως μετρητικό artefact·
+δεν είναι πλέον datum τελικής οπής. Η κοινή τελική γεωμετρία P2-40 είναι
+`p240-final-wheel-flange.scad`: 4× στρογγυλές Ø6,8 σε PCD62,4, socket Ø40,4
+και M6×22. Τα PCD58 των P2-106b/c είναι ιστορικά/superseded, όχι ενεργά.

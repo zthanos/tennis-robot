@@ -2,6 +2,7 @@
 // New parts only.  No existing robot/chassis hole is added or changed.
 // The A1 wheels remain static on PETG review adapters; never rotate them.
 use <p2108d-real-wheel-bench.scad>
+use <../shared-flywheel-p240/p240-final-wheel-flange.scad>
 
 part="assembly";
 angle=0;
@@ -117,15 +118,8 @@ module p108e_cheek(hand=1){
 }
 
 module p108e_static_wheel_flange(){
-  // P2-106d measurements propagated into the HOLD bench: socket D40.4 and
-  // four radial D6.6 slots spanning PCD58..62.
-  difference(){
-    union(){cylinder(d=82,h=5);translate([0,0,5])cylinder(d=49,h=12.8);}
-    translate([0,0,-1])cylinder(d=40.4,h=20);
-    for(a=[0:90:270])rotate([0,0,a])hull()
-      for(r=[29,31])translate([r,0,-1])cylinder(d=6.6,h=7);
-    for(a=[45:90:315])translate([35*cos(a),35*sin(a),-1])cylinder(d=4.6,h=7);
-  }
+  // Shared locked P2-40 datum after physical P2-106d PASS.
+  p240_final_wheel_flange();
 }
 
 module p108e_adapter_spider(){

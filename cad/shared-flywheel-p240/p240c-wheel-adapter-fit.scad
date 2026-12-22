@@ -1,5 +1,6 @@
-// P2-106c — A1 wheel / D5065 adapter fit coupons only.
-// Standalone active source; no archive or CONTEXT ONLY imports.
+// P2-106c — historical failed A1 wheel / D5065 fit coupons only.
+// PCD58/socket D39.4 are superseded by PCD62.4/socket D40.4 in
+// p240-final-wheel-flange.scad. Retained only to reproduce the frozen coupon.
 // NOT ROTATING HARDWARE.  Printed parts must never be spun with the wheel.
 
 $fn = 96;

@@ -1,0 +1,192 @@
+{
+  "status": "HOLD",
+  "release_authorized": false,
+  "cad_collision_connectivity_inventory_pass": true,
+  "common_printability_all_parts_pass": false,
+  "mesh_count": 18,
+  "pass_count": 8,
+  "fail_count": 10,
+  "parts": [
+    {
+      "part": "p2108e_actuator_carrier",
+      "result": "FAIL",
+      "returncode": 1,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_actuator_carrier.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY FAIL /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_actuator_carrier.stl: 47 sections; buffer width 1.004 mm (limit 1.600); smallest island 3765.83 mm2 (limit 25.00)",
+        "PRINTABILITY FAIL: /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_actuator_carrier.stl failed 47 unclassified section(s)"
+      ]
+    },
+    {
+      "part": "p2108e_adapter_spider",
+      "result": "FAIL",
+      "returncode": 2,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_adapter_spider.stl: 4 (expected 1)",
+        "check-stl-components.py: error: /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_adapter_spider.stl has 4 connected bodies; expected 1"
+      ]
+    },
+    {
+      "part": "p2108e_belt_guard",
+      "result": "FAIL",
+      "returncode": 2,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_belt_guard.stl: 5 (expected 1)",
+        "check-stl-components.py: error: /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_belt_guard.stl has 5 connected bodies; expected 1"
+      ]
+    },
+    {
+      "part": "p2108e_cheek_L",
+      "result": "FAIL",
+      "returncode": 1,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_cheek_L.stl: 1 (expected 1)",
+        "DOWNWARD_FACES FAIL /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_cheek_L.stl: max 191.09 mm2 at Z10.000; limit 40.00 mm2; bridges 0; violations 1",
+        "PRINTABILITY FAIL: /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_cheek_L.stl has horizontal downward faces above the print bed"
+      ]
+    },
+    {
+      "part": "p2108e_cheek_R",
+      "result": "FAIL",
+      "returncode": 1,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_cheek_R.stl: 1 (expected 1)",
+        "DOWNWARD_FACES FAIL /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_cheek_R.stl: max 191.09 mm2 at Z10.000; limit 40.00 mm2; bridges 0; violations 1",
+        "PRINTABILITY FAIL: /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_cheek_R.stl has horizontal downward faces above the print bed"
+      ]
+    },
+    {
+      "part": "p2108e_d5065_dummy",
+      "result": "PASS",
+      "returncode": 0,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_d5065_dummy.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY PASS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_d5065_dummy.stl: 472 sections; buffer width >=1.600 mm (limit 1.600); smallest island 48.89 mm2 (limit 25.00)"
+      ]
+    },
+    {
+      "part": "p2108e_deck_lower_L",
+      "result": "FAIL",
+      "returncode": 1,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_lower_L.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY FAIL /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_lower_L.stl: 37 sections; buffer width 0.083 mm (limit 1.600); smallest island 13381.84 mm2 (limit 25.00)",
+        "PRINTABILITY FAIL: /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_lower_L.stl failed 37 unclassified section(s)"
+      ]
+    },
+    {
+      "part": "p2108e_deck_lower_R",
+      "result": "FAIL",
+      "returncode": 1,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_lower_R.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY FAIL /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_lower_R.stl: 37 sections; buffer width 0.083 mm (limit 1.600); smallest island 13381.84 mm2 (limit 25.00)",
+        "PRINTABILITY FAIL: /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_lower_R.stl failed 37 unclassified section(s)"
+      ]
+    },
+    {
+      "part": "p2108e_deck_upper_L",
+      "result": "FAIL",
+      "returncode": 1,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_upper_L.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY FAIL /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_upper_L.stl: 37 sections; buffer width 0.083 mm (limit 1.600); smallest island 15640.37 mm2 (limit 25.00)",
+        "PRINTABILITY FAIL: /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_upper_L.stl failed 37 unclassified section(s)"
+      ]
+    },
+    {
+      "part": "p2108e_deck_upper_R",
+      "result": "FAIL",
+      "returncode": 1,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_upper_R.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY FAIL /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_upper_R.stl: 37 sections; buffer width 0.083 mm (limit 1.600); smallest island 15640.37 mm2 (limit 25.00)",
+        "PRINTABILITY FAIL: /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_deck_upper_R.stl failed 37 unclassified section(s)"
+      ]
+    },
+    {
+      "part": "p2108e_frame_standoff",
+      "result": "PASS",
+      "returncode": 0,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_frame_standoff.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY PASS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_frame_standoff.stl: 67 sections; buffer width >=1.600 mm (limit 1.600); smallest island 1388.82 mm2 (limit 25.00)"
+      ]
+    },
+    {
+      "part": "p2108e_guide_L",
+      "result": "PASS",
+      "returncode": 0,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_guide_L.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY PASS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_guide_L.stl: 257 sections; buffer width >=1.600 mm (limit 1.600); smallest island 1710.00 mm2 (limit 25.00)"
+      ]
+    },
+    {
+      "part": "p2108e_guide_R",
+      "result": "PASS",
+      "returncode": 0,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_guide_R.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY PASS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_guide_R.stl: 257 sections; buffer width >=1.600 mm (limit 1.600); smallest island 1710.00 mm2 (limit 25.00)"
+      ]
+    },
+    {
+      "part": "p2108e_magnet_cap",
+      "result": "PASS",
+      "returncode": 0,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_magnet_cap.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY PASS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_magnet_cap.stl: 27 sections; buffer width >=1.600 mm (limit 1.600); smallest island 137.10 mm2 (limit 25.00)"
+      ]
+    },
+    {
+      "part": "p2108e_motor_ballast_cage",
+      "result": "PASS",
+      "returncode": 0,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_motor_ballast_cage.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY PASS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_motor_ballast_cage.stl: 87 sections; buffer width >=1.600 mm (limit 1.600); smallest island 70.00 mm2 (limit 25.00)"
+      ]
+    },
+    {
+      "part": "p2108e_nut_arm",
+      "result": "FAIL",
+      "returncode": 1,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_nut_arm.stl: 1 (expected 1)",
+        "PRINTABILITY FAIL: /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_nut_arm.stl has floating slice islands"
+      ]
+    },
+    {
+      "part": "p2108e_short_dclamp",
+      "result": "PASS",
+      "returncode": 0,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_short_dclamp.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY PASS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_short_dclamp.stl: 41 sections; buffer width >=1.600 mm (limit 1.600); smallest island 52.98 mm2 (limit 25.00)"
+      ]
+    },
+    {
+      "part": "p2108e_static_wheel_flange",
+      "result": "PASS",
+      "returncode": 0,
+      "diagnostics": [
+        "STL_COMPONENTS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_static_wheel_flange.stl: 1 (expected 1)",
+        "SLICE_GEOMETRY PASS /home/thanosz/projects/diy/tennis-robot/cad/tilt-p2108/stl-p2108e-hold/p2108e_static_wheel_flange.stl: 86 sections; buffer width >=1.600 mm (limit 1.600); smallest island 602.88 mm2 (limit 25.00)"
+      ]
+    }
+  ],
+  "blockers": [
+    "one_or_more_common_printability_gates_failed",
+    "assembled_structural_proof_load_not_performed",
+    "P2_40_rotating_adapter_material_balance_runout_overspeed_not_released"
+  ],
+  "locked_wheel_interface": {
+    "hub_socket_d_mm": 40.4,
+    "hole_d_mm": 6.8,
+    "pcd_mm": 62.4,
+    "pcd_uncertainty_mm": 0.3,
+    "bolt": "M6x22"
+  }
+}

@@ -81,7 +81,7 @@ ball sweep↔A1. Το πλήρες machine-readable αποτέλεσμα βρί�
 
 | Στοιχείο | Τελικό | Bench P2-108e | Αλλάζει μετά τον έλεγχο |
 | --- | --- | --- | --- |
-| A1 και wheel interface | πραγματικοί A1, PCD κλειδώνει μετά το P2-106d | πραγματικοί A1, static only | τελικό PCD από μία μέτρηση μετά το fit |
+| A1 και wheel interface | πραγματικοί A1, Ø6,8/PCD62,4, M6×22 | πραγματικοί A1, static only, κοινή τελική flange geometry | τελικό υλικό/runout/balance πριν από περιστροφή |
 | D5065 | πραγματικά μοτέρ, μεταλλικός/ζυγοσταθμισμένος adapter | τυπωμένα dummies και static adapters | υλικό, runout, balance, guarded overspeed |
 | Πλαίσιο/cheeks/decks | φέρον μετά proof-load | πλήρης γεωμετρία HOLD | πάχος/υλικό μόνο μετά review/proof-load |
 | Actuator | Tr8 200, G14, KFL08, FIT0186, 20T/20T | μετρημένα envelopes και C58…63 | fastening details μετά dry fit |
@@ -97,8 +97,22 @@ ball sweep↔A1. Το πλήρες machine-readable αποτέλεσμα βρί�
 - Εικόνες πλήρους ρομπότ: `docs/mechanism/p2-108e-full-robot-renders/` (side/top/3-4/front σε όλες τις γωνίες).
 
 **STOP / HOLD:** καμία εκτύπωση deck, cheek, guide, cassette, actuator part ή
-άλλου φέροντος. Επιτρέπεται μόνο το χωριστό coupon P2-106d. Απαιτείται
-έλεγχος χρήστη πριν από οποιαδήποτε μεταβολή αυτής της κατάστασης.
+άλλου μέρους P2-108e. Το P2-106d έχει ήδη περάσει και παγώνει ως μετρητικό
+artefact· δεν χρειάζεται επανεκτύπωση. Η τελική flange geometry έχει κλειδώσει,
+αλλά παραμένει operational HOLD. Απαιτείται ρητό release μετά το ξεχωριστό
+review πριν από οποιαδήποτε μεταβολή αυτής της κατάστασης.
+
+## Ενημέρωση μετά το P2-106d physical PASS
+
+Στις 2026-12-22 το hub Ø40,4 και η επιπεδότητα πέρασαν. Δύο ανεξάρτητες
+μετρήσεις έδωσαν PCD≈62,4±0,3. Η P2-108e πλέον χρησιμοποιεί την κοινή
+τελική P2-40 flange με 4× στρογγυλές Ø6,8/PCD62,4 και M6×22· δεν υπάρχουν
+ενεργές radial slots ή PCD58 στη συναρμολόγηση.
+
+Το release review καταγράφεται στο
+[`p2-108e-release-review-2026-12-22-el.md`](p2-108e-release-review-2026-12-22-el.md):
+η απόφαση παραμένει **HOLD**, επειδή τα κοινά printability gates περνούν μόνο
+8/18 STL και δεν έχει εκτελεστεί assembled structural proof-load.
 
 ## Βελτίωση για μετά τη συναρμολόγηση (κρατημένη, 2026-12-22)
 

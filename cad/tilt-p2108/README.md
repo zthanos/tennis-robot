@@ -43,3 +43,7 @@ Tr8 stack. Το `export-p2108d-hold.sh` εξάγει στο `stl-p2108d-hold/` �
 **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ**. Το collision gate ελέγχει 1.617 ζεύγη/γωνίες και
 περνά −3°/0°/+20°, μαζί με τη σάρωση μπάλας. Αναφορά:
 `docs/mechanism/p2-108e-corrected-bench-el.md`.
+
+Μετά το physical PASS του P2-106d, η P2-108e εισάγει απευθείας την κοινή
+`p240-final-wheel-flange.scad`: socket Ø40,4 και 4×Ø6,8/PCD62,4 με M6×22.
+Το PCD58 και οι radial slots παραμένουν μόνο στα παγωμένα ιστορικά coupons.

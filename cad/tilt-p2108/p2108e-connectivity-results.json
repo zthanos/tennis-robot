@@ -8,7 +8,7 @@
     {
       "from": "A1 wheels",
       "to": "wheel flanges",
-      "joint": "face contact + four M6x22 radial slots",
+      "joint": "face contact + four M6x22 round holes at PCD62.4",
       "nominal_gap_mm": "0.0",
       "result": "PASS"
     },

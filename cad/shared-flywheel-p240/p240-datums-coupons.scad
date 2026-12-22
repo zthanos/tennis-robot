@@ -1,4 +1,5 @@
-// P2-106b / new P2-40 active datums and first physical coupons.
+// P2-106b historical/frozen coupons. PCD58 is superseded by the measured
+// final P2-40 datum PCD62.4 in p240-final-wheel-flange.scad.
 // Standalone source: deliberately no use/include from archive or CONTEXT ONLY.
 // Units mm. These coupons validate interfaces; they are not rotating hardware.
 

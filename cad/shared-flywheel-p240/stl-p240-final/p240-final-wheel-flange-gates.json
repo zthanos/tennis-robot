@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "release": "GEOMETRY_LOCKED_BENCH_REVIEW_P2_40_OPERATION_HOLD",
+  "triangles": 2592,
+  "bbox_mm": [
+    82.0,
+    82.0,
+    17.8
+  ],
+  "volume_mm3": 26649.76,
+  "checks": {
+    "one_watertight_body": true,
+    "fits_250x250_bed": true,
+    "positive_volume": true,
+    "nominal_flange_d_mm": true,
+    "height_includes_socket_mm": true
+  },
+  "locked_datums": {
+    "hub_socket_d_mm": 40.4,
+    "wheel_hole_d_mm": 6.8,
+    "wheel_pcd_mm": 62.4,
+    "wheel_pcd_measurement_uncertainty_mm": 0.3,
+    "bolt": "M6x22",
+    "source": "P2-106d physical PASS, two independent measurements"
+  }
+}

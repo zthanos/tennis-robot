@@ -192,13 +192,13 @@
     },
     {
       "part": "p2108e_static_wheel_flange",
-      "triangles": 2880,
+      "triangles": 2208,
       "bbox_mm": [
         82.0,
         82.0,
         17.8
       ],
-      "volume_mm3": 26401.33,
+      "volume_mm3": 26625.04,
       "fits_250x250_in_some_orientation": true
     }
   ]
