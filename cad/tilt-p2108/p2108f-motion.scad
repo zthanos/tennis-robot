@@ -117,14 +117,14 @@ module p108f_nut_trunnion(){
 module p108f_nut_arm(){
   difference(){
     union(){
-      translate([-22,-202,58])cube([44,44,8]);
-      hull(){translate([-14,-194,62])cube([28,28,4]);translate([0,-180,94])sphere(d=24);}
+      translate([-22,-202,60])cube([44,44,8]);
+      hull(){translate([-14,-194,68])cube([28,28,4]);translate([0,-180,94])sphere(d=24);}
       for(y=[-200.8,-159.2]){
         translate([0,y,101])cube([24,4,18],center=true);
         translate([0,y,110])rotate([90,0,0])cylinder(d=20,h=4,center=true);
       }
     }
-    for(x=[-13,13],y=[-193,-167])translate([x,y,57])cylinder(d=4.6,h=10);
+    for(x=[-13,13],y=[-193,-167])translate([x,y,59])cylinder(d=4.6,h=10);
     for(y=[-200.8,-159.2])p108f_yhole([0,y,110],4.6,6);
     // Open top/side envelope for the rotating Ø22 G14 flange.
     translate([0,-180,111])cube([24,38,26],center=true);

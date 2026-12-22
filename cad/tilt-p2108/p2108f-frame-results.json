@@ -1,0 +1,358 @@
+{
+  "stage": "P2-108f Stage 1.2 frame",
+  "status": "PASS",
+  "sweep": [
+    {
+      "angle_deg": -3,
+      "minimum_ground_clearance_mm": 15.9773,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": -2,
+      "minimum_ground_clearance_mm": 18.9209,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": -1,
+      "minimum_ground_clearance_mm": 21.8746,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 0,
+      "minimum_ground_clearance_mm": 21.8374,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 1,
+      "minimum_ground_clearance_mm": 21.4056,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 2,
+      "minimum_ground_clearance_mm": 20.9832,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 3,
+      "minimum_ground_clearance_mm": 20.5701,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 4,
+      "minimum_ground_clearance_mm": 20.1665,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 5,
+      "minimum_ground_clearance_mm": 19.7726,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 6,
+      "minimum_ground_clearance_mm": 19.3885,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 7,
+      "minimum_ground_clearance_mm": 19.0142,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 8,
+      "minimum_ground_clearance_mm": 18.65,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 9,
+      "minimum_ground_clearance_mm": 18.2959,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 10,
+      "minimum_ground_clearance_mm": 17.9519,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 11,
+      "minimum_ground_clearance_mm": 17.6183,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 12,
+      "minimum_ground_clearance_mm": 17.2951,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 13,
+      "minimum_ground_clearance_mm": 16.9825,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 14,
+      "minimum_ground_clearance_mm": 16.6804,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 15,
+      "minimum_ground_clearance_mm": 16.3891,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 16,
+      "minimum_ground_clearance_mm": 16.1086,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 17,
+      "minimum_ground_clearance_mm": 15.8389,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 18,
+      "minimum_ground_clearance_mm": 15.5802,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 19,
+      "minimum_ground_clearance_mm": 15.3326,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    },
+    {
+      "angle_deg": 20,
+      "minimum_ground_clearance_mm": 15.0961,
+      "collisions_cm3": {
+        "printed_frame/motion": 0.0,
+        "printed_frame/A1": 0.0
+      }
+    }
+  ],
+  "minimum_ground_clearance_mm": 15.0961,
+  "minimum_ground_clearance_angle_deg": 20,
+  "maximum_unintended_collision_cm3": 0.0,
+  "internal_pairs_cm3": {
+    "guides_wheels": 0.0,
+    "decks_wheels": 0.0,
+    "cheeks_wheels": 0.0,
+    "decks_guides": 0.0,
+    "decks_cheeks": 0.0,
+    "decks_bridge": 0.0,
+    "decks_standoffs": 0.0
+  },
+  "ball_path": [
+    {
+      "mode": "collection",
+      "angle_deg": -3,
+      "lane": "center",
+      "printed_frame_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "collection",
+      "angle_deg": -3,
+      "lane": "left",
+      "printed_frame_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "collection",
+      "angle_deg": -3,
+      "lane": "right",
+      "printed_frame_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "collection",
+      "angle_deg": 0,
+      "lane": "center",
+      "printed_frame_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "collection",
+      "angle_deg": 0,
+      "lane": "left",
+      "printed_frame_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "collection",
+      "angle_deg": 0,
+      "lane": "right",
+      "printed_frame_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "launch",
+      "angle_deg": 15,
+      "ball_d_mm": 68.6,
+      "printed_frame_collision_cm3": 0.0,
+      "pass": true
+    },
+    {
+      "mode": "launch",
+      "angle_deg": 20,
+      "ball_d_mm": 68.6,
+      "printed_frame_collision_cm3": 0.0,
+      "pass": true
+    }
+  ],
+  "connectivity": [
+    {
+      "joint": "upper halves/bridge",
+      "contact_gap_mm": 0,
+      "axis_offset_mm": 0.0,
+      "axes": 4,
+      "pass": true
+    },
+    {
+      "joint": "upper/lower decks/standoffs",
+      "contact_gap_mm": 0,
+      "axis_offset_mm": 0.0,
+      "axes": 4,
+      "pass": true
+    },
+    {
+      "joint": "pocket/guide lower flange",
+      "contact_gap_mm": 0,
+      "axis_offset_mm": 0.0,
+      "axes": 4,
+      "pass": true
+    },
+    {
+      "joint": "upper deck/guide flange",
+      "contact_gap_mm": 0,
+      "axis_offset_mm": 0.0,
+      "axes": 4,
+      "pass": true
+    },
+    {
+      "joint": "decks/cheek faces",
+      "contact_gap_mm": 0.0,
+      "axis_offset_mm": 0.0,
+      "axes": 8,
+      "pass": true
+    },
+    {
+      "joint": "upper deck/nut arm",
+      "contact_gap_mm": 0,
+      "axis_offset_mm": 0.0,
+      "axes": 4,
+      "pass": true
+    },
+    {
+      "joint": "upper deck/M10/6200",
+      "contact_gap_mm": 0.0,
+      "axis_offset_mm": 0.0,
+      "axes": 2,
+      "pass": true
+    }
+  ],
+  "strength": {
+    "upper_deck_M10": {
+      "load_case": "3g measured 0.754 kg A1, 80 mm conservative arm",
+      "stress_mpa": 11.888,
+      "allowable_mpa": 18.0,
+      "safety_factor": 1.514
+    },
+    "lower_arc_narrow_side": {
+      "load_case": "50 N lateral guide load at 200 mm",
+      "stress_mpa": 12.755,
+      "allowable_mpa": 18.0,
+      "safety_factor": 1.411
+    }
+  },
+  "wheel_fastener": {
+    "bolt": "M10x80",
+    "spacer_mm": 47.5,
+    "bearing": "6200 10x30x9",
+    "upper_deck_hole_mm": 12
+  },
+  "capture_width_mm": {
+    "bare_nip": 58,
+    "guide_entry": 345,
+    "guide_throat": 85
+  },
+  "removed": [
+    "d5065_dummy",
+    "short_dclamp",
+    "adapter_spider",
+    "static_wheel_flange",
+    "motor_ballast_cage",
+    "gas_strut and cheek_R gas-strut holes/reinforcement",
+    "endpoint stops",
+    "microswitch mounts"
+  ],
+  "notes": [
+    "No intended volume intersections are exempted.",
+    "Stops and microswitches belong to Stage 2 and are absent by instruction."
+  ]
+}
