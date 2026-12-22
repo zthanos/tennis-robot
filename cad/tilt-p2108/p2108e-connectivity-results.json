@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "all_interfaces_real_contact_or_fastener_engagement": true,
+  "ball_corridor": "no transverse joiner or central pivot cage; load path is fully outboard",
+  "wheel_to_arch_path_continuous": true,
+  "actuator_to_moving_frame_path_continuous": true,
+  "interfaces": [
+    {
+      "from": "A1 wheels",
+      "to": "wheel flanges",
+      "joint": "face contact + four M6x22 radial slots",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    },
+    {
+      "from": "wheel flanges",
+      "to": "adapter spiders",
+      "joint": "four existing M4 axes",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    },
+    {
+      "from": "adapter spiders",
+      "to": "D5065 dummies",
+      "joint": "D8 shaft + four existing M4 axes",
+      "nominal_gap_mm": "engaged",
+      "result": "PASS"
+    },
+    {
+      "from": "D5065 dummies",
+      "to": "upper decks",
+      "joint": "PCD30 face + exact Z60 seat",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    },
+    {
+      "from": "upper decks",
+      "to": "79 mm standoffs",
+      "joint": "through-M4 + exact Z52 underside seat",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    },
+    {
+      "from": "lower decks",
+      "to": "79 mm standoffs",
+      "joint": "through-M4 + exact Z-27 top seat",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    },
+    {
+      "from": "upper decks",
+      "to": "outer cheeks",
+      "joint": "two M4 per flange + face contact",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    },
+    {
+      "from": "lower decks",
+      "to": "outer cheeks",
+      "joint": "two M4 per flange + face contact",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    },
+    {
+      "from": "outer cheeks",
+      "to": "outboard hinge bolts",
+      "joint": "coaxial existing cheek pivot axes Y+/-249",
+      "nominal_gap_mm": "engaged",
+      "result": "PASS"
+    },
+    {
+      "from": "outboard hinge bolts",
+      "to": "dual fixed cassettes",
+      "joint": "D4.6 through-bolt engagement",
+      "nominal_gap_mm": "engaged",
+      "result": "PASS"
+    },
+    {
+      "from": "dual fixed cassettes",
+      "to": "P2-93 arch",
+      "joint": "existing X258 Y+/-202 Z80/114 axes",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    },
+    {
+      "from": "G14 anti-backlash nut",
+      "to": "moving nut arm",
+      "joint": "trunnion at [0,-180,110]",
+      "nominal_gap_mm": "engaged",
+      "result": "PASS"
+    },
+    {
+      "from": "moving nut arm",
+      "to": "upper decks",
+      "joint": "four M4 + exact Z60 top seat",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    },
+    {
+      "from": "Tr8/KFL08 thrust stack",
+      "to": "actuator carrier",
+      "joint": "KFL flange exact seat at local Z-12",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    },
+    {
+      "from": "actuator carrier",
+      "to": "P2-93 cassette/arch",
+      "joint": "existing fixed-end carrier axes",
+      "nominal_gap_mm": "0.0",
+      "result": "PASS"
+    }
+  ]
+}

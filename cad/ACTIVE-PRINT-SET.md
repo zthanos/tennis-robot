@@ -145,6 +145,16 @@ worst case. Εκτύπωση: supports OFF, χωρίς auto-orient, 4 τοιχώ
 PETG 0,4/0,28. Εξαγωγή/έλεγχοι:
 `OPENSCAD_BIN=/snap/bin/openscad-nightly bash cad/tilt-p2108/export-p2108b-coupons.sh`.
 
+## P2-106d / P2-108e — τρέχον HOLD
+
+| STL / ομάδα | Κατάσταση |
+| --- | --- |
+| `shared-flywheel-p240/print-coupon-p240d/p240d_wheel_flange_coupon.stl` | **ΜΟΝΟ ΑΥΤΟ ΕΠΙΤΡΕΠΕΤΑΙ ΝΑ ΤΥΠΩΘΕΙ.** Ø40,4, radial slots Ø6,6/PCD58…62, όλα τα print gates PASS. Static fit, ποτέ περιστροφή. |
+| `tilt-p2108/stl-p2108e-hold/*.stl` | **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ.** 18 review meshes· collision/connectivity/ball-path PASS, αλλά κανένα φέρον print δεν έχει εγκριθεί. |
+
+Αναφορές: `docs/mechanism/p2-106d-wheel-flange-coupon-el.md` και
+`docs/mechanism/p2-108e-corrected-bench-el.md`.
+
 ## P2-96b — ενεργό print set αψίδας, όχι RELEASED
 
 Μοναδική πηγή εκτύπωσης: `arch-tilt-p293/print-arch/`.

@@ -30,3 +30,11 @@ OPENSCAD_BIN=/snap/bin/openscad-nightly bash cad/shared-flywheel-p240/export-p24
   pinch axes.
 
 Είναι αυστηρά gauges. Δεν επιτρέπεται περιστροφή τους με τον τροχό.
+
+## P2-106d — διορθωμένο wheel-flange coupon
+
+Το `p240d-wheel-flange-coupon.scad` αντικαθιστά μόνο το αποτυχημένο coupon
+φλάντζας: socket Ø40,4 και 4× ακτινικές Ø6,6 για PCD58…62. Το
+`export-p240d-wheel-flange-coupon.sh` περνά όλα τα print gates και εξάγει
+ένα μόνο STL στο `print-coupon-p240d/`. **Μόνο αυτό το coupon επιτρέπεται να
+τυπωθεί**, static fit μόνο, με M6×22 μία-μία και ελεύθερη βαλβίδα.

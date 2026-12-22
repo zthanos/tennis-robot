@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "coupon_only_print_authorized": true,
+  "triangles": 1956,
+  "bbox_mm": [
+    82.0,
+    81.212,
+    17.8
+  ],
+  "volume_mm3": 26540.87,
+  "nonmanifold_edges": 0,
+  "design_datums": {
+    "hub_socket_d_mm": 40.4,
+    "bolt_slot_d_mm": 6.6,
+    "bolt_pcd_range_mm": [
+      58,
+      62
+    ],
+    "flange_thickness_mm": 5.0,
+    "bolt": "M6x22, replace one at a time",
+    "orientation": "adapter on rim face opposite valve; valve/service side remains free"
+  },
+  "checks": {
+    "one_watertight_body": true,
+    "fits_250x250_bed": true,
+    "positive_volume": true,
+    "nominal_flange_d_mm": true,
+    "height_includes_12p8_socket_mm": true
+  }
+}

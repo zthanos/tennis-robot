@@ -30,3 +30,16 @@ P2-106c-derived adapters και πλήρες FIT0186 / 20T-20T / GT2-160 / KFL08
 Tr8 stack. Το `export-p2108d-hold.sh` εξάγει στο `stl-p2108d-hold/` και
 τρέχει όλα τα μόνιμα gates. Όλα τα meshes είναι **HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ**.
 Η αναφορά είναι `docs/mechanism/p2-108d-real-wheel-bench-el.md`.
+
+## P2-108e — διορθωμένο bench και πλήρης σκηνή ρομπότ
+
+Το `p2108e-real-wheel-bench.scad` διορθώνει τον GT2-160 σε 80T/C60,
+μεταφέρει άρθρωση/cheeks έξω από τους A1, κλείνει όλες τις πραγματικές
+επαφές και αφήνει ανοικτό διάδρομο Ø66. Περιλαμβάνει V-οδηγά 345 mm και
+μετρημένα G14/KFL08/switch/AS5600 με magnet Ø4×2. Το
+`p2108e-full-robot-scene.scad` είναι η ενημερωμένη δεύτερη σκηνή.
+
+`export-p2108e-hold.sh` παράγει 18 review STL με inventory/bed gate:
+**HOLD — ΜΗΝ ΤΥΠΩΣΕΙΣ**. Το collision gate ελέγχει 1.617 ζεύγη/γωνίες και
+περνά −3°/0°/+20°, μαζί με τη σάρωση μπάλας. Αναφορά:
+`docs/mechanism/p2-108e-corrected-bench-el.md`.

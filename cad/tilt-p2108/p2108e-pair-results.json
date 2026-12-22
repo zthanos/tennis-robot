@@ -1,0 +1,401 @@
+{
+  "status": "PASS",
+  "baseline": "96 bodies / 44 known collision pairs; context-context pairs excluded",
+  "angles_deg": [
+    -3,
+    0,
+    20
+  ],
+  "body_groups": 34,
+  "pair_angle_checks": 1617,
+  "export_failures": [],
+  "unexpected_collisions": [],
+  "intended_engagements": [
+    {
+      "angle_deg": -3,
+      "a": "nut_arm",
+      "b": "tr8",
+      "intersection_mm3": 1061.837,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "nut_arm",
+      "b": "g14_nut",
+      "intersection_mm3": 1235.937,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "wheels",
+      "b": "ball_sweep",
+      "intersection_mm3": 5029.07,
+      "scope": "ball_path",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "cassette",
+      "b": "encoder_fixed",
+      "intersection_mm3": 25.897,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "cassette",
+      "b": "ctx_arch",
+      "intersection_mm3": 37410.592,
+      "scope": "new_vs_96_44",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "kfl08",
+      "b": "tr8",
+      "intersection_mm3": 200.236,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "pulley_tr8",
+      "b": "belt",
+      "intersection_mm3": 176.599,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "pulley_motor",
+      "b": "belt",
+      "intersection_mm3": 166.642,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "nut_arm",
+      "b": "tr8",
+      "intersection_mm3": 1084.249,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "nut_arm",
+      "b": "g14_nut",
+      "intersection_mm3": 1237.994,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "wheels",
+      "b": "ball_sweep",
+      "intersection_mm3": 5075.506,
+      "scope": "ball_path",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "cassette",
+      "b": "encoder_fixed",
+      "intersection_mm3": 25.897,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "cassette",
+      "b": "ctx_arch",
+      "intersection_mm3": 37410.592,
+      "scope": "new_vs_96_44",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "kfl08",
+      "b": "tr8",
+      "intersection_mm3": 200.236,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "pulley_tr8",
+      "b": "belt",
+      "intersection_mm3": 176.599,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "pulley_motor",
+      "b": "belt",
+      "intersection_mm3": 166.642,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "nut_arm",
+      "b": "tr8",
+      "intersection_mm3": 1572.406,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "nut_arm",
+      "b": "g14_nut",
+      "intersection_mm3": 1248.64,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "wheels",
+      "b": "ball_sweep",
+      "intersection_mm3": 5750.701,
+      "scope": "ball_path",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "cassette",
+      "b": "encoder_fixed",
+      "intersection_mm3": 25.897,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "cassette",
+      "b": "ctx_arch",
+      "intersection_mm3": 37410.592,
+      "scope": "new_vs_96_44",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "kfl08",
+      "b": "tr8",
+      "intersection_mm3": 200.236,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "pulley_tr8",
+      "b": "belt",
+      "intersection_mm3": 176.599,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "pulley_motor",
+      "b": "belt",
+      "intersection_mm3": 166.642,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    }
+  ],
+  "all_nonzero_intersections": [
+    {
+      "angle_deg": -3,
+      "a": "nut_arm",
+      "b": "tr8",
+      "intersection_mm3": 1061.837,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "nut_arm",
+      "b": "g14_nut",
+      "intersection_mm3": 1235.937,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "wheels",
+      "b": "ball_sweep",
+      "intersection_mm3": 5029.07,
+      "scope": "ball_path",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "cassette",
+      "b": "encoder_fixed",
+      "intersection_mm3": 25.897,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "cassette",
+      "b": "ctx_arch",
+      "intersection_mm3": 37410.592,
+      "scope": "new_vs_96_44",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "kfl08",
+      "b": "tr8",
+      "intersection_mm3": 200.236,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "pulley_tr8",
+      "b": "belt",
+      "intersection_mm3": 176.599,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": -3,
+      "a": "pulley_motor",
+      "b": "belt",
+      "intersection_mm3": 166.642,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "nut_arm",
+      "b": "tr8",
+      "intersection_mm3": 1084.249,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "nut_arm",
+      "b": "g14_nut",
+      "intersection_mm3": 1237.994,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "wheels",
+      "b": "ball_sweep",
+      "intersection_mm3": 5075.506,
+      "scope": "ball_path",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "cassette",
+      "b": "encoder_fixed",
+      "intersection_mm3": 25.897,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "cassette",
+      "b": "ctx_arch",
+      "intersection_mm3": 37410.592,
+      "scope": "new_vs_96_44",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "kfl08",
+      "b": "tr8",
+      "intersection_mm3": 200.236,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "pulley_tr8",
+      "b": "belt",
+      "intersection_mm3": 176.599,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 0,
+      "a": "pulley_motor",
+      "b": "belt",
+      "intersection_mm3": 166.642,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "nut_arm",
+      "b": "tr8",
+      "intersection_mm3": 1572.406,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "nut_arm",
+      "b": "g14_nut",
+      "intersection_mm3": 1248.64,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "wheels",
+      "b": "ball_sweep",
+      "intersection_mm3": 5750.701,
+      "scope": "ball_path",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "cassette",
+      "b": "encoder_fixed",
+      "intersection_mm3": 25.897,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "cassette",
+      "b": "ctx_arch",
+      "intersection_mm3": 37410.592,
+      "scope": "new_vs_96_44",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "kfl08",
+      "b": "tr8",
+      "intersection_mm3": 200.236,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "pulley_tr8",
+      "b": "belt",
+      "intersection_mm3": 176.599,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    },
+    {
+      "angle_deg": 20,
+      "a": "pulley_motor",
+      "b": "belt",
+      "intersection_mm3": 166.642,
+      "scope": "internal",
+      "classification": "intended_hardware_engagement"
+    }
+  ]
+}
