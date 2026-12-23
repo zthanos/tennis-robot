@@ -36,12 +36,22 @@ def intersection_cm3(a: trimesh.Trimesh, b: trimesh.Trimesh) -> float:
     if np.any(a.bounds[1] <= b.bounds[0]) or np.any(b.bounds[1] <= a.bounds[0]):
         return 0.0
     try:
-        result = trimesh.boolean.intersection([a, b], engine="manifold")
+        # OpenSCAD has already certified each exported STL as manifold.  Some
+        # exact coplanar mating faces make trimesh's signed-volume precheck
+        # pessimistic, so let manifold3d resolve them directly.
+        result = trimesh.boolean.intersection([a, b], engine="manifold", check_volume=False)
     except Exception as exc:
         raise RuntimeError(f"mesh Boolean failed: {exc}") from exc
     if result is None:
         return 0.0
     return exported_volume_cm3(result)
+
+
+def mesh_clearance_mm(a: trimesh.Trimesh, b: trimesh.Trimesh) -> float:
+    """Bidirectional vertex-to-triangle distance on exported meshes."""
+    _, da, _ = trimesh.proximity.closest_point_naive(b, a.vertices)
+    _, db, _ = trimesh.proximity.closest_point_naive(a, b.vertices)
+    return float(min(np.min(da), np.min(db)))
 
 
 def git_blob_hash(root: Path, ref: str, relative: str) -> str:
@@ -93,6 +103,7 @@ def collision_lookup(collisions: list[dict], left: str, right: str) -> list[dict
 def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
     body_rows = manifest["bodies"]
     names = [row["name"] for row in body_rows]
+    pair_names = [row["name"] for row in body_rows if row.get("pair_gate", True)]
     moving = {row["name"]: bool(row["moving"]) for row in body_rows}
     printed = [row["name"] for row in body_rows if row["kind"] == "printed"]
     source_match = {
@@ -118,7 +129,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
             key = (name, angle if moving[name] else 0)
             if key not in mesh_cache:
                 mesh_cache[key] = mesh_for(out, moving, name, angle)
-        for a, b in itertools.combinations(names, 2):
+        for a, b in itertools.combinations(pair_names, 2):
             if not (moving[a] or moving[b]) and angle != manifest["angles_deg"][0]:
                 continue
             ma = mesh_cache[(a, angle if moving[a] else 0)]
@@ -149,6 +160,17 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         })
 
     by_component = {row["body"]: row for row in components}
+    encoder_gap = mesh_clearance_mm(mesh_for(out, moving, "magnet", 0), mesh_for(out, moving, "as5600_board", 0))
+    head_recess = float(mesh_for(out, moving, "cheek_R", 0).bounds[1, 1] - mesh_for(out, moving, "shaft_R", 0).bounds[1, 1])
+    actuator_names = ("cradle", "kfl08", "fit0186", "tr8_rod", "pulleys_belt", "nut_arm", "nut_trunnion", "g14")
+    basket = mesh_for(out, moving, "basket", 0)
+    actuator_basket = []
+    for angle in manifest["angles_deg"]:
+        for name in actuator_names:
+            clearance = mesh_clearance_mm(mesh_for(out, moving, name, angle), basket)
+            actuator_basket.append({"angle_deg": angle, "body": name, "clearance_mm": round(clearance, 4)})
+    worst_basket = min(actuator_basket, key=lambda row: row["clearance_mm"])
+
     evidence = {
         "1": collision_lookup(collisions, "nut_arm", "tr8_rod") + collision_lookup(collisions, "nut_arm", "g14"),
         "2": {"components": by_component["nut_arm"], "trunnion_collisions": collision_lookup(collisions, "nut_arm", "nut_trunnion")},
@@ -158,7 +180,10 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         "6": {name: by_component[name] for name in ("lower_pocket_L", "lower_pocket_R")},
         "7": [row for row in supports if row["finding"] == 7 and not row["pass"]],
         "8": [row for row in supports if row["finding"] == 8 and not row["pass"]],
-        "10": sum((collision_lookup(collisions, a, b) for a, b in (("shaft_R", "magnet_cap"), ("shaft_R", "as5600_board"), ("magnet_cap", "cassette_R"), ("magnet_cap", "bearing_R"))), []),
+        "10": {
+            "collisions": sum((collision_lookup(collisions, a, b) for a, b in (("shaft_R", "magnet_cap"), ("shaft_R", "as5600_board"), ("magnet_cap", "cassette_R"), ("magnet_cap", "bearing_R"))), []),
+            "chip_magnet_clearance_mm": round(encoder_gap, 4),
+        },
     }
     finding_fail = {
         "1": bool(evidence["1"]),
@@ -169,8 +194,14 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         "6": any(not by_component[name]["pass"] for name in ("lower_pocket_L", "lower_pocket_R")),
         "7": bool(evidence["7"]),
         "8": bool(evidence["8"]),
-        "10": bool(evidence["10"]),
+        "10": bool(evidence["10"]["collisions"]) or not (0.5 <= encoder_gap <= 3.0),
     }
+    mechanism_status = "PASS" if (
+        not any(finding_fail[key] for key in ("1", "2", "3", "4", "5", "10"))
+        and not collisions
+        and head_recess >= 0.0
+        and worst_basket["clearance_mm"] >= 15.0
+    ) else "FAIL"
     result = {
         "gate": "P2-108f exported-mesh audit",
         "geometry_ref": source_ref,
@@ -184,6 +215,13 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         "fastener_support": supports,
         "review_findings_fail": finding_fail,
         "review_finding_evidence": evidence,
+        "mechanism": {
+            "status": mechanism_status,
+            "m8_head_recess_mm": round(head_recess, 4),
+            "chip_magnet_clearance_mm": round(encoder_gap, 4),
+            "actuator_basket_minimum": worst_basket,
+            "actuator_basket_sweep": actuator_basket,
+        },
     }
     return result
 
@@ -211,6 +249,7 @@ def main() -> int:
         "source_files_match_ref": result["source_files_match_ref"],
         "review_findings_fail": result["review_findings_fail"],
         "collision_rows": len(result["collisions"]),
+        "mechanism": {key: result["mechanism"][key] for key in ("status", "m8_head_recess_mm", "chip_magnet_clearance_mm", "actuator_basket_minimum")},
     }
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     expected = {"1", "2", "3", "4", "5", "6", "7", "8", "10"}

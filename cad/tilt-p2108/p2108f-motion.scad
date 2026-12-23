@@ -2,6 +2,7 @@
 // Geometry copied/adapted from the PARKED P2-93g study; this file never uses
 // that source or its exporter. Existing printed P2-93/P2-78 parts are unchanged.
 use <../arch-tilt-p293/p293d-arch-candidate.scad>
+use <../arch-tilt-p293/p293g-tilt-candidate.scad>
 use <p2108e-real-wheel-bench.scad>
 use <p2108d-real-wheel-bench.scad>
 
@@ -36,13 +37,15 @@ module p108f_knee_pocket(){
     offset(delta=.25)projection(cut=false)rotate([-90,0,0])p293d_knee();
 }
 module p108f_saddle_half(s=1){
-  translate([0,-s*.25,0])intersection(){
+  intersection(){
     difference(){
       translate([275.5,0,146])cube([77,36.5,52],center=true);
       p108f_knee_pocket();
       for(p=[[242,131],[242,164],[304,128],[280,166]])p108f_yhole([p[0],0,p[1]]);
     }
-    translate([275.5,s*50.25,146])cube([100,100,80],center=true);
+    // 1.0 mm assembly split prevents the fork spine from entering the
+    // opposite half while the four M4 axes provide the clamp preload.
+    translate([275.5,s*50.5,146])cube([100,100,80],center=true);
   }
 }
 
@@ -80,7 +83,10 @@ module p108f_cradle(){
     union(){
       hull(){
         translate([0,0,-21.6])cube([32,56,8],center=true);
-        for(c=[58,63])translate(p108f_dd(c)+[0,0,-24.1])cylinder(d=50,h=8,center=true);
+        // Raise only the basket-facing skin 3.5 mm; FIT0186 centre, slots and
+        // screw axes below remain unchanged.  This preserves the full 8 mm
+        // carrier thickness while clearing the P2-105a envelope at -3 deg.
+        for(c=[58,63])translate(p108f_dd(c)+[0,0,-20.6])cylinder(d=50,h=8,center=true);
       }
       for(v=[-18,18]){
         translate([26,v,7])cube([16,8,62],center=true);
@@ -94,6 +100,11 @@ module p108f_cradle(){
     for(a=[0:60:300])hull()for(c=[58,63])
       translate(p108f_dd(c)+[15.5*cos(a),15.5*sin(a),-24])cylinder(d=3.4,h=16,center=true);
     for(v=[-18,18])p108f_yhole([0,v,0],4.6,12);
+    // Exact purchased KFL08 envelope: coplanar seating is allowed, volume
+    // interference is not.
+    p108f_kfl08();
+    // Same rule for the shifted GT2 hardware envelope.
+    p108f_pulleys_belt();
   }
 }
 
@@ -118,65 +129,103 @@ module p108f_nut_arm(){
   difference(){
     union(){
       translate([-22,-202,60])cube([44,44,8]);
-      hull(){translate([-14,-194,68])cube([28,28,4]);translate([0,-180,94])sphere(d=24);}
-      for(y=[-200.8,-159.2]){
+      // Two continuous side rails join the deck plate to both trunnion ears.
+      // The central 28 mm channel remains open for Tr8/G14 at every angle.
+      for(y=[-204,-156])hull(){
+        translate([-14,y-2,66])cube([28,4,4]);
+        translate([0,y,101])rotate([90,0,0])cylinder(d=20,h=4,center=true);
+      }
+      for(y=[-204,-156]){
         translate([0,y,101])cube([24,4,18],center=true);
         translate([0,y,110])rotate([90,0,0])cylinder(d=20,h=4,center=true);
       }
     }
     for(x=[-13,13],y=[-193,-167])translate([x,y,59])cylinder(d=4.6,h=10);
-    for(y=[-200.8,-159.2])p108f_yhole([0,y,110],4.6,6);
-    // Open top/side envelope for the rotating Ø22 G14 flange.
-    translate([0,-180,111])cube([24,38,26],center=true);
+    for(y=[-204,-156])p108f_yhole([0,y,110],4.6,6);
+    // Real swept opening: Ø26 gives the Ø22 G14 flange 2 mm radial
+    // clearance, while the long slot clears Tr8 through the full stroke.
+    hull(){
+      translate([0,-180,82])rotate([90,0,0])cylinder(d=26,h=40,center=true);
+      translate([0,-180,126])rotate([90,0,0])cylinder(d=26,h=40,center=true);
+    }
   }
 }
 
 // Fixed pivot cassette: the Ø34 boss and 608ZZ sit inboard of each cheek.
-// This is the only viable side of the joint: the drive wheel starts at
-// |Y|=255.5, leaving too little room for bearing + encoder outboard.
+// Only the thin encoder stack uses the 11.5 mm outboard axial window; its
+// fixed twin-post bridge stops 1 mm before the drive-wheel half-space.
 module p108f_fixed_cassette(side=1){
   yc=side*227.5;
   difference(){
     union(){
-      // Integrated spacer reaches the installed knee face at |Y|=211.6;
-      // therefore the two existing M4 axes clamp real contacting faces.
-      for(z=[80,114])p108e_yboss([258,side*206.8,z],30,9.6);
-      hull(){p108e_yboss([258,side*202,80],30,10);p108e_yboss([320,side*228,105],28,10);}
-      hull(){p108e_yboss([258,side*202,114],30,10);p108e_yboss([320,side*228,105],28,10);}
-      hull(){p108e_yboss([320,side*228,105],28,10);p108e_yboss([P[0],yc,P[2]],34,9);}
+      difference(){
+        union(){
+          hull(){p108e_yboss([258,side*202,80],30,10);p108e_yboss([320,side*228,105],28,10);}
+          hull(){p108e_yboss([258,side*202,114],30,10);p108e_yboss([320,side*228,105],28,10);}
+          hull(){p108e_yboss([320,side*228,105],28,10);p108e_yboss([P[0],yc,P[2]],34,9);}
+        }
+        // Route around every existing printed P2-93 solid (the lower foot
+        // overlaps the knee envelope here too).  Pads below restore contact
+        // only at the two existing knee bolt stations: no new arch hole.
+        p293g_arch_assembly();
+        // On Y- the actuator saddle shares the knee.  A real 0.4 mm service
+        // envelope removes the former 3.50 cm3 overlap without moving it.
+        if(side<0)minkowski(){
+          union(){p108f_console_inboard();p108f_console_outboard();}
+          sphere(r=.4,$fn=8);
+        }
+      }
+      // Two outboard encoder-bridge lugs stay inboard of the cheek and
+      // outside its R40 swept pivot profile.
+      if(side>0)for(dz=[-12,12])hull(){
+        p108e_yboss([P[0]-17,227.5,P[2]+dz],12,10.2);
+        p108e_yboss([P[0]-45,227.5,P[2]+dz],12,10.2);
+      }
     }
-    for(z=[80,114])p108e_yboss([258,side*202,z],4.6,14);
+    for(z=[80,114])p108e_yboss([258,side*206.8,z],4.6,12);
     // 608ZZ press seat Ø22.2 x7.2 and M8 running/assembly axis.
     p108e_yboss([P[0],yc,P[2]],22.2,7.2);
     p108e_yboss([P[0],yc,P[2]],8.4,14);
-    if(side>0)for(dx=[-8,8],dz=[-8,8])p108e_yboss([P[0]+dx,side*214,P[2]+dz],3.2,16);
+    // Two M4 axes attach the fixed encoder bridge to this new cassette.
+    // They terminate before the moving cheek and add no arch/chassis hole.
+    if(side>0)for(dz=[-12,12])p108e_yboss([P[0]-45,227.5,P[2]+dz],4.2,12);
   }
 }
 
 module p108f_as5600_mount(){
   difference(){
     union(){
+      // PCB plate: world Y252.1..254.5 after installation.
       translate([-11.5,-11.5,0])cube([23,23,2.4]);
-      for(x=[-8,8],y=[-8,8])translate([x,y,2.4])cylinder(d=7,h=2.6);
+      // Twin R46 posts pass outside the cheek sweep.  Their inner faces
+      // meet the cassette lugs at world Y232.6; the outer bridge supports
+      // the board without entering the drive-wheel half-space Y>=255.5.
+      for(y=[-12,12])translate([-45,y,-19.5])cylinder(d=10,h=21.9);
+      hull(){
+        for(y=[-12,12])translate([-45,y,0])cylinder(d=10,h=2.4);
+        translate([0,0,0])cylinder(d=18,h=2.4);
+      }
     }
-    translate([0,0,-1])cylinder(d=15,h=7);
+    translate([0,0,-1])cylinder(d=15,h=5);
     for(x=[-8,8],y=[-8,8])translate([x,y,-1])cylinder(d=3.2,h=7);
+    for(y=[-12,12])translate([-45,y,-21])cylinder(d=4.2,h=25);
   }
 }
 module p108f_magnet_cap(){
   difference(){
-    cylinder(d=14,h=10);
-    translate([0,0,7.9])cylinder(d=4.2,h=2.2);
-    translate([0,0,-1])cylinder(d=8.2,h=7);
+    union(){cylinder(d=13,h=3);translate([0,0,3])cylinder(d=14,h=4);}
+    translate([0,0,5])cylinder(d=4.2,h=2.2);
   }
 }
 
 // Purchased/reference hardware envelopes.
 module p108f_608(){difference(){cylinder(d=22,h=7,center=true);cylinder(d=8.05,h=9,center=true);}}
 module p108f_m8_shaft(side=1){
-  // M8x45 shoulder stack: recessed head + cheek + 2.5 spacer + 608ZZ + collar.
-  color([.72,.74,.76])p108e_yboss([P[0],side*226.5,P[2]],8,45);
-  color([.55,.57,.60])p108e_yboss([P[0],side*246.0,P[2]],13,4);
+  // M8x16 shoulder stack.  The low 4 mm head is recessed 3 mm below the
+  // outer cheek face; the non-magnetic encoder cap keys into the remaining
+  // counterbore on Y+.
+  color([.72,.74,.76])p108e_yboss([P[0],side*229,P[2]],8,16);
+  color([.55,.57,.60])p108e_yboss([P[0],side*239,P[2]],13,4);
 }
 module p108f_kfl08(){
   color([.42,.45,.48])difference(){
@@ -194,10 +243,12 @@ module p108f_fit0186(){translate(p108f_dd(centres)+[0,0,-20])rotate([180,0,0])p1
 module p108f_tr8(){translate([0,0,-35])cylinder(d=8,h=200);}
 module p108f_g14(){p108e_tr8_nut_model();}
 module p108f_pulleys_belt(){
-  translate([0,0,-41])p108e_gt2_pulley(8);
-  translate(p108f_dd(centres)+[0,0,-41])p108e_gt2_pulley(6);
+  // Slide both pulleys and the belt 7.5 mm along their unchanged axes to
+  // clear the P2-105a basket; shaft centres and C=60 stay unchanged.
+  translate([0,0,-33.5])p108e_gt2_pulley(8);
+  translate(p108f_dd(centres)+[0,0,-33.5])p108e_gt2_pulley(6);
   // Hardware envelope: exact pitch-centre distance, conservative belt skin.
-  color([.1,.1,.1])translate([0,0,-36])linear_extrude(6,center=true)difference(){
+  color([.1,.1,.1])translate([0,0,-28.5])linear_extrude(6,center=true)difference(){
     hull()for(p=[[0,0],p108f_dd(centres)])translate(p)circle(r=7.4);
     hull()for(p=[[0,0],p108f_dd(centres)])translate(p)circle(r=5.4);
   }
@@ -208,9 +259,10 @@ module p108f_pivot_assembly(a=angle){
   color([.45,.47,.50])for(s=[-1,1])translate([P[0],s*227.5,P[2]])rotate([90,0,0])p108f_608();
   for(s=[-1,1])p108f_m8_shaft(s);
   // Board and magnet are on the +Y side but inward of the cheek/drive wheel.
-  color([.12,.58,.28])translate([P[0],211.0,P[2]])rotate([-90,0,0])p108f_as5600_mount();
-  translate([P[0],212.0,P[2]])rotate([-90,0,0])p108e_as5600_board();
-  p108f_moving(a)color([.76,.18,.62])translate([0,214.5,0])rotate([-90,0,0])p108f_magnet_cap();
+  color([.12,.58,.28])translate([P[0],252.1,P[2]])rotate([-90,0,0])p108f_as5600_mount();
+  translate([P[0],251.3,P[2]])rotate([90,0,0])p108e_as5600_board();
+  // Magnet face Y248.0, chip face Y249.5: measured nominal gap 1.5 mm.
+  p108f_moving(a)color([.76,.18,.62])translate([0,241,0])rotate([-90,0,0])p108f_magnet_cap();
 }
 
 module p108f_actuator(a=angle){

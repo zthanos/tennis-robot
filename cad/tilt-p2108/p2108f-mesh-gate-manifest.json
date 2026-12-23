@@ -7,6 +7,7 @@
   ],
   "bodies": [
     {"name": "arch", "kind": "existing_print", "moving": false},
+    {"name": "basket", "kind": "context", "moving": false, "pair_gate": false},
     {"name": "console_inboard", "kind": "printed", "moving": false},
     {"name": "console_outboard", "kind": "printed", "moving": false},
     {"name": "cassette_L", "kind": "printed", "moving": false},

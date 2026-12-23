@@ -66,9 +66,17 @@ module p108f_upper_plan_half(){
 
 module p108f_upper_deck_half(side=1){
   difference(){
-    linear_extrude(upper_h)p108f_upper_plan_half();
-    p108f_cassette_sweep_local();
-    p108f_cassette_service_relief();
+    union(){
+      difference(){
+        linear_extrude(upper_h)p108f_upper_plan_half();
+        p108f_cassette_sweep_local();
+        p108f_cassette_service_relief();
+      }
+      // The actuator-side deck gets four complete washer lands after the
+      // cassette relief, so none can be clipped by that service opening.
+      if(side<0)for(x=[-13,13],y=[167,193])
+        translate([x,y,0])cylinder(d=14,h=upper_h);
+    }
     // Two Y-axis screws clamp the deck edge directly to the cheek face.
     for(x=[100,115])translate([x,235,4])rotate([90,0,0])cylinder(d=4.6,h=20,center=true);
     // The negative-Y deck alone carries the moving G14 arm.
@@ -123,6 +131,9 @@ module p108f_cheek(side=1){
       }
     }
     translate([0,0,-1])cylinder(d=8.4,h=12); // M8 main pivot, clamped to cheek
+    // D13.2 x7 counterbore contains the M8 head plus keyed encoder spigot;
+    // nothing projects into the 5 mm axial A1 gap.
+    translate([0,0,-.1])cylinder(d=13.2,h=7.1);
     // Direct Y-axis cheek/deck joints; no inward flange enters the A1 or the
     // fixed cassette envelope.
     for(x=[100,115],z=[-2,56])translate([x,z,-1])cylinder(d=4.6,h=12);

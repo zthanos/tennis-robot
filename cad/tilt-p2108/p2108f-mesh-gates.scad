@@ -2,6 +2,7 @@
 use <p2108f-frame.scad>
 use <p2108f-motion.scad>
 use <p2108e-real-wheel-bench.scad>
+use <../arch-tilt-p293/p293d-arch-candidate.scad>
 use <../arch-tilt-p293/p293g-tilt-candidate.scad>
 
 body="";
@@ -16,15 +17,22 @@ module mg_annulus_y(side,x,z){
   mg_moving()translate([x,side*234,z])rotate([90,0,0])difference(){cylinder(r=5,h=1,center=true);cylinder(r=2.3,h=1.2,center=true);}
 }
 module mg_standoff_probe(side,x,z){mg_annulus_z([x,side*210],z);}
+module mg_basket(){
+  hull(){
+    translate([-120,0,(126+375)/2])cube([1,344,375-126],center=true);
+    translate([225,0,(99.5+250)/2])cube([1,250,250-99.5],center=true);
+  }
+}
 
 module mg_body(name,a=angle){
   if(name=="arch")p293g_arch_assembly();
+  else if(name=="basket")mg_basket();
   else if(name=="console_inboard")p108f_console_inboard();
   else if(name=="console_outboard")p108f_console_outboard();
   else if(name=="cassette_L")p108f_fixed_cassette(-1);
   else if(name=="cassette_R")p108f_fixed_cassette(1);
-  else if(name=="as5600_mount")translate([P[0],211,P[2]])rotate([-90,0,0])p108f_as5600_mount();
-  else if(name=="as5600_board")translate([P[0],212,P[2]])rotate([-90,0,0])p108e_as5600_board();
+  else if(name=="as5600_mount")translate([P[0],252.1,P[2]])rotate([-90,0,0])p108f_as5600_mount();
+  else if(name=="as5600_board")translate([P[0],251.3,P[2]])rotate([90,0,0])p108e_as5600_board();
   else if(name=="bearing_L")translate([P[0],-227.5,P[2]])rotate([90,0,0])p108f_608();
   else if(name=="bearing_R")translate([P[0],227.5,P[2]])rotate([90,0,0])p108f_608();
   else if(name=="cradle")p108f_screw_pose(a)p108f_cradle();
@@ -37,8 +45,8 @@ module mg_body(name,a=angle){
   else if(name=="g14")p108f_screw_pose(a,p108f_gp(a))p108f_g14();
   else if(name=="shaft_L")p108f_m8_shaft(-1);
   else if(name=="shaft_R")p108f_m8_shaft(1);
-  else if(name=="magnet_cap")mg_moving(a)translate([0,214.5,0])rotate([-90,0,0])p108f_magnet_cap();
-  else if(name=="magnet")mg_moving(a)translate([0,224.4,0])rotate([90,0,0])cylinder(d=4,h=2,center=true);
+  else if(name=="magnet_cap")mg_moving(a)translate([0,241,0])rotate([-90,0,0])p108f_magnet_cap();
+  else if(name=="magnet")mg_moving(a)translate([0,247,0])rotate([90,0,0])cylinder(d=4,h=2,center=true);
   else if(name=="upper_deck_L")mg_moving(a)translate([0,0,52])mirror([0,1,0])p108f_upper_deck_half(-1);
   else if(name=="upper_deck_R")mg_moving(a)translate([0,0,52])p108f_upper_deck_half(1);
   else if(name=="lower_pocket_L")mg_moving(a)translate([0,0,-14])mirror([0,1,0])p108f_lower_pocket_half();
@@ -52,8 +60,10 @@ module mg_body(name,a=angle){
   else if(name=="standoff_L_rear")mg_moving(a)translate([137,-210,10])p108f_frame_standoff();
   else if(name=="standoff_R_front")mg_moving(a)translate([-27,210,10])p108f_frame_standoff();
   else if(name=="standoff_R_rear")mg_moving(a)translate([137,210,10])p108f_frame_standoff();
-  else if(name=="wheel_L")mg_moving(a)p108f_static_wheel(-1);
-  else if(name=="wheel_R")mg_moving(a)p108f_static_wheel(1);
+  // A1 only.  Bearings, M10 stacks and spacers are separate purchased
+  // bodies in the assembly and must never be duplicated into this mesh.
+  else if(name=="wheel_L")mg_moving(a)translate([55,-129,0])cylinder(d=200,h=50,center=true);
+  else if(name=="wheel_R")mg_moving(a)translate([55,129,0])cylinder(d=200,h=50,center=true);
   else assert(false,str("unknown mesh-gate body: ",name));
 }
 
