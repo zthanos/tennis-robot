@@ -13,8 +13,8 @@ module q_decks(a=angle){p108f_moving(a)for(s=[-1,1]){
 module q_guides(a=angle){p108f_moving(a)for(s=[-1,1])p108f_guide(s);}
 module q_cheeks(a=angle){p108f_moving(a)for(s=[-1,1])translate([0,s*244,0])rotate([s*90,0,0])if(s>0)p108f_cheek(s);else mirror([0,1,0])p108f_cheek(s);}
 module q_bridge(a=angle){p108f_moving(a)translate([0,0,60])p108f_upper_bridge();}
-module q_standoffs(a=angle){p108f_moving(a)for(s=[-1,1],x=[-27,137])translate([x,s*210,10])p108f_frame_standoff();}
-module q_printed_frame(a=angle){q_decks(a);q_guides(a);q_cheeks(a);q_bridge(a);q_standoffs(a);}
+module q_standoffs(a=angle){}
+module q_printed_frame(a=angle){q_decks(a);q_guides(a);q_cheeks(a);q_bridge(a);}
 module q_wheels(a=angle){p108f_moving(a)for(s=[-1,1])p108f_static_wheel(s);}
 
 module q_ball_center(a=angle,d=66){

@@ -56,10 +56,6 @@ module mg_body(name,a=angle){
   else if(name=="cheek_L")mg_moving(a)translate([0,-244,0])rotate([-90,0,0])mirror([0,1,0])p108f_cheek(-1);
   else if(name=="cheek_R")mg_moving(a)translate([0,244,0])rotate([90,0,0])p108f_cheek(1);
   else if(name=="upper_bridge")mg_moving(a)translate([0,0,60])p108f_upper_bridge();
-  else if(name=="standoff_L_front")mg_moving(a)translate([-27,-210,10])p108f_frame_standoff();
-  else if(name=="standoff_L_rear")mg_moving(a)translate([137,-210,10])p108f_frame_standoff();
-  else if(name=="standoff_R_front")mg_moving(a)translate([-27,210,10])p108f_frame_standoff();
-  else if(name=="standoff_R_rear")mg_moving(a)translate([137,210,10])p108f_frame_standoff();
   // A1 only.  Bearings, M10 stacks and spacers are separate purchased
   // bodies in the assembly and must never be duplicated into this mesh.
   else if(name=="wheel_L")mg_moving(a)translate([55,-129,0])cylinder(d=200,h=50,center=true);
@@ -72,14 +68,14 @@ module mg_probe(name){
   else if(name=="nut_m13_193")mg_annulus_z([-13,-193],60);
   else if(name=="nut_p13_167")mg_annulus_z([13,-167],60);
   else if(name=="nut_p13_193")mg_annulus_z([13,-193],60);
-  else if(name=="cheek_L_100_low")mg_annulus_y(-1,100,-2);
-  else if(name=="cheek_L_115_low")mg_annulus_y(-1,115,-2);
-  else if(name=="cheek_R_100_low")mg_annulus_y(1,100,-2);
-  else if(name=="cheek_R_115_low")mg_annulus_y(1,115,-2);
-  else if(name=="standoff_L_front_upper")mg_standoff_probe(-1,-27,52);
-  else if(name=="standoff_L_front_lower")mg_standoff_probe(-1,-27,10);
-  else if(name=="standoff_R_front_upper")mg_standoff_probe(1,-27,52);
-  else if(name=="standoff_R_front_lower")mg_standoff_probe(1,-27,10);
+  else if(name=="cheek_L_90_low")mg_annulus_y(-1,90,-2);
+  else if(name=="cheek_L_110_low")mg_annulus_y(-1,110,-2);
+  else if(name=="cheek_R_90_low")mg_annulus_y(1,90,-2);
+  else if(name=="cheek_R_110_low")mg_annulus_y(1,110,-2);
+  else if(name=="cheek_L_20_upper")mg_annulus_y(-1,20,56);
+  else if(name=="cheek_L_145_upper")mg_annulus_y(-1,145,56);
+  else if(name=="cheek_R_20_upper")mg_annulus_y(1,20,56);
+  else if(name=="cheek_R_145_upper")mg_annulus_y(1,145,56);
   else assert(false,str("unknown mesh-gate probe: ",name));
 }
 

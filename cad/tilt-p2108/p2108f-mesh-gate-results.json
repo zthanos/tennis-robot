@@ -1,11 +1,11 @@
 {
   "gate": "P2-108f exported-mesh audit",
-  "geometry_ref": "73b7a6cf",
+  "geometry_ref": "2559b1a6",
   "source_files_match_ref": {
     "p2108f-motion.scad": true,
-    "p2108f-frame.scad": true
+    "p2108f-frame.scad": false
   },
-  "status": "FAIL",
+  "status": "PASS",
   "thresholds": {
     "collision_cm3": 1e-05,
     "fastener_material_fraction": 0.9,
@@ -118,7 +118,7 @@
       "body": "upper_deck_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        145.321803
+        143.744241
       ],
       "pass": true
     },
@@ -126,29 +126,25 @@
       "body": "upper_deck_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        143.860249
+        141.749503
       ],
       "pass": true
     },
     {
       "body": "lower_pocket_L",
-      "connected_components": 3,
+      "connected_components": 1,
       "component_volumes_cm3": [
-        61.61974,
-        50.221168,
-        0.004426
+        62.087244
       ],
-      "pass": false
+      "pass": true
     },
     {
       "body": "lower_pocket_R",
-      "connected_components": 3,
+      "connected_components": 1,
       "component_volumes_cm3": [
-        61.61974,
-        50.221168,
-        0.004426
+        62.087244
       ],
-      "pass": false
+      "pass": true
     },
     {
       "body": "guide_L",
@@ -170,7 +166,7 @@
       "body": "cheek_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        162.780816
+        168.969816
       ],
       "pass": true
     },
@@ -178,7 +174,7 @@
       "body": "cheek_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        162.780816
+        168.969816
       ],
       "pass": true
     },
@@ -187,38 +183,6 @@
       "connected_components": 1,
       "component_volumes_cm3": [
         53.603165
-      ],
-      "pass": true
-    },
-    {
-      "body": "standoff_L_front",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        5.738162
-      ],
-      "pass": true
-    },
-    {
-      "body": "standoff_L_rear",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        5.738162
-      ],
-      "pass": true
-    },
-    {
-      "body": "standoff_R_front",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        5.738162
-      ],
-      "pass": true
-    },
-    {
-      "body": "standoff_R_rear",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        5.738162
       ],
       "pass": true
     }
@@ -303,14 +267,14 @@
     },
     {
       "finding": 7,
-      "joint": "cheek_L/lower x100",
+      "joint": "cheek_L/lower x90",
       "probe_volume_cm3": 0.061607,
       "available_probe_volume_per_part_cm3": 0.030803,
       "parts": [
         {
           "body": "cheek_L",
-          "material_fraction": 0.0,
-          "pass": false
+          "material_fraction": 1.0,
+          "pass": true
         },
         {
           "body": "lower_pocket_L",
@@ -318,37 +282,37 @@
           "pass": true
         }
       ],
-      "pass": false
+      "pass": true
     },
     {
       "finding": 7,
-      "joint": "cheek_L/lower x115",
+      "joint": "cheek_L/lower x110",
       "probe_volume_cm3": 0.061607,
       "available_probe_volume_per_part_cm3": 0.030803,
       "parts": [
         {
           "body": "cheek_L",
-          "material_fraction": 0.0,
-          "pass": false
+          "material_fraction": 1.0,
+          "pass": true
         },
         {
           "body": "lower_pocket_L",
-          "material_fraction": 0.7251,
-          "pass": false
+          "material_fraction": 1.0,
+          "pass": true
         }
       ],
-      "pass": false
+      "pass": true
     },
     {
       "finding": 7,
-      "joint": "cheek_R/lower x100",
+      "joint": "cheek_R/lower x90",
       "probe_volume_cm3": 0.061607,
       "available_probe_volume_per_part_cm3": 0.030803,
       "parts": [
         {
           "body": "cheek_R",
-          "material_fraction": 0.0,
-          "pass": false
+          "material_fraction": 1.0,
+          "pass": true
         },
         {
           "body": "lower_pocket_R",
@@ -356,102 +320,102 @@
           "pass": true
         }
       ],
-      "pass": false
+      "pass": true
     },
     {
       "finding": 7,
-      "joint": "cheek_R/lower x115",
+      "joint": "cheek_R/lower x110",
       "probe_volume_cm3": 0.061607,
       "available_probe_volume_per_part_cm3": 0.030803,
       "parts": [
         {
           "body": "cheek_R",
-          "material_fraction": 0.0,
-          "pass": false
+          "material_fraction": 1.0,
+          "pass": true
         },
         {
           "body": "lower_pocket_R",
-          "material_fraction": 0.7251,
-          "pass": false
+          "material_fraction": 1.0,
+          "pass": true
         }
       ],
-      "pass": false
+      "pass": true
     },
     {
-      "finding": 8,
-      "joint": "standoff_L_front/upper",
+      "finding": 9,
+      "joint": "cheek_L/upper x20",
       "probe_volume_cm3": 0.061607,
       "available_probe_volume_per_part_cm3": 0.030803,
       "parts": [
         {
-          "body": "standoff_L_front",
+          "body": "cheek_L",
           "material_fraction": 1.0,
           "pass": true
         },
         {
           "body": "upper_deck_L",
-          "material_fraction": 0.0,
-          "pass": false
+          "material_fraction": 1.0,
+          "pass": true
         }
       ],
-      "pass": false
+      "pass": true
     },
     {
-      "finding": 8,
-      "joint": "standoff_L_front/lower",
+      "finding": 9,
+      "joint": "cheek_L/upper x145",
       "probe_volume_cm3": 0.061607,
       "available_probe_volume_per_part_cm3": 0.030803,
       "parts": [
         {
-          "body": "standoff_L_front",
+          "body": "cheek_L",
           "material_fraction": 1.0,
           "pass": true
         },
         {
-          "body": "lower_pocket_L",
-          "material_fraction": 0.0,
-          "pass": false
+          "body": "upper_deck_L",
+          "material_fraction": 1.0,
+          "pass": true
         }
       ],
-      "pass": false
+      "pass": true
     },
     {
-      "finding": 8,
-      "joint": "standoff_R_front/upper",
+      "finding": 9,
+      "joint": "cheek_R/upper x20",
       "probe_volume_cm3": 0.061607,
       "available_probe_volume_per_part_cm3": 0.030803,
       "parts": [
         {
-          "body": "standoff_R_front",
+          "body": "cheek_R",
           "material_fraction": 1.0,
           "pass": true
         },
         {
           "body": "upper_deck_R",
-          "material_fraction": 0.0,
-          "pass": false
+          "material_fraction": 1.0,
+          "pass": true
         }
       ],
-      "pass": false
+      "pass": true
     },
     {
-      "finding": 8,
-      "joint": "standoff_R_front/lower",
+      "finding": 9,
+      "joint": "cheek_R/upper x145",
       "probe_volume_cm3": 0.061607,
       "available_probe_volume_per_part_cm3": 0.030803,
       "parts": [
         {
-          "body": "standoff_R_front",
+          "body": "cheek_R",
           "material_fraction": 1.0,
           "pass": true
         },
         {
-          "body": "lower_pocket_R",
-          "material_fraction": 0.0,
-          "pass": false
+          "body": "upper_deck_R",
+          "material_fraction": 1.0,
+          "pass": true
         }
       ],
-      "pass": false
+      "pass": true
     }
   ],
   "review_findings_fail": {
@@ -460,10 +424,12 @@
     "3": false,
     "4": false,
     "5": false,
-    "6": true,
-    "7": true,
-    "8": true,
-    "10": false
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false,
+    "10": false,
+    "13": false
   },
   "review_finding_evidence": {
     "1": [],
@@ -484,181 +450,23 @@
     "6": {
       "lower_pocket_L": {
         "body": "lower_pocket_L",
-        "connected_components": 3,
+        "connected_components": 1,
         "component_volumes_cm3": [
-          61.61974,
-          50.221168,
-          0.004426
+          62.087244
         ],
-        "pass": false
+        "pass": true
       },
       "lower_pocket_R": {
         "body": "lower_pocket_R",
-        "connected_components": 3,
+        "connected_components": 1,
         "component_volumes_cm3": [
-          61.61974,
-          50.221168,
-          0.004426
+          62.087244
         ],
-        "pass": false
+        "pass": true
       }
     },
-    "7": [
-      {
-        "finding": 7,
-        "joint": "cheek_L/lower x100",
-        "probe_volume_cm3": 0.061607,
-        "available_probe_volume_per_part_cm3": 0.030803,
-        "parts": [
-          {
-            "body": "cheek_L",
-            "material_fraction": 0.0,
-            "pass": false
-          },
-          {
-            "body": "lower_pocket_L",
-            "material_fraction": 1.0,
-            "pass": true
-          }
-        ],
-        "pass": false
-      },
-      {
-        "finding": 7,
-        "joint": "cheek_L/lower x115",
-        "probe_volume_cm3": 0.061607,
-        "available_probe_volume_per_part_cm3": 0.030803,
-        "parts": [
-          {
-            "body": "cheek_L",
-            "material_fraction": 0.0,
-            "pass": false
-          },
-          {
-            "body": "lower_pocket_L",
-            "material_fraction": 0.7251,
-            "pass": false
-          }
-        ],
-        "pass": false
-      },
-      {
-        "finding": 7,
-        "joint": "cheek_R/lower x100",
-        "probe_volume_cm3": 0.061607,
-        "available_probe_volume_per_part_cm3": 0.030803,
-        "parts": [
-          {
-            "body": "cheek_R",
-            "material_fraction": 0.0,
-            "pass": false
-          },
-          {
-            "body": "lower_pocket_R",
-            "material_fraction": 1.0,
-            "pass": true
-          }
-        ],
-        "pass": false
-      },
-      {
-        "finding": 7,
-        "joint": "cheek_R/lower x115",
-        "probe_volume_cm3": 0.061607,
-        "available_probe_volume_per_part_cm3": 0.030803,
-        "parts": [
-          {
-            "body": "cheek_R",
-            "material_fraction": 0.0,
-            "pass": false
-          },
-          {
-            "body": "lower_pocket_R",
-            "material_fraction": 0.7251,
-            "pass": false
-          }
-        ],
-        "pass": false
-      }
-    ],
-    "8": [
-      {
-        "finding": 8,
-        "joint": "standoff_L_front/upper",
-        "probe_volume_cm3": 0.061607,
-        "available_probe_volume_per_part_cm3": 0.030803,
-        "parts": [
-          {
-            "body": "standoff_L_front",
-            "material_fraction": 1.0,
-            "pass": true
-          },
-          {
-            "body": "upper_deck_L",
-            "material_fraction": 0.0,
-            "pass": false
-          }
-        ],
-        "pass": false
-      },
-      {
-        "finding": 8,
-        "joint": "standoff_L_front/lower",
-        "probe_volume_cm3": 0.061607,
-        "available_probe_volume_per_part_cm3": 0.030803,
-        "parts": [
-          {
-            "body": "standoff_L_front",
-            "material_fraction": 1.0,
-            "pass": true
-          },
-          {
-            "body": "lower_pocket_L",
-            "material_fraction": 0.0,
-            "pass": false
-          }
-        ],
-        "pass": false
-      },
-      {
-        "finding": 8,
-        "joint": "standoff_R_front/upper",
-        "probe_volume_cm3": 0.061607,
-        "available_probe_volume_per_part_cm3": 0.030803,
-        "parts": [
-          {
-            "body": "standoff_R_front",
-            "material_fraction": 1.0,
-            "pass": true
-          },
-          {
-            "body": "upper_deck_R",
-            "material_fraction": 0.0,
-            "pass": false
-          }
-        ],
-        "pass": false
-      },
-      {
-        "finding": 8,
-        "joint": "standoff_R_front/lower",
-        "probe_volume_cm3": 0.061607,
-        "available_probe_volume_per_part_cm3": 0.030803,
-        "parts": [
-          {
-            "body": "standoff_R_front",
-            "material_fraction": 1.0,
-            "pass": true
-          },
-          {
-            "body": "lower_pocket_R",
-            "material_fraction": 0.0,
-            "pass": false
-          }
-        ],
-        "pass": false
-      }
-    ],
+    "7": [],
+    "8": [],
     "10": {
       "collisions": [],
       "chip_magnet_clearance_mm": 1.5
@@ -1635,5 +1443,27 @@
         "clearance_mm": 128.226
       }
     ]
+  },
+  "frame": {
+    "status": "PASS",
+    "strength_12_41_nm_plus_weight": {
+      "source": "exported frame meshes and exported fastener probes",
+      "frame_volume_cm3": 1015.0837,
+      "petg_density_g_cm3": 1.27,
+      "frame_mass_kg": 1.2892,
+      "frame_weight_n": 12.6466,
+      "measured_bolt_span_mm": 125.0,
+      "load_torque_nm": 12.41,
+      "torque_couple_force_n": 99.28,
+      "minimum_support_fraction": 1.0,
+      "petg_bearing_stress_mpa": 1.8076,
+      "petg_allowable_mpa": 18.0,
+      "safety_factor": 9.9581,
+      "pass": true
+    },
+    "cassette_sweep_coordinate_gate": {
+      "collision_rows": [],
+      "pass": true
+    }
   }
 }

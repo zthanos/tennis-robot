@@ -32,16 +32,20 @@ module f_beam2d(a,b,w=14){hull(){translate(a)circle(d=w);translate(b)circle(d=w)
 
 // Fixed-cassette volume expressed in moving coordinates at every operating
 // degree. A real 0.4 mm radial manufacturing clearance is part of the cut.
-module p108f_cassette_sweep_local(){
-  minkowski(){
-    hull()for(a=[-3,20])rotate([0,a,0])translate([-387,0,-51.837363636])p108f_fixed_cassette(1);
+module p108f_cassette_sweep_local(part_z=0){
+  // Inverse of p108f_moving(a), then shifted into the part module's own Z.
+  // The convex hull of both end poses is a conservative envelope for the
+  // monotonic 23-degree rotation; both fixed cassettes are included.
+  translate([0,0,-part_z])minkowski(){
+    hull()for(a=[-3,20],s=[-1,1])
+      rotate([0,a,0])translate([-387,0,-51.837363636])p108f_fixed_cassette(s);
     sphere(r=.4,$fn=8);
   }
 }
-module p108f_cassette_service_relief(){
+module p108f_cassette_service_relief(part_z=0){
   // Conservative rear/outboard service window also clears the AS5600 board
   // and screw heads; it lies behind the A1 load pad and guide attachments.
-  translate([-50,205,-30])cube([80,30,110]);
+  translate([-50,205,-30-part_z])cube([80,30,110]);
 }
 
 module p108f_upper_plan_half(){
@@ -55,11 +59,11 @@ module p108f_upper_plan_half(){
       for(p=[[-10,55],[155,55],[-10,214],[155,214]])f_beam2d([wheel_x,wheel_y],p,14);
       translate([wheel_x,wheel_y])circle(d=64);
       // Bridge/guide lands and the two deck-to-deck/cheek joint families.
-      for(p=[[110,50],[155,50],[105,52],[130,52],[-27,210],[137,210]])
+      for(p=[[110,50],[155,50],[105,52],[130,52],[137,210]])
         translate(p)circle(d=18);
     }
     translate([wheel_x,wheel_y])circle(d=12);
-    for(p=[[110,50],[155,50],[105,52],[130,52],[-27,210],[137,210]])
+    for(p=[[110,50],[155,50],[105,52],[130,52],[137,210]])
       translate(p)circle(d=4.6);
   }
 }
@@ -69,16 +73,18 @@ module p108f_upper_deck_half(side=1){
     union(){
       difference(){
         linear_extrude(upper_h)p108f_upper_plan_half();
-        p108f_cassette_sweep_local();
-        p108f_cassette_service_relief();
+        p108f_cassette_sweep_local(upper_z);
       }
       // The actuator-side deck gets four complete washer lands after the
       // cassette relief, so none can be clipped by that service opening.
       if(side<0)for(x=[-13,13],y=[167,193])
         translate([x,y,0])cylinder(d=14,h=upper_h);
+      // D14 transverse bosses give the M4 washer a complete annulus despite
+      // the nominal 8 mm deck thickness; their faces stop at cheek Y=234.
+      for(x=[20,145])translate([x,230,4])rotate([90,0,0])cylinder(d=14,h=8,center=true);
     }
     // Two Y-axis screws clamp the deck edge directly to the cheek face.
-    for(x=[100,115])translate([x,235,4])rotate([90,0,0])cylinder(d=4.6,h=20,center=true);
+    for(x=[20,145])translate([x,235,4])rotate([90,0,0])cylinder(d=4.6,h=20,center=true);
     // The negative-Y deck alone carries the moving G14 arm.
     if(side<0)for(x=[-13,13],y=[167,193])translate([x,y,-1])cylinder(d=4.6,h=upper_h+2);
   }
@@ -92,7 +98,7 @@ module p108f_arc_plan_half(){
     }
     // Cut behind the straight guide. Nothing remains below the wheel or in
     // the funnel. Rear tangent is retained as one continuous pocket member.
-    polygon([[-67,66],[140,66],[195,105],[195,234],[-67,234]]);
+    polygon([[75,66],[140,66],[195,105],[195,234],[75,234]]);
   }
 }
 
@@ -100,14 +106,13 @@ module p108f_lower_pocket_half(){
   difference(){
     union(){
       linear_extrude(lower_h)p108f_arc_plan_half();
-      for(p=[[-27,210],[137,210],[155,84],[162,90]])
+      for(p=[[155,84],[162,90]])
         linear_extrude(lower_h)translate(p)circle(d=12);
     }
-    for(p=[[-27,210],[137,210],[155,84],[162,90]])
+    for(p=[[155,84],[162,90]])
       translate([p[0],p[1],-1])cylinder(d=4.6,h=lower_h+2);
-    p108f_cassette_sweep_local();
-    p108f_cassette_service_relief();
-    for(x=[100,115])translate([x,235,12])rotate([90,0,0])cylinder(d=4.6,h=20,center=true);
+    p108f_cassette_sweep_local(lower_z);
+    for(x=[90,110])translate([x,235,12])rotate([90,0,0])cylinder(d=4.6,h=20,center=true);
   }
 }
 
@@ -125,9 +130,13 @@ module p108f_cheek(side=1){
   // 15 mm ground plane; direct Y-axis screws clamp its face to both decks.
   difference(){
     union(){
-      linear_extrude(10)difference(){
-        polygon([[-25,-30],[-25,105],[0,118],[170,58],[170,-27]]);
-        polygon([[12,-18],[18,26],[142,44],[150,-10],[90,-20]]);
+      linear_extrude(10)union(){
+        difference(){
+          polygon([[-25,-30],[-25,105],[0,118],[170,58],[170,-27]]);
+          polygon([[12,-18],[18,26],[142,44],[150,-10],[90,-20]]);
+        }
+        // Full M4 washer lands and load ribs for the two lower joints.
+        for(x=[90,110])hull(){translate([x,-2])circle(d=14);translate([x,-24])circle(d=14);}
       }
     }
     translate([0,0,-1])cylinder(d=8.4,h=12); // M8 main pivot, clamped to cheek
@@ -136,7 +145,8 @@ module p108f_cheek(side=1){
     translate([0,0,-.1])cylinder(d=13.2,h=7.1);
     // Direct Y-axis cheek/deck joints; no inward flange enters the A1 or the
     // fixed cassette envelope.
-    for(x=[100,115],z=[-2,56])translate([x,z,-1])cylinder(d=4.6,h=12);
+    for(x=[90,110])translate([x,-2,-1])cylinder(d=4.6,h=12);
+    for(x=[20,145])translate([x,56,-1])cylinder(d=4.6,h=12);
   }
 }
 
@@ -185,7 +195,6 @@ module p108f_frame(a=angle,e=explode){
       color([.08,.38,.72])translate([0,s*244,0])rotate([s*90,0,0])
         if(s>0)p108f_cheek(s);else mirror([0,1,0])p108f_cheek(s);
       translate([0,0,e*30])p108f_static_wheel(s);
-      for(x=[-27,137])color([.22,.55,.82])translate([x,s*210,10])p108f_frame_standoff();
     }
     color([.80,.55,.12])translate([0,0,60])p108f_upper_bridge();
   }

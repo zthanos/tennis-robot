@@ -75,7 +75,7 @@ def export_meshes(root: Path, out: Path, manifest: dict, openscad: str, jobs: in
     selector = root / "cad/tilt-p2108/p2108f-mesh-gates.scad"
     tasks: list[tuple[str, Path, Path, str, int]] = []
     for row in manifest["bodies"]:
-        angles = manifest["angles_deg"] if row["moving"] else [0]
+        angles = manifest["angles_deg"] if row["moving"] and not row.get("rigid_frame") else [0]
         for angle in angles:
             target = out / "bodies" / f"{row['name']}__{angle}.stl"
             tasks.append((openscad, selector, target, f'body="{row["name"]}"', angle))
@@ -88,6 +88,18 @@ def export_meshes(root: Path, out: Path, manifest: dict, openscad: str, jobs: in
             future.result()
             if index % 100 == 0:
                 print(f"exported {index}/{len(tasks)} meshes", file=sys.stderr)
+    pivot = np.array([387.0, 0.0, 51.837363636])
+    for row in manifest["bodies"]:
+        if not row.get("rigid_frame"):
+            continue
+        base = load_mesh(out / "bodies" / f"{row['name']}__0.stl")
+        for angle in manifest["angles_deg"]:
+            if angle == 0:
+                continue
+            posed = base.copy()
+            transform = trimesh.transformations.rotation_matrix(np.radians(-angle), [0, 1, 0], point=pivot)
+            posed.apply_transform(transform)
+            posed.export(out / "bodies" / f"{row['name']}__{angle}.stl")
 
 
 def mesh_for(out: Path, moving: dict[str, bool], name: str, angle: int) -> trimesh.Trimesh:
@@ -194,6 +206,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         "6": any(not by_component[name]["pass"] for name in ("lower_pocket_L", "lower_pocket_R")),
         "7": bool(evidence["7"]),
         "8": bool(evidence["8"]),
+        "9": any(not row["pass"] for row in supports if row["finding"] == 9),
         "10": bool(evidence["10"]["collisions"]) or not (0.5 <= encoder_gap <= 3.0),
     }
     mechanism_status = "PASS" if (
@@ -201,6 +214,41 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         and not collisions
         and head_recess >= 0.0
         and worst_basket["clearance_mm"] >= 15.0
+    ) else "FAIL"
+    frame_names = ("upper_deck_L", "upper_deck_R", "lower_pocket_L", "lower_pocket_R", "guide_L", "guide_R", "cheek_L", "cheek_R", "upper_bridge")
+    frame_volume_cm3 = sum(exported_volume_cm3(mesh_for(out, moving, name, 0)) for name in frame_names)
+    frame_mass_kg = frame_volume_cm3 * 1.27 / 1000.0
+    frame_weight_n = frame_mass_kg * 9.81
+    right_probes = [row for row in manifest["support_checks"] if row["finding"] in (7, 9) and "cheek_R" in row["joint"]]
+    probe_x = [float(load_mesh(out / "probes" / f"{row['probe']}.stl").centroid[0]) for row in right_probes]
+    bolt_span_mm = max(probe_x) - min(probe_x)
+    torque_force_n = 12410.0 / bolt_span_mm
+    support_fraction = min(part["material_fraction"] for row in supports if row["finding"] in (7, 9) for part in row["parts"])
+    annulus_area_mm2 = np.pi * (5.0**2 - 2.3**2) * support_fraction
+    bearing_stress_mpa = (torque_force_n + frame_weight_n) / annulus_area_mm2
+    strength_sf = 18.0 / bearing_stress_mpa
+    strength = {
+        "source": "exported frame meshes and exported fastener probes",
+        "frame_volume_cm3": round(frame_volume_cm3, 4),
+        "petg_density_g_cm3": 1.27,
+        "frame_mass_kg": round(frame_mass_kg, 4),
+        "frame_weight_n": round(frame_weight_n, 4),
+        "measured_bolt_span_mm": round(bolt_span_mm, 4),
+        "load_torque_nm": 12.41,
+        "torque_couple_force_n": round(torque_force_n, 4),
+        "minimum_support_fraction": round(support_fraction, 4),
+        "petg_bearing_stress_mpa": round(bearing_stress_mpa, 4),
+        "petg_allowable_mpa": 18.0,
+        "safety_factor": round(strength_sf, 4),
+        "pass": strength_sf >= 1.5,
+    }
+    cassette_frame_rows = [row for row in collisions if (row["a"].startswith("cassette_") and row["b"] in frame_names) or (row["b"].startswith("cassette_") and row["a"] in frame_names)]
+    finding_fail["13"] = bool(cassette_frame_rows)
+    frame_status = "PASS" if (
+        not collisions
+        and all(row["pass"] for row in components)
+        and all(row["pass"] for row in supports)
+        and strength["pass"]
     ) else "FAIL"
     result = {
         "gate": "P2-108f exported-mesh audit",
@@ -222,7 +270,13 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
             "actuator_basket_minimum": worst_basket,
             "actuator_basket_sweep": actuator_basket,
         },
+        "frame": {
+            "status": frame_status,
+            "strength_12_41_nm_plus_weight": strength,
+            "cassette_sweep_coordinate_gate": {"collision_rows": cassette_frame_rows, "pass": not cassette_frame_rows},
+        },
     }
+    result["status"] = "PASS" if mechanism_status == "PASS" and frame_status == "PASS" else "FAIL"
     return result
 
 
@@ -250,6 +304,7 @@ def main() -> int:
         "review_findings_fail": result["review_findings_fail"],
         "collision_rows": len(result["collisions"]),
         "mechanism": {key: result["mechanism"][key] for key in ("status", "m8_head_recess_mm", "chip_magnet_clearance_mm", "actuator_basket_minimum")},
+        "frame": result["frame"],
     }
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     expected = {"1", "2", "3", "4", "5", "6", "7", "8", "10"}
