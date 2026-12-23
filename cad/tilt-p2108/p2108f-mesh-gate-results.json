@@ -1,9 +1,9 @@
 {
   "gate": "P2-108f exported-mesh audit",
-  "geometry_ref": "9decc73a",
+  "geometry_ref": "73b7a6cf",
   "source_files_match_ref": {
-    "p2108f-motion.scad": false,
-    "p2108f-frame.scad": false
+    "p2108f-motion.scad": true,
+    "p2108f-frame.scad": true
   },
   "status": "FAIL",
   "thresholds": {
