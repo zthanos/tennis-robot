@@ -133,6 +133,17 @@
       "pass": true
     },
     {
+      "name": "upper_deck_L_to_cassette_L",
+      "minimum_mm": 0.9,
+      "worst": {
+        "angle_deg": 21,
+        "a": "upper_deck_L",
+        "b": "cassette_L",
+        "clearance_mm": 0.9242
+      },
+      "pass": true
+    },
+    {
       "name": "belt_to_motor_screws",
       "minimum_mm": 2.0,
       "worst": {
@@ -431,7 +442,7 @@
       "body": "cassette_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        76.747597
+        76.675413
       ],
       "pass": true
     },
@@ -439,7 +450,7 @@
       "body": "cassette_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        82.435186
+        82.378734
       ],
       "pass": true
     },
@@ -487,7 +498,7 @@
       "body": "upper_deck_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        141.493776
+        140.513137
       ],
       "pass": true
     },
@@ -1532,17 +1543,17 @@
     "status": "PASS",
     "strength_12_41_nm_plus_weight": {
       "source": "exported frame meshes and exported fastener probes",
-      "frame_volume_cm3": 1018.4961,
+      "frame_volume_cm3": 1017.5154,
       "petg_density_g_cm3": 1.27,
-      "frame_mass_kg": 1.2935,
-      "frame_weight_n": 12.6891,
+      "frame_mass_kg": 1.2922,
+      "frame_weight_n": 12.6769,
       "measured_bolt_span_mm": 125.0,
       "load_torque_nm": 12.41,
       "torque_couple_force_n": 99.28,
       "minimum_support_fraction": 0.935,
-      "petg_bearing_stress_mpa": 1.934,
+      "petg_bearing_stress_mpa": 1.9338,
       "petg_allowable_mpa": 18.0,
-      "safety_factor": 9.3073,
+      "safety_factor": 9.3083,
       "pass": true
     },
     "cassette_sweep_coordinate_gate": {

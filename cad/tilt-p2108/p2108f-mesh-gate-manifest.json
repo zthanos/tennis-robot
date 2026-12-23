@@ -20,6 +20,8 @@
     {"name": "cradle", "kind": "printed", "moving": true},
     {"name": "kfl08", "kind": "purchased", "moving": true},
     {"name": "fit0186", "kind": "purchased", "moving": true},
+    {"name": "cassette_bolt_80", "kind": "purchased", "moving": false},
+    {"name": "cassette_bolt_114", "kind": "purchased", "moving": false},
     {"name": "motor_screws", "kind": "purchased", "moving": true},
     {"name": "kfl_screw_plus", "kind": "purchased", "moving": true},
     {"name": "kfl_screw_minus", "kind": "purchased", "moving": true},
@@ -82,6 +84,7 @@
     {"name": "low_switch_fixings_to_a1_and_deck", "min_mm": 1.0, "pairs": [["low_switch_screw", "wheel_L"], ["low_switch_pin", "wheel_L"], ["low_switch_screw", "upper_deck_L"], ["low_switch_pin", "upper_deck_L"]]},
     {"name": "low_switch_fixings_to_cheek", "min_mm": 1.0, "pairs": [["low_switch_screw", "cheek_L"], ["low_switch_pin", "cheek_L"]]},
     {"name": "belt_to_kfl_screws", "min_mm": 2.0, "pairs": [["pulleys_belt", "kfl_screw_plus"], ["pulleys_belt", "kfl_screw_minus"]]},
+    {"name": "upper_deck_L_to_cassette_L", "min_mm": 0.9, "pairs": [["upper_deck_L", "cassette_L"]]},
     {"name": "belt_to_motor_screws", "min_mm": 2.0, "pairs": [["pulleys_belt", "motor_screws"]]},
     {"name": "motor_to_consoles", "min_mm": 5.0, "pairs": [["fit0186", "console_inboard"], ["fit0186", "console_outboard"]]},
     {"name": "belt_to_cradle", "min_mm": 2.0, "pairs": [["pulleys_belt", "cradle"]]}

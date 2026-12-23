@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """P2-108f Y- print STLs: rigid print poses of the exact meshes the gate passed.
 
-Usage: export-p2108f-L-print.py GATE_OUT_DIR
+Usage: export-p2108f-L-print.py GATE_OUT_DIR [PART ...]   (default: all parts)
 Exporting from the gate meshes (not a second OpenSCAD render) guarantees that
 the printed geometry and hand are the ones that were collision-checked.
 """
@@ -44,7 +44,7 @@ def main():
     out = Path(__file__).resolve().parent / "print-p2108f-L"
     out.mkdir(exist_ok=True)
     bad = 0
-    for name in POSE:
+    for name in sys.argv[2:] or POSE:
         gate = clean(trimesh.load_mesh(src / f"{name}__0.stl"))
         rot = np.array(POSE[name])
         assert np.linalg.det(rot) > 0.999, name

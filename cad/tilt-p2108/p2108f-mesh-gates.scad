@@ -53,6 +53,8 @@ module mg_body(name,a=angle){
   else if(name=="cheek_deck_screw_20")mg_moving(a)p108f_cheek_deck_screw(20);
   else if(name=="cheek_deck_screw_145")mg_moving(a)p108f_cheek_deck_screw(145);
   else if(name=="fit0186")p108f_screw_pose(a)p108f_fit0186();
+  else if(name=="cassette_bolt_80")p108f_cassette_bolt(80);
+  else if(name=="cassette_bolt_114")p108f_cassette_bolt(114);
   else if(name=="motor_screws")p108f_screw_pose(a)p108f_motor_screws();
   else if(name=="tr8_rod")p108f_screw_pose(a)p108f_tr8();
   else if(name=="pulleys_belt")p108f_screw_pose(a)p108f_pulleys_belt();

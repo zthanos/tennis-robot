@@ -350,14 +350,17 @@ module p108f_fixed_cassette(side=1,stage2_features=true){
       for(t=[[.25,0,0],[-.25,0,0],[0,0,.25],[0,0,-.25],
              [0,-.2,0],[0,-.6,0],[0,-1.5,0],[0,-3,0],[0,-5,0],[0,-7,0],[0,-9,0]])
         translate(t)p293g_arch_assembly();
+      // Same for the consoles, installed first: the cassette slides in from
+      // inboard, so nothing may hang outboard of them.
+      for(d=[.2,.6,1.5,3,6,10,20,35])translate([0,-d,0]){p108f_console_inboard();p108f_console_outboard();}
     }
     // 608ZZ press seat Ø22.2 x7.2 and M8 running/assembly axis.
     p108e_yboss([P[0],yc,P[2]],22.2,7.2);
     p108e_yboss([P[0],yc,P[2]],8.4,14);
-    // The low head and Ø13 spacer stop on the 608 inner ring; these two
-    // service bores prevent either from bearing on the printed cassette.
-    p108e_yboss([P[0],side*222.25,P[2]],13.7,3.5);
-    p108e_yboss([P[0],side*232.75,P[2]],13.4,3.5);
+    // The low head (ISO 7380 M8, up to Ø14.0) and Ø13 spacer stop on the 608
+    // inner ring; neither may bear on the printed cassette.
+    p108e_yboss([P[0],side*222.25,P[2]],15.0,3.5);
+    p108e_yboss([P[0],side*232.75,P[2]],14.5,3.5);
     // Repeat the curved slot in the final cassette difference so the legacy
     // cassette union cannot refill it.  H80 clears the complete Y thickness.
     p108f_fixed_pivot_pose(0)translate([0,side*228,0])
@@ -399,6 +402,24 @@ module p108f_magnet_cap(){
     translate([0,0,-6])cylinder(d=4.3,h=11.2);
     translate([0,0,2.2])cylinder(d=8.3,h=3.4,center=true,$fn=6);
     translate([0,0,5])cylinder(d=4.2,h=2.2);
+  }
+}
+
+// Temporary PETG sleeves for the Ø8.2 bores of the printed arch foot (hand
+// test only; steel/brass OD8/ID4.3 before any motor load or launch).
+module p108f_foot_sleeve(h){difference(){cylinder(d=7.9,h=h);translate([0,0,-1])cylinder(d=4.4,h=h+2);}}
+module p108f_foot_sleeves_print(){for(i=[0,1]){translate([i*14,0,0])p108f_foot_sleeve(5);translate([i*14,14,0])p108f_foot_sleeve(8);}}
+module p108f_cassette_bolt(z=80){
+  // M4x50 button head outside on a Ø10x1 washer, sleeves 5 and 8 in the foot
+  // bores, washer 0.8 and nyloc on the inboard cassette face |Y|197.
+  color([.70,.72,.75])translate([258,0,z]){
+    translate([0,-187.8,0])rotate([90,0,0])cylinder(d=4,h=50);
+    translate([0,-237.8,0])rotate([90,0,0])cylinder(d=7.6,h=2.2);
+    translate([0,-236.8,0])rotate([90,0,0])difference(){cylinder(d=10,h=1);translate([0,0,-1])cylinder(d=3.9,h=3);}
+    translate([0,-196.2,0])rotate([90,0,0])cylinder(d=9,h=.8);
+    translate([0,-191.2,0])rotate([90,0,0])cylinder(d=8.08,h=5,$fn=6);
+    translate([0,-231.75,0])rotate([90,0,0])p108f_foot_sleeve(5);
+    translate([0,-203.3,0])rotate([90,0,0])p108f_foot_sleeve(8);
   }
 }
 
@@ -559,5 +580,6 @@ else if(part=="fixed_cassette_L")rotate([90,0,0])p108f_fixed_cassette(-1);
 else if(part=="fixed_cassette_R")rotate([-90,0,0])p108f_fixed_cassette(1);
 else if(part=="as5600_mount")p108f_as5600_mount();
 else if(part=="magnet_cap")p108f_magnet_cap();
+else if(part=="foot_sleeves")p108f_foot_sleeves_print();
 else if(part=="assembly")p108f_motion_assembly(angle);
 else assert(false,str("unknown P2-108f motion part: ",part));

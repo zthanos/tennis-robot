@@ -34,14 +34,15 @@ module f_beam2d(a,b,w=14){hull(){translate(a)circle(d=w);translate(b)circle(d=w)
 // degree. A real 0.4 mm radial manufacturing clearance is part of the cut.
 // $fn is pinned: at the file default of 48 the Minkowski fails inside CGAL and
 // the relief silently disappears from the exported part.
-module p108f_cassette_sweep_local(part_z=0,$fn=36){
+// clear: radial running clearance to the fixed cassette.
+module p108f_cassette_sweep_local(part_z=0,clear=.4,$fn=36){
   // Inverse of p108f_moving(a), then shifted into the part module's own Z.
   // The convex hull of both end poses is a conservative envelope for the
   // monotonic 23-degree rotation; both fixed cassettes are included.
   translate([0,0,-part_z])minkowski(){
     hull()for(a=[-4,21],s=[-1,1])
       rotate([0,a,0])translate([-387,0,-51.837363636])p108f_fixed_cassette(s,false);
-    sphere(r=.4,$fn=8);
+    sphere(r=clear,$fn=8);
   }
 }
 module p108f_cassette_service_relief(part_z=0){
@@ -75,7 +76,7 @@ module p108f_upper_deck_half(side=1){
     union(){
       difference(){
         linear_extrude(upper_h)p108f_upper_plan_half();
-        p108f_cassette_sweep_local(upper_z);
+        p108f_cassette_sweep_local(upper_z,side<0?1.0:.4);
       }
       // The actuator-side deck gets four complete washer lands after the
       // cassette relief, so none can be clipped by that service opening.
