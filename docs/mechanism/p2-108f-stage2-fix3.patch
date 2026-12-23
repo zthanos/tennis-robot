@@ -1,0 +1,76 @@
+diff --git a/cad/tilt-p2108/p2108f-mesh-gate-manifest.json b/cad/tilt-p2108/p2108f-mesh-gate-manifest.json
+index 1b97d87d..7ddc908b 100644
+--- a/cad/tilt-p2108/p2108f-mesh-gate-manifest.json
++++ b/cad/tilt-p2108/p2108f-mesh-gate-manifest.json
+@@ -45,8 +45,8 @@
+     {"name": "microswitch_body_high", "kind": "purchased", "moving": false},
+     {"name": "microswitch_lever_low", "kind": "purchased", "moving": false},
+     {"name": "microswitch_lever_high", "kind": "purchased", "moving": false},
+-    {"name": "a1_L", "kind": "context", "moving": true, "rigid_frame": true},
+-    {"name": "a1_R", "kind": "context", "moving": true, "rigid_frame": true},
++    {"name": "a1_L", "kind": "context", "moving": true, "rigid_frame": true, "clearance_only": "40x20x40 box for the M8 head only; wheel_L is the pair-gated A1"},
++    {"name": "a1_R", "kind": "context", "moving": true, "rigid_frame": true, "clearance_only": "40x20x40 box for the M8 head only; wheel_R is the pair-gated A1"},
+     {"name": "drive_wheel_L", "kind": "context", "moving": false},
+     {"name": "drive_wheel_R", "kind": "context", "moving": false},
+     {"name": "upper_deck_L", "kind": "printed", "moving": true, "rigid_frame": true},
+@@ -70,6 +70,7 @@
+   "minimum_clearances": [
+     {"name": "m8_head_to_a1", "min_mm": 2.0, "pairs": [["shaft_L", "a1_L"], ["shaft_R", "a1_R"]]},
+     {"name": "fixed_to_drive_wheel", "min_mm": 5.0, "pairs": [["shaft_L", "drive_wheel_L"], ["shaft_R", "drive_wheel_R"], ["pivot_spacer_L", "drive_wheel_L"], ["pivot_spacer_R", "drive_wheel_R"], ["pivot_nut_L", "drive_wheel_L"], ["pivot_nut_R", "drive_wheel_R"], ["cassette_L", "drive_wheel_L"], ["cassette_R", "drive_wheel_R"], ["bearing_L", "drive_wheel_L"], ["bearing_R", "drive_wheel_R"], ["as5600_mount", "drive_wheel_L"], ["as5600_board", "drive_wheel_L"]]},
++    {"name": "low_switch_to_real_a1", "min_mm": 1.0, "pairs": [["microswitch_body_low", "wheel_L"], ["microswitch_body_low", "upper_deck_L"]]},
+     {"name": "belt_to_cradle", "min_mm": 2.0, "pairs": [["pulleys_belt", "cradle"]]}
+   ],
+   "bearing_checks": [
+diff --git a/cad/tilt-p2108/p2108f-mesh-gates.py b/cad/tilt-p2108/p2108f-mesh-gates.py
+index 68afeff1..a48a9b36 100755
+--- a/cad/tilt-p2108/p2108f-mesh-gates.py
++++ b/cad/tilt-p2108/p2108f-mesh-gates.py
+@@ -124,7 +124,7 @@ def collision_lookup(collisions: list[dict], left: str, right: str) -> list[dict
+ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
+     body_rows = manifest["bodies"]
+     names = [row["name"] for row in body_rows]
+-    pair_names = names
++    pair_names = [row["name"] for row in body_rows if not row.get("clearance_only")]
+     excluded_pairs = {
+         frozenset(row["pair"] if isinstance(row, dict) else row)
+         for row in manifest.get("collision_exclusions", [])
+@@ -179,7 +179,13 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
+             ma = mesh_cache[(a, angle if moving[a] else 0)]
+             mb = mesh_cache[(b, angle if moving[b] else 0)]
+             volume = intersection_cm3(ma, mb)
+-            if volume > COLLISION_EPS_CM3:
++            # The M6 stop pin touches the slot end by design at the two hard
++            # limits; only mesh-facet contact below 1e-4 cm3 is accepted there.
++            stop_contact = (
++                angle in (-4, 21) and volume <= 1e-4
++                and frozenset((a, b)) in {frozenset((f"cassette_{s}", f"limit_pin_{s}")) for s in "LR"}
++            )
++            if volume > COLLISION_EPS_CM3 and not stop_contact:
+                 collisions.append({"angle_deg": angle, "a": a, "b": b, "volume_cm3": round(volume, 6)})
+ 
+     supports = []
+diff --git a/cad/tilt-p2108/p2108f-motion.scad b/cad/tilt-p2108/p2108f-motion.scad
+index 14eb3ac8..5a7c8924 100644
+--- a/cad/tilt-p2108/p2108f-motion.scad
++++ b/cad/tilt-p2108/p2108f-motion.scad
+@@ -213,7 +213,8 @@ module p108f_microswitch_body(side=1){
+   }
+ }
+ module p108f_microswitch_lever(side=1){
+-  yc=side<0?-213.5:244.5;
++  // The lever runs in the middle of the 10.3 mm body thickness.
++  yc=side<0?-219.65:238.35;
+   roller_x=side<0?-9:9;
+   p108f_switch_pose(side)color([.72,.74,.76])hull(){
+     translate([-roller_x,yc,-13.2])rotate([90,0,0])cylinder(d=1.5,h=2,center=true);
+@@ -275,6 +276,10 @@ module p108f_fixed_cassette(side=1,stage2_features=true){
+     // cassette union cannot refill it.  H80 clears the complete Y thickness.
+     p108f_fixed_pivot_pose(0)translate([0,side*228,0])
+       p108f_arc_sweep(48,6.4,148.74,173.26,2.5,80);
++    // Low-switch pocket to |Y|225.2, also cut last so that neither the arm
++    // nor the plate can refill it.
++    if(stage2_features&&side<0)p108f_switch_pose(side)
++      translate([0,-215.2,0])cube([29,20,17],center=true);
+   }
+ }
+ 
