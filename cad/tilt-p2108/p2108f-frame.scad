@@ -124,23 +124,15 @@ module p108f_upper_bridge(){
 }
 
 module p108f_frame_standoff(){difference(){cylinder(d=14,h=42);translate([0,0,-1])cylinder(d=4.6,h=44);}}
-module p108f_stop_striker_plan(){translate([16,-2])square([24,4]);}
-module p108f_stop_connector_plan(){
-  union(){
-    // The connector remains inside the cheek thickness; only the R16...40
-    // contact pad protrudes inward toward the fixed hard stop.
-    translate([38,-2])square([175,4]);
-    translate([60,-2])square([4,42]);
+module p108f_limit_tongue_plan(){
+  // R55 maximum envelope, with 8 mm of PETG around the M6 axis.  The inner
+  // pad overlaps the existing cheek outline, so this remains one print.
+  hull(){
+    translate([18*cos(152.5),18*sin(152.5)])circle(d=18);
+    translate([48*cos(152.5),48*sin(152.5)])circle(d=14);
   }
 }
-module p108f_switch_cam_plan(){translate([199,-2])square([12,4]);}
-module p108f_stop_striker_feature(){
-  union(){
-    translate([0,0,9])linear_extrude(3)p108f_stop_striker_plan();
-    linear_extrude(10)p108f_stop_connector_plan();
-  }
-}
-module p108f_switch_cam_feature(){translate([0,0,9])linear_extrude(18)p108f_switch_cam_plan();}
+module p108f_limit_tongue_feature(){linear_extrude(10)p108f_limit_tongue_plan();}
 
 module p108f_cheek(side=1){
   // Canonical XY becomes installed XZ. The lower edge follows the -3 degree
@@ -155,10 +147,8 @@ module p108f_cheek(side=1){
         // Full M4 washer lands and load ribs for the two lower joints.
         for(x=[90,110])hull(){translate([x,-2])circle(d=14);translate([x,-24])circle(d=14);}
       }
-      // The stop tongue overlaps each fixed block by 2 mm axially. The
-      // switch cam reaches the fixed roller but remains clear of its body.
-      p108f_stop_striker_feature();
-      p108f_switch_cam_feature();
+      // One short rear tongue per cheek carries the M6 moving limit pin.
+      p108f_limit_tongue_feature();
     }
     translate([0,0,-1])cylinder(d=8.4,h=12); // M8 main pivot, clamped to cheek
     // D16.4 x5 counterbore receives the ISO 7089 washer and part of the
@@ -168,6 +158,7 @@ module p108f_cheek(side=1){
     // fixed cassette envelope.
     for(x=[90,110])translate([x,-2,-1])cylinder(d=4.6,h=12);
     for(x=[20,145])translate([x,56,-1])cylinder(d=4.6,h=12);
+    translate([48*cos(152.5),48*sin(152.5),-1])cylinder(d=6.4,h=12);
   }
 }
 

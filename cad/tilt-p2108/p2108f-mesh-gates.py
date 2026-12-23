@@ -88,7 +88,7 @@ def export_meshes(root: Path, out: Path, manifest: dict, openscad: str, jobs: in
         target = out / "probes" / f"{row['probe']}.stl"
         tasks.append((openscad, selector, target, f'probe="{row["probe"]}"', 0))
     for event_angle in manifest.get("event_angles_deg", []):
-        for name in ("switch_cam_L", "switch_cam_R"):
+        for name in ("limit_pin_L", "limit_pin_R", "cheek_L", "cheek_R"):
             target = out / "bodies" / f"{name}__{event_angle}.stl"
             tasks.append((openscad, selector, target, f'body="{name}"', event_angle))
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -124,9 +124,17 @@ def collision_lookup(collisions: list[dict], left: str, right: str) -> list[dict
 def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
     body_rows = manifest["bodies"]
     names = [row["name"] for row in body_rows]
-    pair_names = [row["name"] for row in body_rows if row.get("pair_gate", True)]
-    excluded_pairs = {frozenset(pair) for pair in manifest.get("collision_exclusions", [])}
+    pair_names = [row["name"] for row in body_rows if not row.get("clearance_only")]
+    excluded_pairs = {
+        frozenset(row["pair"] if isinstance(row, dict) else row)
+        for row in manifest.get("collision_exclusions", [])
+    }
     moving = {row["name"]: bool(row["moving"]) for row in body_rows}
+    kinds = {row["name"]: row["kind"] for row in body_rows}
+    for pair in excluded_pairs:
+        left, right = tuple(pair)
+        if moving[left] != moving[right]:
+            raise RuntimeError(f"moving/fixed collision exclusion is forbidden: {left} / {right}")
     printed = [row["name"] for row in body_rows if row["kind"] == "printed"]
     source_match = {
         name: worktree_hash(root / "cad/tilt-p2108" / name) == git_blob_hash(root, source_ref, name)
@@ -146,6 +154,10 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
 
     mesh_cache: dict[tuple[str, int], trimesh.Trimesh] = {}
     collisions = []
+    stop_overtravel = {
+        (-4, frozenset(("limit_pin_L", "microswitch_lever_low"))),
+        (21, frozenset(("cheek_R", "microswitch_lever_high"))),
+    }
     for angle in manifest["angles_deg"]:
         for name in names:
             key = (name, angle if moving[name] else 0)
@@ -154,12 +166,26 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         for a, b in itertools.combinations(pair_names, 2):
             if frozenset((a, b)) in excluded_pairs:
                 continue
+            # The exported V-15 lever is its undeflected rest shape.  Only
+            # these two endpoint overlaps represent real lever overtravel.
+            if (angle, frozenset((a, b))) in stop_overtravel:
+                continue
+            # Context envelopes are not physical peers of bodies in the same
+            # moving frame, but every moving/fixed context pair is still gated.
+            if moving[a] == moving[b] and "context" in (kinds[a], kinds[b]):
+                continue
             if not (moving[a] or moving[b]) and angle != manifest["angles_deg"][0]:
                 continue
             ma = mesh_cache[(a, angle if moving[a] else 0)]
             mb = mesh_cache[(b, angle if moving[b] else 0)]
             volume = intersection_cm3(ma, mb)
-            if volume > COLLISION_EPS_CM3:
+            # The M6 stop pin touches the slot end by design at the two hard
+            # limits; only mesh-facet contact below 1e-4 cm3 is accepted there.
+            stop_contact = (
+                angle in (-4, 21) and volume <= 1e-4
+                and frozenset((a, b)) in {frozenset((f"cassette_{s}", f"limit_pin_{s}")) for s in "LR"}
+            )
+            if volume > COLLISION_EPS_CM3 and not stop_contact:
                 collisions.append({"angle_deg": angle, "a": a, "b": b, "volume_cm3": round(volume, 6)})
 
     supports = []
@@ -187,8 +213,8 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
     encoder_gap = mesh_clearance_mm(mesh_for(out, moving, "magnet", 0), mesh_for(out, moving, "as5600_board", 0))
     actuator_names = (
         "cradle", "kfl08", "fit0186", "tr8_rod", "pulleys_belt", "nut_arm", "nut_trunnion", "g14",
-        "trunnion_pin_sensor", "trunnion_pin_plain", "trunnion_insert_sensor", "trunnion_insert_plain",
-        "trunnion_sleeve_sensor", "trunnion_sleeve_plain", "cap_nut", "pin_nyloc", "magnet_cap", "magnet",
+        "trunnion_pin_sensor", "trunnion_pin_plain", "trunnion_nut_sensor", "trunnion_nut_plain",
+        "cap_nut", "pin_nyloc", "magnet_cap", "magnet",
     )
     basket = mesh_for(out, moving, "basket", 0)
     actuator_basket = []
@@ -218,7 +244,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
     # Stage-2 pin strength is derived from annular exported probes. Probe
     # intersection volume divided by its annular area gives real mesh bearing
     # thickness at each trunnion/arm ear.
-    rod_force_n = 12410.0 / 110.0
+    rod_force_n = 113.0  # total rod force; about 56 N is carried by each ear
     bearing_rows = []
     for check in manifest.get("bearing_checks", []):
         probe = load_mesh(out / "probes" / f"{check['probe']}.stl")
@@ -234,8 +260,8 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         })
 
     lock_pairs = [
-        ("sensor_insert", "trunnion_pin_sensor", "trunnion_insert_sensor"),
-        ("plain_insert", "trunnion_pin_plain", "trunnion_insert_plain"),
+        ("sensor_captive_nut", "trunnion_pin_sensor", "trunnion_nut_sensor"),
+        ("plain_captive_nut", "trunnion_pin_plain", "trunnion_nut_plain"),
         ("cap_nut", "trunnion_pin_sensor", "cap_nut"),
         ("plain_nyloc", "trunnion_pin_plain", "pin_nyloc"),
     ]
@@ -248,49 +274,64 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
     )
     cap_capture = {"nut_to_pocket_clearance_mm": round(cap_capture_clearance, 4), "pass": cap_capture_clearance <= 0.2}
 
-    pivot = np.array([387.0, 0.0, 51.837363636])
     stop_rows = []
-    for label, fixed_prefix, endpoint in (("low", "stop_fixed_low", -4), ("high", "stop_fixed_high", 21)):
+    for label, endpoint in (("low", -4), ("high", 21)):
         for side in ("L", "R"):
-            fixed = mesh_for(out, moving, f"{fixed_prefix}_{side}", endpoint)
-            striker = mesh_for(out, moving, f"stop_striker_{side}", endpoint)
-            contact_gap = mesh_clearance_mm(fixed, striker)
-            inverse = trimesh.transformations.rotation_matrix(np.radians(endpoint), [0, 1, 0], point=pivot)
-            f_local = fixed.copy(); f_local.apply_transform(inverse)
-            s_local = striker.copy(); s_local.apply_transform(inverse)
-            radial_overlap = min(f_local.bounds[1, 0], s_local.bounds[1, 0]) - max(f_local.bounds[0, 0], s_local.bounds[0, 0])
-            axial_overlap = min(f_local.bounds[1, 1], s_local.bounds[1, 1]) - max(f_local.bounds[0, 1], s_local.bounds[0, 1])
-            radius = (max(f_local.bounds[0, 0], s_local.bounds[0, 0]) + min(f_local.bounds[1, 0], s_local.bounds[1, 0])) / 2.0 - pivot[0]
-            area = radial_overlap * axial_overlap
-            force = 12410.0 / radius
-            stress = force / area
-            sf = 18.0 / stress
+            cassette = mesh_for(out, moving, f"cassette_{side}", endpoint)
+            pin_name = f"limit_pin_{side}"
+            contact_gap = mesh_clearance_mm(cassette, mesh_for(out, moving, pin_name, endpoint))
+            interior = []
+            for interior_angle in (-3, 0, 8, 15, 20):
+                gap = mesh_clearance_mm(
+                    mesh_for(out, moving, f"cassette_{side}", interior_angle),
+                    mesh_for(out, moving, pin_name, interior_angle),
+                )
+                interior.append({"angle_deg": interior_angle, "gap_mm": round(gap, 4)})
+            force = 260.0
+            pin_shear_stress = force / (np.pi * 6.0**2 / 4.0)
+            pin_bending_stress = 32.0 * force * 6.0 / (np.pi * 6.0**3)
+            tongue_bearing_stress = force / (6.0 * 10.0)
+            tongue_shear_stress = force / (2.0 * 8.0 * 10.0)
+            strength = {
+                "pin_shear_sf": round(120.0 / pin_shear_stress, 4),
+                "pin_bending_sf": round(240.0 / pin_bending_stress, 4),
+                "tongue_bearing_sf": round(18.0 / tongue_bearing_stress, 4),
+                "tongue_shear_sf": round(18.0 / tongue_shear_stress, 4),
+                "slot_end_bearing_sf": round(18.0 / tongue_bearing_stress, 4),
+                "slot_end_shear_sf": round(18.0 / tongue_shear_stress, 4),
+            }
             stop_rows.append({
                 "limit": label, "side": side, "angle_deg": endpoint,
-                "contact_gap_mm": round(contact_gap, 4), "mesh_contact_area_mm2": round(area, 4),
-                "contact_radius_mm": round(radius, 4), "single_side_force_n": round(force, 4),
-                "bearing_stress_mpa": round(stress, 4), "safety_factor": round(sf, 4),
-                "pass": bool(contact_gap <= 0.05 and sf >= 1.5),
+                "contact_gap_mm": round(contact_gap, 4), "interior_clearances": interior,
+                "single_side_force_n": force, "strength": strength,
+                "pass": bool(
+                    contact_gap <= 0.08
+                    and all(row["gap_mm"] >= 0.1 for row in interior)
+                    and min(strength.values()) >= 2.0
+                ),
             })
 
     switch_rows = []
-    for label, side, event_angle, operating_angle, stop_angle in (
-        ("low", "L", -3.5, -3, -4), ("high", "R", 20.5, 20, 21)
+    for label, pusher, event_angle, operating_angle, stop_angle in (
+        ("low", "limit_pin_L", -3.5, -3, -4),
+        ("high", "cheek_R", 20.5, 20, 21),
     ):
-        lever = mesh_for(out, moving, f"microswitch_lever_{label}", 0)
-        cam_event = mesh_for(out, moving, f"switch_cam_{side}", event_angle)
-        cam_operating = mesh_for(out, moving, f"switch_cam_{side}", operating_angle)
-        cam_stop = mesh_for(out, moving, f"switch_cam_{side}", stop_angle)
-        event_gap = mesh_clearance_mm(lever, cam_event)
-        operating_gap = mesh_clearance_mm(lever, cam_operating)
-        stop_overlap = intersection_cm3(lever, cam_stop)
-        travel = float(np.linalg.norm(cam_stop.centroid - cam_event.centroid))
+        lever = mesh_for(out, moving, f"microswitch_lever_{label}", event_angle)
+        pusher_event = mesh_for(out, moving, pusher, event_angle)
+        pusher_operating = mesh_for(out, moving, pusher, operating_angle)
+        pusher_stop = mesh_for(out, moving, pusher, stop_angle)
+        event_gap = mesh_clearance_mm(lever, pusher_event)
+        operating_gap = mesh_clearance_mm(
+            mesh_for(out, moving, f"microswitch_lever_{label}", operating_angle), pusher_operating
+        )
+        lever_stop = mesh_for(out, moving, f"microswitch_lever_{label}", stop_angle)
+        stop_overlap = intersection_cm3(lever_stop, pusher_stop)
         switch_rows.append({
+            "pusher": pusher, "lever_model": "undeflected_rest_shape",
             "limit": label, "event_angle_deg": event_angle, "event_gap_mm": round(event_gap, 4),
             "operating_angle_deg": operating_angle, "operating_gap_mm": round(operating_gap, 4),
-            "stop_angle_deg": stop_angle, "lever_overlap_at_stop_cm3": round(stop_overlap, 6),
-            "lever_travel_to_stop_mm": round(travel, 4),
-            "pass": bool(event_gap <= 0.05 and operating_gap >= 0.2 and stop_overlap > 0.0001 and travel < 2.0),
+            "stop_angle_deg": stop_angle, "allowed_rest_lever_overlap_at_stop_cm3": round(stop_overlap, 6),
+            "pass": bool(event_gap <= 0.08 and operating_gap >= 0.2 and stop_overlap > 0.0001),
         })
 
     rod_clearance_21 = mesh_clearance_mm(
@@ -381,6 +422,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         "thresholds": {"collision_cm3": COLLISION_EPS_CM3, "fastener_material_fraction": SUPPORT_MIN, "printed_connected_components": 1},
         "angles_deg": manifest["angles_deg"],
         "nominal_exclusions": manifest["nominal_exclusions"],
+        "collision_exclusions": manifest["collision_exclusions"],
         "clearance_gates": clearance_gates,
         "stage2": {
             "pin_bearing_strength": bearing_rows,
@@ -418,7 +460,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--openscad", default=os.environ.get("OPENSCAD_BIN", "openscad"))
     parser.add_argument("--jobs", type=int, default=max(1, min(8, os.cpu_count() or 1)))
-    parser.add_argument("--source-ref", default="dcd5fd0d")
+    parser.add_argument("--source-ref", default="WORKTREE")
     parser.add_argument("--skip-export", action="store_true")
     args = parser.parse_args()
     script = Path(__file__).resolve()

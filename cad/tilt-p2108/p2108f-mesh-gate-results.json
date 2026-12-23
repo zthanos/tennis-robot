@@ -24,6 +24,36 @@
     "GT2 pulley teeth / belt teeth",
     "Tr8 thread / G14 thread"
   ],
+  "collision_exclusions": [
+    {
+      "pair": [
+        "trunnion_pin_sensor",
+        "trunnion_nut_sensor"
+      ],
+      "reason": "M4 thread, purchased/purchased"
+    },
+    {
+      "pair": [
+        "trunnion_pin_plain",
+        "trunnion_nut_plain"
+      ],
+      "reason": "M4 thread, purchased/purchased"
+    },
+    {
+      "pair": [
+        "trunnion_pin_sensor",
+        "cap_nut"
+      ],
+      "reason": "M4 thread, purchased/purchased"
+    },
+    {
+      "pair": [
+        "trunnion_pin_plain",
+        "pin_nyloc"
+      ],
+      "reason": "M4 thread, purchased/purchased"
+    }
+  ],
   "clearance_gates": [
     {
       "name": "m8_head_to_a1",
@@ -48,6 +78,17 @@
       "pass": true
     },
     {
+      "name": "low_switch_to_real_a1",
+      "minimum_mm": 1.0,
+      "worst": {
+        "angle_deg": 21,
+        "a": "microswitch_body_low",
+        "b": "wheel_L",
+        "clearance_mm": 1.6006
+      },
+      "pass": true
+    },
+    {
       "name": "belt_to_cradle",
       "minimum_mm": 2.0,
       "worst": {
@@ -63,46 +104,46 @@
     "pin_bearing_strength": [
       {
         "name": "trunnion_sensor",
-        "mesh_thickness_mm": 6.5594,
-        "rod_force_n": 112.8182,
-        "bearing_stress_mpa": 2.8666,
-        "safety_factor": 6.2792,
+        "mesh_thickness_mm": 3.6298,
+        "rod_force_n": 113.0,
+        "bearing_stress_mpa": 7.7829,
+        "safety_factor": 2.3128,
         "pass": true
       },
       {
         "name": "trunnion_plain",
-        "mesh_thickness_mm": 6.5594,
-        "rod_force_n": 112.8182,
-        "bearing_stress_mpa": 2.8666,
-        "safety_factor": 6.2792,
+        "mesh_thickness_mm": 3.6298,
+        "rod_force_n": 113.0,
+        "bearing_stress_mpa": 7.7829,
+        "safety_factor": 2.3128,
         "pass": true
       },
       {
         "name": "arm_sensor",
-        "mesh_thickness_mm": 3.9963,
-        "rod_force_n": 112.8182,
-        "bearing_stress_mpa": 7.0577,
-        "safety_factor": 2.5504,
+        "mesh_thickness_mm": 3.7653,
+        "rod_force_n": 113.0,
+        "bearing_stress_mpa": 7.5027,
+        "safety_factor": 2.3992,
         "pass": true
       },
       {
         "name": "arm_plain",
-        "mesh_thickness_mm": 3.9963,
-        "rod_force_n": 112.8182,
-        "bearing_stress_mpa": 7.0577,
-        "safety_factor": 2.5504,
+        "mesh_thickness_mm": 3.7653,
+        "rod_force_n": 113.0,
+        "bearing_stress_mpa": 7.5027,
+        "safety_factor": 2.3992,
         "pass": true
       }
     ],
     "pin_locking": [
       {
-        "name": "sensor_insert",
-        "thread_engagement_cm3": 0.022213,
+        "name": "sensor_captive_nut",
+        "thread_engagement_cm3": 0.011946,
         "pass": true
       },
       {
-        "name": "plain_insert",
-        "thread_engagement_cm3": 0.022213,
+        "name": "plain_captive_nut",
+        "thread_engagement_cm3": 0.011946,
         "pass": true
       },
       {
@@ -125,24 +166,76 @@
         "limit": "low",
         "side": "L",
         "angle_deg": -4,
-        "contact_gap_mm": 0.0,
-        "mesh_contact_area_mm2": 48.0,
-        "contact_radius_mm": 28.0,
-        "single_side_force_n": 443.2143,
-        "bearing_stress_mpa": 9.2336,
-        "safety_factor": 1.9494,
+        "contact_gap_mm": 0.0021,
+        "interior_clearances": [
+          {
+            "angle_deg": -3,
+            "gap_mm": 0.2098
+          },
+          {
+            "angle_deg": 0,
+            "gap_mm": 0.3162
+          },
+          {
+            "angle_deg": 8,
+            "gap_mm": 0.2325
+          },
+          {
+            "angle_deg": 15,
+            "gap_mm": 0.3247
+          },
+          {
+            "angle_deg": 20,
+            "gap_mm": 0.2107
+          }
+        ],
+        "single_side_force_n": 260.0,
+        "strength": {
+          "pin_shear_sf": 13.0497,
+          "pin_bending_sf": 3.2624,
+          "tongue_bearing_sf": 4.1538,
+          "tongue_shear_sf": 11.0769,
+          "slot_end_bearing_sf": 4.1538,
+          "slot_end_shear_sf": 11.0769
+        },
         "pass": true
       },
       {
         "limit": "low",
         "side": "R",
         "angle_deg": -4,
-        "contact_gap_mm": 0.0,
-        "mesh_contact_area_mm2": 48.0,
-        "contact_radius_mm": 28.0,
-        "single_side_force_n": 443.2143,
-        "bearing_stress_mpa": 9.2336,
-        "safety_factor": 1.9494,
+        "contact_gap_mm": 0.0006,
+        "interior_clearances": [
+          {
+            "angle_deg": -3,
+            "gap_mm": 0.2515
+          },
+          {
+            "angle_deg": 0,
+            "gap_mm": 0.1929
+          },
+          {
+            "angle_deg": 8,
+            "gap_mm": 0.2597
+          },
+          {
+            "angle_deg": 15,
+            "gap_mm": 0.3247
+          },
+          {
+            "angle_deg": 20,
+            "gap_mm": 0.2107
+          }
+        ],
+        "single_side_force_n": 260.0,
+        "strength": {
+          "pin_shear_sf": 13.0497,
+          "pin_bending_sf": 3.2624,
+          "tongue_bearing_sf": 4.1538,
+          "tongue_shear_sf": 11.0769,
+          "slot_end_bearing_sf": 4.1538,
+          "slot_end_shear_sf": 11.0769
+        },
         "pass": true
       },
       {
@@ -150,11 +243,37 @@
         "side": "L",
         "angle_deg": 21,
         "contact_gap_mm": 0.0,
-        "mesh_contact_area_mm2": 48.0,
-        "contact_radius_mm": 28.0,
-        "single_side_force_n": 443.2143,
-        "bearing_stress_mpa": 9.2336,
-        "safety_factor": 1.9494,
+        "interior_clearances": [
+          {
+            "angle_deg": -3,
+            "gap_mm": 0.2098
+          },
+          {
+            "angle_deg": 0,
+            "gap_mm": 0.3162
+          },
+          {
+            "angle_deg": 8,
+            "gap_mm": 0.2325
+          },
+          {
+            "angle_deg": 15,
+            "gap_mm": 0.3247
+          },
+          {
+            "angle_deg": 20,
+            "gap_mm": 0.2107
+          }
+        ],
+        "single_side_force_n": 260.0,
+        "strength": {
+          "pin_shear_sf": 13.0497,
+          "pin_bending_sf": 3.2624,
+          "tongue_bearing_sf": 4.1538,
+          "tongue_shear_sf": 11.0769,
+          "slot_end_bearing_sf": 4.1538,
+          "slot_end_shear_sf": 11.0769
+        },
         "pass": true
       },
       {
@@ -162,35 +281,63 @@
         "side": "R",
         "angle_deg": 21,
         "contact_gap_mm": 0.0,
-        "mesh_contact_area_mm2": 48.0,
-        "contact_radius_mm": 28.0,
-        "single_side_force_n": 443.2143,
-        "bearing_stress_mpa": 9.2336,
-        "safety_factor": 1.9494,
+        "interior_clearances": [
+          {
+            "angle_deg": -3,
+            "gap_mm": 0.2515
+          },
+          {
+            "angle_deg": 0,
+            "gap_mm": 0.1929
+          },
+          {
+            "angle_deg": 8,
+            "gap_mm": 0.2597
+          },
+          {
+            "angle_deg": 15,
+            "gap_mm": 0.3247
+          },
+          {
+            "angle_deg": 20,
+            "gap_mm": 0.2107
+          }
+        ],
+        "single_side_force_n": 260.0,
+        "strength": {
+          "pin_shear_sf": 13.0497,
+          "pin_bending_sf": 3.2624,
+          "tongue_bearing_sf": 4.1538,
+          "tongue_shear_sf": 11.0769,
+          "slot_end_bearing_sf": 4.1538,
+          "slot_end_shear_sf": 11.0769
+        },
         "pass": true
       }
     ],
     "switch_events": [
       {
+        "pusher": "limit_pin_L",
+        "lever_model": "undeflected_rest_shape",
         "limit": "low",
         "event_angle_deg": -3.5,
-        "event_gap_mm": 0.0,
+        "event_gap_mm": 0.0089,
         "operating_angle_deg": -3,
-        "operating_gap_mm": 1.7889,
+        "operating_gap_mm": 0.381,
         "stop_angle_deg": -4,
-        "lever_overlap_at_stop_cm3": 0.021884,
-        "lever_travel_to_stop_mm": 1.789,
+        "allowed_rest_lever_overlap_at_stop_cm3": 0.000968,
         "pass": true
       },
       {
+        "pusher": "cheek_R",
+        "lever_model": "undeflected_rest_shape",
         "limit": "high",
         "event_angle_deg": 20.5,
-        "event_gap_mm": 0.0,
+        "event_gap_mm": 0.0019,
         "operating_angle_deg": 20,
-        "operating_gap_mm": 1.7889,
+        "operating_gap_mm": 0.608,
         "stop_angle_deg": 21,
-        "lever_overlap_at_stop_cm3": 0.021884,
-        "lever_travel_to_stop_mm": 1.7889,
+        "allowed_rest_lever_overlap_at_stop_cm3": 0.005122,
         "pass": true
       }
     ],
@@ -218,7 +365,7 @@
       "body": "cassette_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        88.999163
+        78.3403
       ],
       "pass": true
     },
@@ -226,7 +373,7 @@
       "body": "cassette_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        92.630979
+        82.569465
       ],
       "pass": true
     },
@@ -258,7 +405,7 @@
       "body": "nut_trunnion",
       "connected_components": 1,
       "component_volumes_cm3": [
-        9.750371
+        9.714016
       ],
       "pass": true
     },
@@ -267,86 +414,6 @@
       "connected_components": 1,
       "component_volumes_cm3": [
         0.997892
-      ],
-      "pass": true
-    },
-    {
-      "body": "stop_fixed_low_L",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        0.288
-      ],
-      "pass": true
-    },
-    {
-      "body": "stop_fixed_low_R",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        0.288
-      ],
-      "pass": true
-    },
-    {
-      "body": "stop_fixed_high_L",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        0.288
-      ],
-      "pass": true
-    },
-    {
-      "body": "stop_fixed_high_R",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        0.288
-      ],
-      "pass": true
-    },
-    {
-      "body": "stop_striker_L",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        8.8
-      ],
-      "pass": true
-    },
-    {
-      "body": "stop_striker_R",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        8.8
-      ],
-      "pass": true
-    },
-    {
-      "body": "switch_mount_low",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        5.744832
-      ],
-      "pass": true
-    },
-    {
-      "body": "switch_mount_high",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        5.743419
-      ],
-      "pass": true
-    },
-    {
-      "body": "switch_cam_L",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        0.864
-      ],
-      "pass": true
-    },
-    {
-      "body": "switch_cam_R",
-      "connected_components": 1,
-      "component_volumes_cm3": [
-        0.864
       ],
       "pass": true
     },
@@ -402,7 +469,7 @@
       "body": "cheek_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        176.161376
+        172.259993
       ],
       "pass": true
     },
@@ -410,7 +477,7 @@
       "body": "cheek_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        176.161376
+        172.259993
       ],
       "pass": true
     },
@@ -780,23 +847,13 @@
       },
       {
         "angle_deg": -4,
-        "body": "trunnion_insert_sensor",
-        "clearance_mm": 180.3784
+        "body": "trunnion_nut_sensor",
+        "clearance_mm": 180.6541
       },
       {
         "angle_deg": -4,
-        "body": "trunnion_insert_plain",
-        "clearance_mm": 169.5912
-      },
-      {
-        "angle_deg": -4,
-        "body": "trunnion_sleeve_sensor",
-        "clearance_mm": 182.9415
-      },
-      {
-        "angle_deg": -4,
-        "body": "trunnion_sleeve_plain",
-        "clearance_mm": 168.6388
+        "body": "trunnion_nut_plain",
+        "clearance_mm": 168.5427
       },
       {
         "angle_deg": -4,
@@ -870,23 +927,13 @@
       },
       {
         "angle_deg": -3,
-        "body": "trunnion_insert_sensor",
-        "clearance_mm": 178.6153
+        "body": "trunnion_nut_sensor",
+        "clearance_mm": 178.9021
       },
       {
         "angle_deg": -3,
-        "body": "trunnion_insert_plain",
-        "clearance_mm": 167.7148
-      },
-      {
-        "angle_deg": -3,
-        "body": "trunnion_sleeve_sensor",
-        "clearance_mm": 181.2034
-      },
-      {
-        "angle_deg": -3,
-        "body": "trunnion_sleeve_plain",
-        "clearance_mm": 166.7516
+        "body": "trunnion_nut_plain",
+        "clearance_mm": 166.6633
       },
       {
         "angle_deg": -3,
@@ -960,23 +1007,13 @@
       },
       {
         "angle_deg": 0,
-        "body": "trunnion_insert_sensor",
-        "clearance_mm": 173.3388
+        "body": "trunnion_nut_sensor",
+        "clearance_mm": 173.6592
       },
       {
         "angle_deg": 0,
-        "body": "trunnion_insert_plain",
-        "clearance_mm": 162.0838
-      },
-      {
-        "angle_deg": 0,
-        "body": "trunnion_sleeve_sensor",
-        "clearance_mm": 176.0045
-      },
-      {
-        "angle_deg": 0,
-        "body": "trunnion_sleeve_plain",
-        "clearance_mm": 161.087
+        "body": "trunnion_nut_plain",
+        "clearance_mm": 161.0225
       },
       {
         "angle_deg": 0,
@@ -1050,23 +1087,13 @@
       },
       {
         "angle_deg": 8,
-        "body": "trunnion_insert_sensor",
-        "clearance_mm": 159.4529
+        "body": "trunnion_nut_sensor",
+        "clearance_mm": 159.8933
       },
       {
         "angle_deg": 8,
-        "body": "trunnion_insert_plain",
-        "clearance_mm": 147.1395
-      },
-      {
-        "angle_deg": 8,
-        "body": "trunnion_sleeve_sensor",
-        "clearance_mm": 162.3467
-      },
-      {
-        "angle_deg": 8,
-        "body": "trunnion_sleeve_plain",
-        "clearance_mm": 146.0407
+        "body": "trunnion_nut_plain",
+        "clearance_mm": 146.0705
       },
       {
         "angle_deg": 8,
@@ -1140,23 +1167,13 @@
       },
       {
         "angle_deg": 15,
-        "body": "trunnion_insert_sensor",
-        "clearance_mm": 147.7476
+        "body": "trunnion_nut_sensor",
+        "clearance_mm": 148.3151
       },
       {
         "angle_deg": 15,
-        "body": "trunnion_insert_plain",
-        "clearance_mm": 134.3657
-      },
-      {
-        "angle_deg": 15,
-        "body": "trunnion_sleeve_sensor",
-        "clearance_mm": 150.8661
-      },
-      {
-        "angle_deg": 15,
-        "body": "trunnion_sleeve_plain",
-        "clearance_mm": 133.1616
+        "body": "trunnion_nut_plain",
+        "clearance_mm": 133.297
       },
       {
         "angle_deg": 15,
@@ -1230,23 +1247,13 @@
       },
       {
         "angle_deg": 20,
-        "body": "trunnion_insert_sensor",
-        "clearance_mm": 139.7651
+        "body": "trunnion_nut_sensor",
+        "clearance_mm": 140.4441
       },
       {
         "angle_deg": 20,
-        "body": "trunnion_insert_plain",
-        "clearance_mm": 125.5352
-      },
-      {
-        "angle_deg": 20,
-        "body": "trunnion_sleeve_sensor",
-        "clearance_mm": 143.0577
-      },
-      {
-        "angle_deg": 20,
-        "body": "trunnion_sleeve_plain",
-        "clearance_mm": 124.2455
+        "body": "trunnion_nut_plain",
+        "clearance_mm": 124.4799
       },
       {
         "angle_deg": 20,
@@ -1320,23 +1327,13 @@
       },
       {
         "angle_deg": 21,
-        "body": "trunnion_insert_sensor",
-        "clearance_mm": 138.2103
+        "body": "trunnion_nut_sensor",
+        "clearance_mm": 138.9181
       },
       {
         "angle_deg": 21,
-        "body": "trunnion_insert_plain",
-        "clearance_mm": 123.8018
-      },
-      {
-        "angle_deg": 21,
-        "body": "trunnion_sleeve_sensor",
-        "clearance_mm": 141.5391
-      },
-      {
-        "angle_deg": 21,
-        "body": "trunnion_sleeve_plain",
-        "clearance_mm": 122.4939
+        "body": "trunnion_nut_plain",
+        "clearance_mm": 122.7557
       },
       {
         "angle_deg": 21,
@@ -1364,17 +1361,17 @@
     "status": "PASS",
     "strength_12_41_nm_plus_weight": {
       "source": "exported frame meshes and exported fastener probes",
-      "frame_volume_cm3": 1026.1237,
+      "frame_volume_cm3": 1018.3209,
       "petg_density_g_cm3": 1.27,
-      "frame_mass_kg": 1.3032,
-      "frame_weight_n": 12.7842,
+      "frame_mass_kg": 1.2933,
+      "frame_weight_n": 12.687,
       "measured_bolt_span_mm": 125.0,
       "load_torque_nm": 12.41,
       "torque_couple_force_n": 99.28,
       "minimum_support_fraction": 1.0,
-      "petg_bearing_stress_mpa": 1.8098,
+      "petg_bearing_stress_mpa": 1.8082,
       "petg_allowable_mpa": 18.0,
-      "safety_factor": 9.9459,
+      "safety_factor": 9.9545,
       "pass": true
     },
     "cassette_sweep_coordinate_gate": {
