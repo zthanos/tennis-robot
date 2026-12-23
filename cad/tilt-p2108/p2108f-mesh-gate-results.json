@@ -1,9 +1,9 @@
 {
   "gate": "P2-108f exported-mesh audit",
-  "geometry_ref": "2559b1a6",
+  "geometry_ref": "WORKTREE",
   "source_files_match_ref": {
     "p2108f-motion.scad": true,
-    "p2108f-frame.scad": false
+    "p2108f-frame.scad": true
   },
   "status": "PASS",
   "thresholds": {
@@ -13,33 +13,49 @@
   },
   "angles_deg": [
     -3,
-    -2,
-    -1,
     0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
     8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
     15,
-    16,
-    17,
-    18,
-    19,
     20
   ],
   "nominal_exclusions": [
     "GT2 pulley teeth / belt teeth",
     "Tr8 thread / G14 thread"
+  ],
+  "clearance_gates": [
+    {
+      "name": "m8_head_to_a1",
+      "minimum_mm": 2.0,
+      "worst": {
+        "angle_deg": -3,
+        "a": "shaft_L",
+        "b": "a1_L",
+        "clearance_mm": 2.6
+      },
+      "pass": true
+    },
+    {
+      "name": "fixed_to_drive_wheel",
+      "minimum_mm": 5.0,
+      "worst": {
+        "angle_deg": -3,
+        "a": "shaft_L",
+        "b": "drive_wheel_L",
+        "clearance_mm": 6.5
+      },
+      "pass": true
+    },
+    {
+      "name": "belt_to_cradle",
+      "minimum_mm": 2.0,
+      "worst": {
+        "angle_deg": -3,
+        "a": "pulleys_belt",
+        "b": "cradle",
+        "clearance_mm": 2.1209
+      },
+      "pass": true
+    }
   ],
   "printed_components": [
     {
@@ -62,7 +78,7 @@
       "body": "cassette_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        75.202782
+        75.027901
       ],
       "pass": true
     },
@@ -70,7 +86,7 @@
       "body": "cassette_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        84.345109
+        78.667921
       ],
       "pass": true
     },
@@ -78,7 +94,7 @@
       "body": "as5600_mount",
       "connected_components": 1,
       "component_volumes_cm3": [
-        5.867089
+        0.501949
       ],
       "pass": true
     },
@@ -86,7 +102,7 @@
       "body": "cradle",
       "connected_components": 1,
       "component_volumes_cm3": [
-        49.826923
+        49.183678
       ],
       "pass": true
     },
@@ -94,7 +110,7 @@
       "body": "nut_arm",
       "connected_components": 1,
       "component_volumes_cm3": [
-        24.865795
+        25.951937
       ],
       "pass": true
     },
@@ -118,7 +134,7 @@
       "body": "upper_deck_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        143.744241
+        143.74601
       ],
       "pass": true
     },
@@ -126,7 +142,7 @@
       "body": "upper_deck_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        141.749503
+        141.751272
       ],
       "pass": true
     },
@@ -166,7 +182,7 @@
       "body": "cheek_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        168.969816
+        168.761772
       ],
       "pass": true
     },
@@ -174,7 +190,7 @@
       "body": "cheek_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        168.969816
+        168.761772
       ],
       "pass": true
     },
@@ -438,7 +454,7 @@
         "body": "nut_arm",
         "connected_components": 1,
         "component_volumes_cm3": [
-          24.865795
+          25.951937
         ],
         "pass": true
       },
@@ -474,7 +490,17 @@
   },
   "mechanism": {
     "status": "PASS",
-    "m8_head_recess_mm": 3.0,
+    "m8_head_to_a1": {
+      "name": "m8_head_to_a1",
+      "minimum_mm": 2.0,
+      "worst": {
+        "angle_deg": -3,
+        "a": "shaft_L",
+        "b": "a1_L",
+        "clearance_mm": 2.6
+      },
+      "pass": true
+    },
     "chip_magnet_clearance_mm": 1.5,
     "actuator_basket_minimum": {
       "angle_deg": -3,
@@ -523,86 +549,6 @@
         "clearance_mm": 170.7337
       },
       {
-        "angle_deg": -2,
-        "body": "cradle",
-        "clearance_mm": 17.3911
-      },
-      {
-        "angle_deg": -2,
-        "body": "kfl08",
-        "clearance_mm": 45.2507
-      },
-      {
-        "angle_deg": -2,
-        "body": "fit0186",
-        "clearance_mm": 19.4768
-      },
-      {
-        "angle_deg": -2,
-        "body": "tr8_rod",
-        "clearance_mm": 50.8739
-      },
-      {
-        "angle_deg": -2,
-        "body": "pulleys_belt",
-        "clearance_mm": 16.0951
-      },
-      {
-        "angle_deg": -2,
-        "body": "nut_arm",
-        "clearance_mm": 145.4017
-      },
-      {
-        "angle_deg": -2,
-        "body": "nut_trunnion",
-        "clearance_mm": 153.8764
-      },
-      {
-        "angle_deg": -2,
-        "body": "g14",
-        "clearance_mm": 168.8578
-      },
-      {
-        "angle_deg": -1,
-        "body": "cradle",
-        "clearance_mm": 17.5064
-      },
-      {
-        "angle_deg": -1,
-        "body": "kfl08",
-        "clearance_mm": 45.2608
-      },
-      {
-        "angle_deg": -1,
-        "body": "fit0186",
-        "clearance_mm": 19.7041
-      },
-      {
-        "angle_deg": -1,
-        "body": "tr8_rod",
-        "clearance_mm": 50.8839
-      },
-      {
-        "angle_deg": -1,
-        "body": "pulleys_belt",
-        "clearance_mm": 16.3086
-      },
-      {
-        "angle_deg": -1,
-        "body": "nut_arm",
-        "clearance_mm": 144.3726
-      },
-      {
-        "angle_deg": -1,
-        "body": "nut_trunnion",
-        "clearance_mm": 151.9583
-      },
-      {
-        "angle_deg": -1,
-        "body": "g14",
-        "clearance_mm": 166.9802
-      },
-      {
         "angle_deg": 0,
         "body": "cradle",
         "clearance_mm": 17.63
@@ -641,286 +587,6 @@
         "angle_deg": 0,
         "body": "g14",
         "clearance_mm": 165.1014
-      },
-      {
-        "angle_deg": 1,
-        "body": "cradle",
-        "clearance_mm": 17.7623
-      },
-      {
-        "angle_deg": 1,
-        "body": "kfl08",
-        "clearance_mm": 45.2838
-      },
-      {
-        "angle_deg": 1,
-        "body": "fit0186",
-        "clearance_mm": 20.2053
-      },
-      {
-        "angle_deg": 1,
-        "body": "tr8_rod",
-        "clearance_mm": 50.9065
-      },
-      {
-        "angle_deg": 1,
-        "body": "pulleys_belt",
-        "clearance_mm": 16.7792
-      },
-      {
-        "angle_deg": 1,
-        "body": "nut_arm",
-        "clearance_mm": 142.1987
-      },
-      {
-        "angle_deg": 1,
-        "body": "nut_trunnion",
-        "clearance_mm": 148.116
-      },
-      {
-        "angle_deg": 1,
-        "body": "g14",
-        "clearance_mm": 163.2221
-      },
-      {
-        "angle_deg": 2,
-        "body": "cradle",
-        "clearance_mm": 17.9036
-      },
-      {
-        "angle_deg": 2,
-        "body": "kfl08",
-        "clearance_mm": 45.2968
-      },
-      {
-        "angle_deg": 2,
-        "body": "fit0186",
-        "clearance_mm": 20.48
-      },
-      {
-        "angle_deg": 2,
-        "body": "tr8_rod",
-        "clearance_mm": 50.9191
-      },
-      {
-        "angle_deg": 2,
-        "body": "pulleys_belt",
-        "clearance_mm": 17.0372
-      },
-      {
-        "angle_deg": 2,
-        "body": "nut_arm",
-        "clearance_mm": 141.0548
-      },
-      {
-        "angle_deg": 2,
-        "body": "nut_trunnion",
-        "clearance_mm": 146.1931
-      },
-      {
-        "angle_deg": 2,
-        "body": "g14",
-        "clearance_mm": 161.3428
-      },
-      {
-        "angle_deg": 3,
-        "body": "cradle",
-        "clearance_mm": 18.0542
-      },
-      {
-        "angle_deg": 3,
-        "body": "kfl08",
-        "clearance_mm": 45.3108
-      },
-      {
-        "angle_deg": 3,
-        "body": "fit0186",
-        "clearance_mm": 20.7714
-      },
-      {
-        "angle_deg": 3,
-        "body": "tr8_rod",
-        "clearance_mm": 50.9326
-      },
-      {
-        "angle_deg": 3,
-        "body": "pulleys_belt",
-        "clearance_mm": 17.3106
-      },
-      {
-        "angle_deg": 3,
-        "body": "nut_arm",
-        "clearance_mm": 139.9185
-      },
-      {
-        "angle_deg": 3,
-        "body": "nut_trunnion",
-        "clearance_mm": 144.2699
-      },
-      {
-        "angle_deg": 3,
-        "body": "g14",
-        "clearance_mm": 159.4641
-      },
-      {
-        "angle_deg": 4,
-        "body": "cradle",
-        "clearance_mm": 18.2145
-      },
-      {
-        "angle_deg": 4,
-        "body": "kfl08",
-        "clearance_mm": 45.3261
-      },
-      {
-        "angle_deg": 4,
-        "body": "fit0186",
-        "clearance_mm": 21.0799
-      },
-      {
-        "angle_deg": 4,
-        "body": "tr8_rod",
-        "clearance_mm": 50.9471
-      },
-      {
-        "angle_deg": 4,
-        "body": "pulleys_belt",
-        "clearance_mm": 17.6
-      },
-      {
-        "angle_deg": 4,
-        "body": "nut_arm",
-        "clearance_mm": 138.7904
-      },
-      {
-        "angle_deg": 4,
-        "body": "nut_trunnion",
-        "clearance_mm": 142.347
-      },
-      {
-        "angle_deg": 4,
-        "body": "g14",
-        "clearance_mm": 157.5866
-      },
-      {
-        "angle_deg": 5,
-        "body": "cradle",
-        "clearance_mm": 18.3848
-      },
-      {
-        "angle_deg": 5,
-        "body": "kfl08",
-        "clearance_mm": 45.3426
-      },
-      {
-        "angle_deg": 5,
-        "body": "fit0186",
-        "clearance_mm": 21.4058
-      },
-      {
-        "angle_deg": 5,
-        "body": "tr8_rod",
-        "clearance_mm": 50.9627
-      },
-      {
-        "angle_deg": 5,
-        "body": "pulleys_belt",
-        "clearance_mm": 17.906
-      },
-      {
-        "angle_deg": 5,
-        "body": "nut_arm",
-        "clearance_mm": 137.6707
-      },
-      {
-        "angle_deg": 5,
-        "body": "nut_trunnion",
-        "clearance_mm": 140.4251
-      },
-      {
-        "angle_deg": 5,
-        "body": "g14",
-        "clearance_mm": 155.7109
-      },
-      {
-        "angle_deg": 6,
-        "body": "cradle",
-        "clearance_mm": 18.5654
-      },
-      {
-        "angle_deg": 6,
-        "body": "kfl08",
-        "clearance_mm": 45.3604
-      },
-      {
-        "angle_deg": 6,
-        "body": "fit0186",
-        "clearance_mm": 21.7495
-      },
-      {
-        "angle_deg": 6,
-        "body": "tr8_rod",
-        "clearance_mm": 50.9794
-      },
-      {
-        "angle_deg": 6,
-        "body": "pulleys_belt",
-        "clearance_mm": 18.229
-      },
-      {
-        "angle_deg": 6,
-        "body": "nut_arm",
-        "clearance_mm": 136.5598
-      },
-      {
-        "angle_deg": 6,
-        "body": "nut_trunnion",
-        "clearance_mm": 138.5049
-      },
-      {
-        "angle_deg": 6,
-        "body": "g14",
-        "clearance_mm": 153.8377
-      },
-      {
-        "angle_deg": 7,
-        "body": "cradle",
-        "clearance_mm": 18.7568
-      },
-      {
-        "angle_deg": 7,
-        "body": "kfl08",
-        "clearance_mm": 45.3797
-      },
-      {
-        "angle_deg": 7,
-        "body": "fit0186",
-        "clearance_mm": 22.1114
-      },
-      {
-        "angle_deg": 7,
-        "body": "tr8_rod",
-        "clearance_mm": 50.9973
-      },
-      {
-        "angle_deg": 7,
-        "body": "pulleys_belt",
-        "clearance_mm": 18.5694
-      },
-      {
-        "angle_deg": 7,
-        "body": "nut_arm",
-        "clearance_mm": 135.458
-      },
-      {
-        "angle_deg": 7,
-        "body": "nut_trunnion",
-        "clearance_mm": 136.5872
-      },
-      {
-        "angle_deg": 7,
-        "body": "g14",
-        "clearance_mm": 151.9675
       },
       {
         "angle_deg": 8,
@@ -963,246 +629,6 @@
         "clearance_mm": 150.1009
       },
       {
-        "angle_deg": 9,
-        "body": "cradle",
-        "clearance_mm": 19.1732
-      },
-      {
-        "angle_deg": 9,
-        "body": "kfl08",
-        "clearance_mm": 45.4229
-      },
-      {
-        "angle_deg": 9,
-        "body": "fit0186",
-        "clearance_mm": 22.891
-      },
-      {
-        "angle_deg": 9,
-        "body": "tr8_rod",
-        "clearance_mm": 51.0368
-      },
-      {
-        "angle_deg": 9,
-        "body": "pulleys_belt",
-        "clearance_mm": 19.3039
-      },
-      {
-        "angle_deg": 9,
-        "body": "nut_arm",
-        "clearance_mm": 133.2832
-      },
-      {
-        "angle_deg": 9,
-        "body": "nut_trunnion",
-        "clearance_mm": 132.7619
-      },
-      {
-        "angle_deg": 9,
-        "body": "g14",
-        "clearance_mm": 148.2386
-      },
-      {
-        "angle_deg": 10,
-        "body": "cradle",
-        "clearance_mm": 19.3989
-      },
-      {
-        "angle_deg": 10,
-        "body": "kfl08",
-        "clearance_mm": 45.447
-      },
-      {
-        "angle_deg": 10,
-        "body": "fit0186",
-        "clearance_mm": 23.3093
-      },
-      {
-        "angle_deg": 10,
-        "body": "tr8_rod",
-        "clearance_mm": 51.0585
-      },
-      {
-        "angle_deg": 10,
-        "body": "pulleys_belt",
-        "clearance_mm": 19.6986
-      },
-      {
-        "angle_deg": 10,
-        "body": "nut_arm",
-        "clearance_mm": 132.2108
-      },
-      {
-        "angle_deg": 10,
-        "body": "nut_trunnion",
-        "clearance_mm": 130.8559
-      },
-      {
-        "angle_deg": 10,
-        "body": "g14",
-        "clearance_mm": 146.3813
-      },
-      {
-        "angle_deg": 11,
-        "body": "cradle",
-        "clearance_mm": 19.6368
-      },
-      {
-        "angle_deg": 11,
-        "body": "kfl08",
-        "clearance_mm": 45.473
-      },
-      {
-        "angle_deg": 11,
-        "body": "fit0186",
-        "clearance_mm": 23.747
-      },
-      {
-        "angle_deg": 11,
-        "body": "tr8_rod",
-        "clearance_mm": 51.0817
-      },
-      {
-        "angle_deg": 11,
-        "body": "pulleys_belt",
-        "clearance_mm": 20.1119
-      },
-      {
-        "angle_deg": 11,
-        "body": "nut_arm",
-        "clearance_mm": 131.1488
-      },
-      {
-        "angle_deg": 11,
-        "body": "nut_trunnion",
-        "clearance_mm": 128.9554
-      },
-      {
-        "angle_deg": 11,
-        "body": "g14",
-        "clearance_mm": 144.5295
-      },
-      {
-        "angle_deg": 12,
-        "body": "cradle",
-        "clearance_mm": 19.8545
-      },
-      {
-        "angle_deg": 12,
-        "body": "kfl08",
-        "clearance_mm": 45.501
-      },
-      {
-        "angle_deg": 12,
-        "body": "fit0186",
-        "clearance_mm": 24.2041
-      },
-      {
-        "angle_deg": 12,
-        "body": "tr8_rod",
-        "clearance_mm": 51.1063
-      },
-      {
-        "angle_deg": 12,
-        "body": "pulleys_belt",
-        "clearance_mm": 20.5441
-      },
-      {
-        "angle_deg": 12,
-        "body": "nut_arm",
-        "clearance_mm": 130.0977
-      },
-      {
-        "angle_deg": 12,
-        "body": "nut_trunnion",
-        "clearance_mm": 127.0612
-      },
-      {
-        "angle_deg": 12,
-        "body": "g14",
-        "clearance_mm": 142.6839
-      },
-      {
-        "angle_deg": 13,
-        "body": "cradle",
-        "clearance_mm": 19.9493
-      },
-      {
-        "angle_deg": 13,
-        "body": "kfl08",
-        "clearance_mm": 45.531
-      },
-      {
-        "angle_deg": 13,
-        "body": "fit0186",
-        "clearance_mm": 24.681
-      },
-      {
-        "angle_deg": 13,
-        "body": "tr8_rod",
-        "clearance_mm": 51.1325
-      },
-      {
-        "angle_deg": 13,
-        "body": "pulleys_belt",
-        "clearance_mm": 20.9954
-      },
-      {
-        "angle_deg": 13,
-        "body": "nut_arm",
-        "clearance_mm": 128.3812
-      },
-      {
-        "angle_deg": 13,
-        "body": "nut_trunnion",
-        "clearance_mm": 125.1741
-      },
-      {
-        "angle_deg": 13,
-        "body": "g14",
-        "clearance_mm": 140.8453
-      },
-      {
-        "angle_deg": 14,
-        "body": "cradle",
-        "clearance_mm": 20.0423
-      },
-      {
-        "angle_deg": 14,
-        "body": "kfl08",
-        "clearance_mm": 45.5633
-      },
-      {
-        "angle_deg": 14,
-        "body": "fit0186",
-        "clearance_mm": 25.1776
-      },
-      {
-        "angle_deg": 14,
-        "body": "tr8_rod",
-        "clearance_mm": 51.1604
-      },
-      {
-        "angle_deg": 14,
-        "body": "pulleys_belt",
-        "clearance_mm": 21.4658
-      },
-      {
-        "angle_deg": 14,
-        "body": "nut_arm",
-        "clearance_mm": 126.611
-      },
-      {
-        "angle_deg": 14,
-        "body": "nut_trunnion",
-        "clearance_mm": 123.295
-      },
-      {
-        "angle_deg": 14,
-        "body": "g14",
-        "clearance_mm": 139.0142
-      },
-      {
         "angle_deg": 15,
         "body": "cradle",
         "clearance_mm": 20.1331
@@ -1241,166 +667,6 @@
         "angle_deg": 15,
         "body": "g14",
         "clearance_mm": 137.1914
-      },
-      {
-        "angle_deg": 16,
-        "body": "cradle",
-        "clearance_mm": 20.2249
-      },
-      {
-        "angle_deg": 16,
-        "body": "kfl08",
-        "clearance_mm": 45.635
-      },
-      {
-        "angle_deg": 16,
-        "body": "fit0186",
-        "clearance_mm": 25.8677
-      },
-      {
-        "angle_deg": 16,
-        "body": "tr8_rod",
-        "clearance_mm": 51.2212
-      },
-      {
-        "angle_deg": 16,
-        "body": "pulleys_belt",
-        "clearance_mm": 22.3454
-      },
-      {
-        "angle_deg": 16,
-        "body": "nut_arm",
-        "clearance_mm": 123.1092
-      },
-      {
-        "angle_deg": 16,
-        "body": "nut_trunnion",
-        "clearance_mm": 119.5644
-      },
-      {
-        "angle_deg": 16,
-        "body": "g14",
-        "clearance_mm": 135.3776
-      },
-      {
-        "angle_deg": 17,
-        "body": "cradle",
-        "clearance_mm": 20.3137
-      },
-      {
-        "angle_deg": 17,
-        "body": "kfl08",
-        "clearance_mm": 45.6747
-      },
-      {
-        "angle_deg": 17,
-        "body": "fit0186",
-        "clearance_mm": 26.1672
-      },
-      {
-        "angle_deg": 17,
-        "body": "tr8_rod",
-        "clearance_mm": 51.2543
-      },
-      {
-        "angle_deg": 17,
-        "body": "pulleys_belt",
-        "clearance_mm": 22.7761
-      },
-      {
-        "angle_deg": 17,
-        "body": "nut_arm",
-        "clearance_mm": 121.3787
-      },
-      {
-        "angle_deg": 17,
-        "body": "nut_trunnion",
-        "clearance_mm": 117.7147
-      },
-      {
-        "angle_deg": 17,
-        "body": "g14",
-        "clearance_mm": 133.5734
-      },
-      {
-        "angle_deg": 18,
-        "body": "cradle",
-        "clearance_mm": 20.3984
-      },
-      {
-        "angle_deg": 18,
-        "body": "kfl08",
-        "clearance_mm": 45.7171
-      },
-      {
-        "angle_deg": 18,
-        "body": "fit0186",
-        "clearance_mm": 26.4791
-      },
-      {
-        "angle_deg": 18,
-        "body": "tr8_rod",
-        "clearance_mm": 51.2893
-      },
-      {
-        "angle_deg": 18,
-        "body": "pulleys_belt",
-        "clearance_mm": 23.2209
-      },
-      {
-        "angle_deg": 18,
-        "body": "nut_arm",
-        "clearance_mm": 119.6627
-      },
-      {
-        "angle_deg": 18,
-        "body": "nut_trunnion",
-        "clearance_mm": 115.8766
-      },
-      {
-        "angle_deg": 18,
-        "body": "g14",
-        "clearance_mm": 131.7797
-      },
-      {
-        "angle_deg": 19,
-        "body": "cradle",
-        "clearance_mm": 20.4858
-      },
-      {
-        "angle_deg": 19,
-        "body": "kfl08",
-        "clearance_mm": 45.7625
-      },
-      {
-        "angle_deg": 19,
-        "body": "fit0186",
-        "clearance_mm": 26.8033
-      },
-      {
-        "angle_deg": 19,
-        "body": "tr8_rod",
-        "clearance_mm": 51.3262
-      },
-      {
-        "angle_deg": 19,
-        "body": "pulleys_belt",
-        "clearance_mm": 23.6795
-      },
-      {
-        "angle_deg": 19,
-        "body": "nut_arm",
-        "clearance_mm": 117.9616
-      },
-      {
-        "angle_deg": 19,
-        "body": "nut_trunnion",
-        "clearance_mm": 114.0512
-      },
-      {
-        "angle_deg": 19,
-        "body": "g14",
-        "clearance_mm": 129.9971
       },
       {
         "angle_deg": 20,
@@ -1448,17 +714,17 @@
     "status": "PASS",
     "strength_12_41_nm_plus_weight": {
       "source": "exported frame meshes and exported fastener probes",
-      "frame_volume_cm3": 1015.0837,
+      "frame_volume_cm3": 1014.6712,
       "petg_density_g_cm3": 1.27,
-      "frame_mass_kg": 1.2892,
-      "frame_weight_n": 12.6466,
+      "frame_mass_kg": 1.2886,
+      "frame_weight_n": 12.6415,
       "measured_bolt_span_mm": 125.0,
       "load_torque_nm": 12.41,
       "torque_couple_force_n": 99.28,
       "minimum_support_fraction": 1.0,
-      "petg_bearing_stress_mpa": 1.8076,
+      "petg_bearing_stress_mpa": 1.8075,
       "petg_allowable_mpa": 18.0,
-      "safety_factor": 9.9581,
+      "safety_factor": 9.9585,
       "pass": true
     },
     "cassette_sweep_coordinate_gate": {

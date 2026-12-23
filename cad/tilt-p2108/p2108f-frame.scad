@@ -140,9 +140,9 @@ module p108f_cheek(side=1){
       }
     }
     translate([0,0,-1])cylinder(d=8.4,h=12); // M8 main pivot, clamped to cheek
-    // D13.2 x7 counterbore contains the M8 head plus keyed encoder spigot;
-    // nothing projects into the 5 mm axial A1 gap.
-    translate([0,0,-.1])cylinder(d=13.2,h=7.1);
+    // D16.4 x5 counterbore receives the ISO 7089 washer and part of the
+    // DIN 985 nut while preserving 5 mm of cheek below the washer.
+    translate([0,0,-.1])cylinder(d=16.4,h=5.1);
     // Direct Y-axis cheek/deck joints; no inward flange enters the A1 or the
     // fixed cassette envelope.
     for(x=[90,110])translate([x,-2,-1])cylinder(d=4.6,h=12);

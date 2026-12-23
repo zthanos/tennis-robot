@@ -103,8 +103,9 @@ module p108f_cradle(){
     // Exact purchased KFL08 envelope: coplanar seating is allowed, volume
     // interference is not.
     p108f_kfl08();
-    // Same rule for the shifted GT2 hardware envelope.
-    p108f_pulleys_belt();
+    // A 2.2 mm CAD offset preserves at least 2.0 mm on the tessellated mesh
+    // around both pulleys and the belt, so the cradle cannot rub them.
+    p108f_pulleys_belt_clearance(2.2);
   }
 }
 
@@ -139,9 +140,14 @@ module p108f_nut_arm(){
         translate([0,y,101])cube([24,4,18],center=true);
         translate([0,y,110])rotate([90,0,0])cylinder(d=20,h=4,center=true);
       }
+      // Four long M3 bosses stop at the PCB inner face. The board and the
+      // separate outer clamp are therefore bolted directly to the nut arm.
+      for(x=[-8,8],z=[102,118])
+        translate([x,-212.8,z])rotate([90,0,0])cylinder(d=6,h=13.8,center=true);
     }
     for(x=[-13,13],y=[-193,-167])translate([x,y,59])cylinder(d=4.6,h=10);
     for(y=[-204,-156])p108f_yhole([0,y,110],4.6,6);
+    for(x=[-8,8],z=[102,118])p108f_yhole([x,-212.8,z],3.2,16);
     // Real swept opening: Ø26 gives the Ø22 G14 flange 2 mm radial
     // clearance, while the long slot clears Tr8 through the full stroke.
     hull(){
@@ -152,8 +158,7 @@ module p108f_nut_arm(){
 }
 
 // Fixed pivot cassette: the Ø34 boss and 608ZZ sit inboard of each cheek.
-// Only the thin encoder stack uses the 11.5 mm outboard axial window; its
-// fixed twin-post bridge stops 1 mm before the drive-wheel half-space.
+// The two sides are mirrored; only Y- retains the actuator-console relief.
 module p108f_fixed_cassette(side=1){
   yc=side*227.5;
   difference(){
@@ -175,40 +180,33 @@ module p108f_fixed_cassette(side=1){
           sphere(r=.4,$fn=8);
         }
       }
-      // Two outboard encoder-bridge lugs stay inboard of the cheek and
-      // outside its R40 swept pivot profile.
-      if(side>0)for(dz=[-12,12])hull(){
-        p108e_yboss([P[0]-17,227.5,P[2]+dz],12,10.2);
-        p108e_yboss([P[0]-45,227.5,P[2]+dz],12,10.2);
-      }
     }
     for(z=[80,114])p108e_yboss([258,side*206.8,z],4.6,12);
     // 608ZZ press seat Ø22.2 x7.2 and M8 running/assembly axis.
     p108e_yboss([P[0],yc,P[2]],22.2,7.2);
     p108e_yboss([P[0],yc,P[2]],8.4,14);
-    // Two M4 axes attach the fixed encoder bridge to this new cassette.
-    // They terminate before the moving cheek and add no arch/chassis hole.
-    if(side>0)for(dz=[-12,12])p108e_yboss([P[0]-45,227.5,P[2]+dz],4.2,12);
+    // The low head and Ø13 spacer stop on the 608 inner ring; these two
+    // service bores prevent either from bearing on the printed cassette.
+    p108e_yboss([P[0],side*222.25,P[2]],13.7,3.5);
+    p108e_yboss([P[0],side*232.75,P[2]],13.4,3.5);
   }
 }
 
 module p108f_as5600_mount(){
   difference(){
     union(){
-      // PCB plate: world Y252.1..254.5 after installation.
-      translate([-11.5,-11.5,0])cube([23,23,2.4]);
-      // Twin R46 posts pass outside the cheek sweep.  Their inner faces
-      // meet the cassette lugs at world Y232.6; the outer bridge supports
-      // the board without entering the drive-wheel half-space Y>=255.5.
-      for(y=[-12,12])translate([-45,y,-19.5])cylinder(d=10,h=21.9);
-      hull(){
-        for(y=[-12,12])translate([-45,y,0])cylinder(d=10,h=2.4);
-        translate([0,0,0])cylinder(d=18,h=2.4);
+      // 28 x 28 x 1.6 perimeter plate. Its inner face meets, but does not
+      // enter, the measured outer face of the existing 2.6 mm PCB model.
+      difference(){translate([-14,-14,0])cube([28,28,1.6]);translate([-12,-12,-1])cube([24,24,4]);}
+      // Four connected pads clamp only the PCB mounting-hole annuli. The
+      // nut-arm bosses end at the opposite PCB face and never cross it.
+      for(x=[-8,8],y=[-8,8])hull(){
+        translate([x,y,0])cylinder(d=6,h=1.6);
+        translate([x<0?-12:12,y,0])cylinder(d=4,h=1.6);
       }
     }
-    translate([0,0,-1])cylinder(d=15,h=5);
-    for(x=[-8,8],y=[-8,8])translate([x,y,-1])cylinder(d=3.2,h=7);
-    for(y=[-12,12])translate([-45,y,-21])cylinder(d=4.2,h=25);
+    translate([0,0,-1])cylinder(d=17,h=21);
+    for(x=[-8,8],y=[-8,8])translate([x,y,-1])cylinder(d=3.2,h=5);
   }
 }
 module p108f_magnet_cap(){
@@ -220,12 +218,31 @@ module p108f_magnet_cap(){
 
 // Purchased/reference hardware envelopes.
 module p108f_608(){difference(){cylinder(d=22,h=7,center=true);cylinder(d=8.05,h=9,center=true);}}
-module p108f_m8_shaft(side=1){
-  // M8x16 shoulder stack.  The low 4 mm head is recessed 3 mm below the
-  // outer cheek face; the non-magnetic encoder cap keys into the remaining
-  // counterbore on Y+.
-  color([.72,.74,.76])p108e_yboss([P[0],side*229,P[2]],8,16);
-  color([.55,.57,.60])p108e_yboss([P[0],side*239,P[2]],13,4);
+module p108f_m8_bolt_washer(side=1){
+  // ISO 7380-1 M8x25 low head: head inboard, threaded end outboard.
+  color([.72,.74,.76])p108e_yboss([P[0],side*236.5,P[2]],8,25);
+  color([.55,.57,.60])p108e_yboss([P[0],side*221.8,P[2]],13.5,4.4);
+  // ISO 7089 washer 16 x 1.6 and DIN 985 nyloc AF13 x 8.  Both enter the
+  // 5 mm cheek counterbore, leaving 5 mm printed material below the washer.
+  color([.62,.64,.67])p108e_yboss([P[0],side*239.8,P[2]],16,1.6);
+}
+module p108f_m8_shaft(side=1){p108f_m8_bolt_washer(side);p108f_m8_spacer(side);p108f_m8_nyloc(side);}
+module p108f_m8_spacer(side=1){
+  color([.48,.50,.53])difference(){
+    p108e_yboss([P[0],side*232.5,P[2]],13,3);
+    p108e_yboss([P[0],side*232.5,P[2]],8.3,4);
+  }
+}
+module p108f_m8_nyloc(side=1){
+  color([.58,.60,.63])difference(){
+    translate([P[0],side*244.6,P[2]])rotate([90,0,0])cylinder(d=15.02,h=8,center=true,$fn=6);
+    p108e_yboss([P[0],side*244.6,P[2]],8,9);
+  }
+}
+// Purchased M4 trunnion pin. In screw-local coordinates +Y maps toward
+// world Y-, so the pin crosses the outer ear and ends at local Y=-214.2.
+module p108f_encoder_pin(){
+  color([.66,.68,.71])translate([0,24.3,0])rotate([90,0,0])cylinder(d=4,h=15,center=true);
 }
 module p108f_kfl08(){
   color([.42,.45,.48])difference(){
@@ -253,16 +270,14 @@ module p108f_pulleys_belt(){
     hull()for(p=[[0,0],p108f_dd(centres)])translate(p)circle(r=5.4);
   }
 }
+module p108f_pulleys_belt_clearance(clearance=2){
+  minkowski(){p108f_pulleys_belt();sphere(r=clearance,$fn=12);}
+}
 
 module p108f_pivot_assembly(a=angle){
   color([.13,.36,.66])for(s=[-1,1])p108f_fixed_cassette(s);
   color([.45,.47,.50])for(s=[-1,1])translate([P[0],s*227.5,P[2]])rotate([90,0,0])p108f_608();
   for(s=[-1,1])p108f_m8_shaft(s);
-  // Board and magnet are on the +Y side but inward of the cheek/drive wheel.
-  color([.12,.58,.28])translate([P[0],252.1,P[2]])rotate([-90,0,0])p108f_as5600_mount();
-  translate([P[0],251.3,P[2]])rotate([90,0,0])p108e_as5600_board();
-  // Magnet face Y248.0, chip face Y249.5: measured nominal gap 1.5 mm.
-  p108f_moving(a)color([.76,.18,.62])translate([0,241,0])rotate([-90,0,0])p108f_magnet_cap();
 }
 
 module p108f_actuator(a=angle){
@@ -274,10 +289,16 @@ module p108f_actuator(a=angle){
     color([.72,.74,.76])p108f_tr8();
     p108f_pulleys_belt();
   }
-  p108f_moving(a)color([.68,.22,.74])p108f_nut_arm();
+  p108f_moving(a){
+    color([.68,.22,.74])p108f_nut_arm();
+    color([.12,.58,.28])translate([0,-224.5,110])rotate([-90,0,0])p108f_as5600_mount();
+    translate([0,-222.1,110])rotate([-90,0,0])p108e_as5600_board();
+  }
   p108f_screw_pose(a,p108f_gp(a)){
     color([.68,.22,.74])p108f_nut_trunnion();
     p108f_g14();
+    p108f_encoder_pin();
+    color([.76,.18,.62])translate([0,31.8,0])rotate([-90,0,0])p108f_magnet_cap();
   }
 }
 

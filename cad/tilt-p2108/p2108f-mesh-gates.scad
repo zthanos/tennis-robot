@@ -31,8 +31,8 @@ module mg_body(name,a=angle){
   else if(name=="console_outboard")p108f_console_outboard();
   else if(name=="cassette_L")p108f_fixed_cassette(-1);
   else if(name=="cassette_R")p108f_fixed_cassette(1);
-  else if(name=="as5600_mount")translate([P[0],252.1,P[2]])rotate([-90,0,0])p108f_as5600_mount();
-  else if(name=="as5600_board")translate([P[0],251.3,P[2]])rotate([90,0,0])p108e_as5600_board();
+  else if(name=="as5600_mount")mg_moving(a)translate([0,-224.5,110])rotate([-90,0,0])p108f_as5600_mount();
+  else if(name=="as5600_board")mg_moving(a)translate([0,-222.1,110])rotate([-90,0,0])p108e_as5600_board();
   else if(name=="bearing_L")translate([P[0],-227.5,P[2]])rotate([90,0,0])p108f_608();
   else if(name=="bearing_R")translate([P[0],227.5,P[2]])rotate([90,0,0])p108f_608();
   else if(name=="cradle")p108f_screw_pose(a)p108f_cradle();
@@ -43,10 +43,20 @@ module mg_body(name,a=angle){
   else if(name=="nut_arm")mg_moving(a)p108f_nut_arm();
   else if(name=="nut_trunnion")p108f_screw_pose(a,p108f_gp(a))p108f_nut_trunnion();
   else if(name=="g14")p108f_screw_pose(a,p108f_gp(a))p108f_g14();
-  else if(name=="shaft_L")p108f_m8_shaft(-1);
-  else if(name=="shaft_R")p108f_m8_shaft(1);
-  else if(name=="magnet_cap")mg_moving(a)translate([0,241,0])rotate([-90,0,0])p108f_magnet_cap();
-  else if(name=="magnet")mg_moving(a)translate([0,247,0])rotate([90,0,0])cylinder(d=4,h=2,center=true);
+  else if(name=="shaft_L")p108f_m8_bolt_washer(-1);
+  else if(name=="shaft_R")p108f_m8_bolt_washer(1);
+  else if(name=="pivot_spacer_L")p108f_m8_spacer(-1);
+  else if(name=="pivot_spacer_R")p108f_m8_spacer(1);
+  else if(name=="pivot_nut_L")p108f_m8_nyloc(-1);
+  else if(name=="pivot_nut_R")p108f_m8_nyloc(1);
+  else if(name=="encoder_pin")p108f_screw_pose(a,p108f_gp(a))p108f_encoder_pin();
+  else if(name=="magnet_cap")p108f_screw_pose(a,p108f_gp(a))translate([0,31.8,0])rotate([-90,0,0])p108f_magnet_cap();
+  else if(name=="magnet")p108f_screw_pose(a,p108f_gp(a))translate([0,37.8,0])rotate([90,0,0])cylinder(d=4,h=2,center=true);
+  // Exported exclusion envelopes for the two dimensional-clearance gates.
+  else if(name=="a1_L")mg_moving(a)translate([0,-207,0])cube([40,20,40],center=true);
+  else if(name=="a1_R")mg_moving(a)translate([0,207,0])cube([40,20,40],center=true);
+  else if(name=="drive_wheel_L")translate([P[0],-265.5,P[2]])cube([50,20,50],center=true);
+  else if(name=="drive_wheel_R")translate([P[0],265.5,P[2]])cube([50,20,50],center=true);
   else if(name=="upper_deck_L")mg_moving(a)translate([0,0,52])mirror([0,1,0])p108f_upper_deck_half(-1);
   else if(name=="upper_deck_R")mg_moving(a)translate([0,0,52])p108f_upper_deck_half(1);
   else if(name=="lower_pocket_L")mg_moving(a)translate([0,0,-14])mirror([0,1,0])p108f_lower_pocket_half();

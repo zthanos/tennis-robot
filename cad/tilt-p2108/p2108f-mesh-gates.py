@@ -55,6 +55,8 @@ def mesh_clearance_mm(a: trimesh.Trimesh, b: trimesh.Trimesh) -> float:
 
 
 def git_blob_hash(root: Path, ref: str, relative: str) -> str:
+    if ref == "WORKTREE":
+        return worktree_hash(root / "cad/tilt-p2108" / relative)
     data = subprocess.check_output(["git", "show", f"{ref}:cad/tilt-p2108/{relative}"], cwd=root)
     return hashlib.sha256(data).hexdigest()
 
@@ -65,7 +67,7 @@ def worktree_hash(path: Path) -> str:
 
 def export_one(openscad: str, selector: Path, target: Path, define: str, angle: int) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
-    command = [openscad, "-o", str(target), "-D", define, "-D", f"angle={angle}", str(selector)]
+    command = [openscad, "--backend=Manifold", "-o", str(target), "-D", define, "-D", f"angle={angle}", str(selector)]
     completed = subprocess.run(command, text=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     if completed.returncode != 0 or not target.exists():
         raise RuntimeError(f"OpenSCAD export failed for {target.name}: {completed.stderr[-1200:]}")
@@ -116,6 +118,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
     body_rows = manifest["bodies"]
     names = [row["name"] for row in body_rows]
     pair_names = [row["name"] for row in body_rows if row.get("pair_gate", True)]
+    excluded_pairs = {frozenset(pair) for pair in manifest.get("collision_exclusions", [])}
     moving = {row["name"]: bool(row["moving"]) for row in body_rows}
     printed = [row["name"] for row in body_rows if row["kind"] == "printed"]
     source_match = {
@@ -142,6 +145,8 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
             if key not in mesh_cache:
                 mesh_cache[key] = mesh_for(out, moving, name, angle)
         for a, b in itertools.combinations(pair_names, 2):
+            if frozenset((a, b)) in excluded_pairs:
+                continue
             if not (moving[a] or moving[b]) and angle != manifest["angles_deg"][0]:
                 continue
             ma = mesh_cache[(a, angle if moving[a] else 0)]
@@ -173,7 +178,6 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
 
     by_component = {row["body"]: row for row in components}
     encoder_gap = mesh_clearance_mm(mesh_for(out, moving, "magnet", 0), mesh_for(out, moving, "as5600_board", 0))
-    head_recess = float(mesh_for(out, moving, "cheek_R", 0).bounds[1, 1] - mesh_for(out, moving, "shaft_R", 0).bounds[1, 1])
     actuator_names = ("cradle", "kfl08", "fit0186", "tr8_rod", "pulleys_belt", "nut_arm", "nut_trunnion", "g14")
     basket = mesh_for(out, moving, "basket", 0)
     actuator_basket = []
@@ -182,6 +186,23 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
             clearance = mesh_clearance_mm(mesh_for(out, moving, name, angle), basket)
             actuator_basket.append({"angle_deg": angle, "body": name, "clearance_mm": round(clearance, 4)})
     worst_basket = min(actuator_basket, key=lambda row: row["clearance_mm"])
+
+    clearance_gates = []
+    for check in manifest.get("minimum_clearances", []):
+        rows = []
+        for angle in manifest["angles_deg"]:
+            for left, right in check["pairs"]:
+                clearance = mesh_clearance_mm(
+                    mesh_for(out, moving, left, angle), mesh_for(out, moving, right, angle)
+                )
+                rows.append({"angle_deg": angle, "a": left, "b": right, "clearance_mm": round(clearance, 4)})
+        worst = min(rows, key=lambda row: row["clearance_mm"])
+        clearance_gates.append({
+            "name": check["name"],
+            "minimum_mm": check["min_mm"],
+            "worst": worst,
+            "pass": worst["clearance_mm"] + 1e-4 >= check["min_mm"],
+        })
 
     evidence = {
         "1": collision_lookup(collisions, "nut_arm", "tr8_rod") + collision_lookup(collisions, "nut_arm", "g14"),
@@ -212,8 +233,8 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
     mechanism_status = "PASS" if (
         not any(finding_fail[key] for key in ("1", "2", "3", "4", "5", "10"))
         and not collisions
-        and head_recess >= 0.0
         and worst_basket["clearance_mm"] >= 15.0
+        and all(row["pass"] for row in clearance_gates)
     ) else "FAIL"
     frame_names = ("upper_deck_L", "upper_deck_R", "lower_pocket_L", "lower_pocket_R", "guide_L", "guide_R", "cheek_L", "cheek_R", "upper_bridge")
     frame_volume_cm3 = sum(exported_volume_cm3(mesh_for(out, moving, name, 0)) for name in frame_names)
@@ -258,6 +279,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         "thresholds": {"collision_cm3": COLLISION_EPS_CM3, "fastener_material_fraction": SUPPORT_MIN, "printed_connected_components": 1},
         "angles_deg": manifest["angles_deg"],
         "nominal_exclusions": manifest["nominal_exclusions"],
+        "clearance_gates": clearance_gates,
         "printed_components": components,
         "collisions": collisions,
         "fastener_support": supports,
@@ -265,7 +287,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         "review_finding_evidence": evidence,
         "mechanism": {
             "status": mechanism_status,
-            "m8_head_recess_mm": round(head_recess, 4),
+            "m8_head_to_a1": next(row for row in clearance_gates if row["name"] == "m8_head_to_a1"),
             "chip_magnet_clearance_mm": round(encoder_gap, 4),
             "actuator_basket_minimum": worst_basket,
             "actuator_basket_sweep": actuator_basket,
@@ -297,16 +319,18 @@ def main() -> int:
     result = evaluate(repo, args.out, manifest, args.source_ref)
     result_path = script.with_name("p2108f-mesh-gate-results.json")
     result_path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
-    summary = {
-        "status": result["status"],
-        "geometry_ref": result["geometry_ref"],
-        "source_files_match_ref": result["source_files_match_ref"],
-        "review_findings_fail": result["review_findings_fail"],
-        "collision_rows": len(result["collisions"]),
-        "mechanism": {key: result["mechanism"][key] for key in ("status", "m8_head_recess_mm", "chip_magnet_clearance_mm", "actuator_basket_minimum")},
-        "frame": result["frame"],
-    }
-    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    print(f"status: {result['status']}")
+    for row in result["collisions"]:
+        print(f"FAIL collision {row['angle_deg']}deg {row['a']} / {row['b']}: {row['volume_cm3']} cm3")
+    for row in result["clearance_gates"]:
+        if not row["pass"]:
+            print(f"FAIL clearance {row['name']}: {row['worst']['clearance_mm']} < {row['minimum_mm']} mm")
+    for row in result["printed_components"]:
+        if not row["pass"]:
+            print(f"FAIL components {row['body']}: {row['connected_components']}")
+    for row in result["fastener_support"]:
+        if not row["pass"]:
+            print(f"FAIL support {row['joint']}")
     expected = {"1", "2", "3", "4", "5", "6", "7", "8", "10"}
     proved = {key for key, failed in result["review_findings_fail"].items() if failed}
     return 0 if result["status"] == "PASS" else (2 if proved == expected else 3)

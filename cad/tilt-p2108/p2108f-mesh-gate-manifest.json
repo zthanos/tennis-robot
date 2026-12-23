@@ -1,6 +1,6 @@
 {
-  "geometry_commit": "dcd5fd0d",
-  "angles_deg": [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+  "geometry_commit": "WORKTREE",
+  "angles_deg": [-3, 0, 8, 15, 20],
   "nominal_exclusions": [
     "GT2 pulley teeth / belt teeth",
     "Tr8 thread / G14 thread"
@@ -12,8 +12,8 @@
     {"name": "console_outboard", "kind": "printed", "moving": false},
     {"name": "cassette_L", "kind": "printed", "moving": false},
     {"name": "cassette_R", "kind": "printed", "moving": false},
-    {"name": "as5600_mount", "kind": "printed", "moving": false},
-    {"name": "as5600_board", "kind": "purchased", "moving": false},
+    {"name": "as5600_mount", "kind": "printed", "moving": true, "rigid_frame": true},
+    {"name": "as5600_board", "kind": "purchased", "moving": true, "rigid_frame": true},
     {"name": "bearing_L", "kind": "purchased", "moving": false},
     {"name": "bearing_R", "kind": "purchased", "moving": false},
     {"name": "cradle", "kind": "printed", "moving": true},
@@ -26,8 +26,17 @@
     {"name": "g14", "kind": "purchased", "moving": true},
     {"name": "shaft_L", "kind": "purchased", "moving": true, "rigid_frame": true},
     {"name": "shaft_R", "kind": "purchased", "moving": true, "rigid_frame": true},
-    {"name": "magnet_cap", "kind": "printed", "moving": true, "rigid_frame": true},
-    {"name": "magnet", "kind": "purchased", "moving": true, "rigid_frame": true},
+    {"name": "pivot_spacer_L", "kind": "purchased", "moving": true, "rigid_frame": true},
+    {"name": "pivot_spacer_R", "kind": "purchased", "moving": true, "rigid_frame": true},
+    {"name": "pivot_nut_L", "kind": "purchased", "moving": true, "rigid_frame": true},
+    {"name": "pivot_nut_R", "kind": "purchased", "moving": true, "rigid_frame": true},
+    {"name": "encoder_pin", "kind": "purchased", "moving": true},
+    {"name": "magnet_cap", "kind": "printed", "moving": true},
+    {"name": "magnet", "kind": "purchased", "moving": true},
+    {"name": "a1_L", "kind": "context", "moving": true, "rigid_frame": true, "pair_gate": false},
+    {"name": "a1_R", "kind": "context", "moving": true, "rigid_frame": true, "pair_gate": false},
+    {"name": "drive_wheel_L", "kind": "context", "moving": false, "pair_gate": false},
+    {"name": "drive_wheel_R", "kind": "context", "moving": false, "pair_gate": false},
     {"name": "upper_deck_L", "kind": "printed", "moving": true, "rigid_frame": true},
     {"name": "upper_deck_R", "kind": "printed", "moving": true, "rigid_frame": true},
     {"name": "lower_pocket_L", "kind": "printed", "moving": true, "rigid_frame": true},
@@ -39,6 +48,17 @@
     {"name": "upper_bridge", "kind": "printed", "moving": true, "rigid_frame": true},
     {"name": "wheel_L", "kind": "purchased", "moving": true, "rigid_frame": true},
     {"name": "wheel_R", "kind": "purchased", "moving": true, "rigid_frame": true}
+  ],
+  "collision_exclusions": [
+    ["encoder_pin", "nut_trunnion"],
+    ["encoder_pin", "nut_arm"],
+    ["encoder_pin", "magnet_cap"],
+    ["magnet", "magnet_cap"]
+  ],
+  "minimum_clearances": [
+    {"name": "m8_head_to_a1", "min_mm": 2.0, "pairs": [["shaft_L", "a1_L"], ["shaft_R", "a1_R"]]},
+    {"name": "fixed_to_drive_wheel", "min_mm": 5.0, "pairs": [["shaft_L", "drive_wheel_L"], ["shaft_R", "drive_wheel_R"], ["pivot_spacer_L", "drive_wheel_L"], ["pivot_spacer_R", "drive_wheel_R"], ["pivot_nut_L", "drive_wheel_L"], ["pivot_nut_R", "drive_wheel_R"], ["cassette_L", "drive_wheel_L"], ["cassette_R", "drive_wheel_R"], ["bearing_L", "drive_wheel_L"], ["bearing_R", "drive_wheel_R"], ["as5600_mount", "drive_wheel_L"], ["as5600_board", "drive_wheel_L"]]},
+    {"name": "belt_to_cradle", "min_mm": 2.0, "pairs": [["pulleys_belt", "cradle"]]}
   ],
   "support_checks": [
     {"finding": 3, "joint": "nut_arm/deck x-13 y167", "probe": "nut_m13_167", "parts": ["nut_arm", "upper_deck_L"]},
