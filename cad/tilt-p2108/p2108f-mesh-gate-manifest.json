@@ -20,6 +20,13 @@
     {"name": "cradle", "kind": "printed", "moving": true},
     {"name": "kfl08", "kind": "purchased", "moving": true},
     {"name": "fit0186", "kind": "purchased", "moving": true},
+    {"name": "motor_screws", "kind": "purchased", "moving": true},
+    {"name": "kfl_screw_plus", "kind": "purchased", "moving": true},
+    {"name": "kfl_screw_minus", "kind": "purchased", "moving": true},
+    {"name": "low_switch_screw", "kind": "purchased", "moving": false},
+    {"name": "low_switch_pin", "kind": "purchased", "moving": false},
+    {"name": "cheek_deck_screw_20", "kind": "purchased", "moving": true, "rigid_frame": true},
+    {"name": "cheek_deck_screw_145", "kind": "purchased", "moving": true, "rigid_frame": true},
     {"name": "tr8_rod", "kind": "purchased", "moving": true},
     {"name": "pulleys_belt", "kind": "purchased", "moving": true},
     {"name": "nut_arm", "kind": "printed", "moving": true},
@@ -70,7 +77,13 @@
   "minimum_clearances": [
     {"name": "m8_head_to_a1", "min_mm": 2.0, "pairs": [["shaft_L", "a1_L"], ["shaft_R", "a1_R"]]},
     {"name": "fixed_to_drive_wheel", "min_mm": 5.0, "pairs": [["shaft_L", "drive_wheel_L"], ["shaft_R", "drive_wheel_R"], ["pivot_spacer_L", "drive_wheel_L"], ["pivot_spacer_R", "drive_wheel_R"], ["pivot_nut_L", "drive_wheel_L"], ["pivot_nut_R", "drive_wheel_R"], ["cassette_L", "drive_wheel_L"], ["cassette_R", "drive_wheel_R"], ["bearing_L", "drive_wheel_L"], ["bearing_R", "drive_wheel_R"], ["as5600_mount", "drive_wheel_L"], ["as5600_board", "drive_wheel_L"]]},
+    {"name": "limit_head_to_drive_wheel", "min_mm": 5.0, "pairs": [["limit_pin_L", "drive_wheel_L"], ["limit_pin_R", "drive_wheel_R"]]},
     {"name": "low_switch_to_real_a1", "min_mm": 1.0, "pairs": [["microswitch_body_low", "wheel_L"], ["microswitch_body_low", "upper_deck_L"]]},
+    {"name": "low_switch_fixings_to_a1_and_deck", "min_mm": 1.0, "pairs": [["low_switch_screw", "wheel_L"], ["low_switch_pin", "wheel_L"], ["low_switch_screw", "upper_deck_L"], ["low_switch_pin", "upper_deck_L"]]},
+    {"name": "low_switch_fixings_to_cheek", "min_mm": 1.0, "pairs": [["low_switch_screw", "cheek_L"], ["low_switch_pin", "cheek_L"]]},
+    {"name": "belt_to_kfl_screws", "min_mm": 2.0, "pairs": [["pulleys_belt", "kfl_screw_plus"], ["pulleys_belt", "kfl_screw_minus"]]},
+    {"name": "belt_to_motor_screws", "min_mm": 2.0, "pairs": [["pulleys_belt", "motor_screws"]]},
+    {"name": "motor_to_consoles", "min_mm": 5.0, "pairs": [["fit0186", "console_inboard"], ["fit0186", "console_outboard"]]},
     {"name": "belt_to_cradle", "min_mm": 2.0, "pairs": [["pulleys_belt", "cradle"]]}
   ],
   "bearing_checks": [

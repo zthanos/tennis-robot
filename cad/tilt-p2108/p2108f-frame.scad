@@ -32,7 +32,9 @@ module f_beam2d(a,b,w=14){hull(){translate(a)circle(d=w);translate(b)circle(d=w)
 
 // Fixed-cassette volume expressed in moving coordinates at every operating
 // degree. A real 0.4 mm radial manufacturing clearance is part of the cut.
-module p108f_cassette_sweep_local(part_z=0){
+// $fn is pinned: at the file default of 48 the Minkowski fails inside CGAL and
+// the relief silently disappears from the exported part.
+module p108f_cassette_sweep_local(part_z=0,$fn=36){
   // Inverse of p108f_moving(a), then shifted into the part module's own Z.
   // The convex hull of both end poses is a conservative envelope for the
   // monotonic 23-degree rotation; both fixed cassettes are included.
@@ -87,6 +89,38 @@ module p108f_upper_deck_half(side=1){
     for(x=[20,145])translate([x,235,4])rotate([90,0,0])cylinder(d=4.6,h=20,center=true);
     // The negative-Y deck alone carries the moving G14 arm.
     if(side<0)for(x=[-13,13],y=[167,193])translate([x,y,-1])cylinder(d=4.6,h=upper_h+2);
+    if(side<0){
+      // Everything ends on the existing Z=60 seating plane, which becomes
+      // the one flat print face (only the two boss crowns are trimmed).
+      translate([-60,0,upper_h])cube([300,300,20]);
+      // The cheek screws otherwise end in a blind hole: a standard M4 nut
+      // drops in from the Z=60 face, 4 mm behind the joint, and the hole runs
+      // 1.5 mm deeper so that an M4x20 tip cannot bottom out.
+      for(x=[20,145])translate([x,0,4]){
+        translate([0,230,0])rotate([90,0,0])cylinder(d=8.4,h=3.6,$fn=6);
+        translate([-3.65,226.4,0])cube([7.3,3.6,20]);
+        translate([0,226,0])rotate([90,0,0])cylinder(d=4.6,h=2.5);
+      }
+    }
+  }
+}
+
+module p108f_upper_deck_L_print(){
+  // Installed (mirrored) hand, turned over so the Z=60 face lies on the bed.
+  translate([0,0,upper_h])rotate([180,0,0])mirror([0,1,0])p108f_upper_deck_half(-1);
+}
+module p108f_cheek_L_print(){
+  // Installed (mirrored) hand with the inner |Y|234 joint face on the bed.
+  translate([0,0,10])rotate([180,0,0])mirror([0,1,0])p108f_cheek(-1);
+}
+
+module p108f_cheek_deck_screw(x=20){
+  // Moving frame, installed Y-: M4x20, washer 0.8, head outside; nut in slot.
+  translate([x,0,upper_z+4]){
+    translate([0,-224.8,0])rotate([90,0,0])cylinder(d=4,h=20);
+    translate([0,-244,0])rotate([90,0,0])cylinder(d=9,h=.8);
+    translate([0,-244.8,0])rotate([90,0,0])cylinder(d=7,h=4);
+    translate([0,-226.7,0])rotate([90,0,0])cylinder(d=8.08,h=3.2,$fn=6);
   }
 }
 
@@ -125,11 +159,12 @@ module p108f_upper_bridge(){
 
 module p108f_frame_standoff(){difference(){cylinder(d=14,h=42);translate([0,0,-1])cylinder(d=4.6,h=44);}}
 module p108f_limit_tongue_plan(){
-  // R55 maximum envelope, with 8 mm of PETG around the M6 axis.  The inner
-  // pad overlaps the existing cheek outline, so this remains one print.
+  // The D17 end pad leaves 2.55 mm around the 11.9 mm nut pocket.  Its small
+  // radial crown is the only portion outside R55; the rest stays inside the
+  // Stage-2 envelope and the inner pad keeps this a single print.
   hull(){
     translate([18*cos(152.5),18*sin(152.5)])circle(d=18);
-    translate([48*cos(152.5),48*sin(152.5)])circle(d=14);
+    translate([48*cos(152.5),48*sin(152.5)])circle(d=17);
   }
 }
 module p108f_limit_tongue_feature(){linear_extrude(10)p108f_limit_tongue_plan();}
@@ -159,6 +194,11 @@ module p108f_cheek(side=1){
     for(x=[90,110])translate([x,-2,-1])cylinder(d=4.6,h=12);
     for(x=[20,145])translate([x,56,-1])cylinder(d=4.6,h=12);
     translate([48*cos(152.5),48*sin(152.5),-1])cylinder(d=6.4,h=12);
+    // M6 standard nut enters from the installed inner face and remains fully
+    // inside the 10 mm tongue (|Y|234..239.2).  The 4.8 mm outer skin retains
+    // it while the bolt head and washer stay on the outside.  D11.9 = AF10.3,
+    // so an AF10 nut can really be pushed into a printed pocket.
+    translate([48*cos(152.5),48*sin(152.5),4.8])cylinder(d=11.9,h=6,$fn=6);
   }
 }
 
@@ -214,7 +254,7 @@ module p108f_frame(a=angle,e=explode){
 
 module p108f_stage1_assembly(a=angle,e=explode){p108f_motion_assembly(a);p108f_frame(a,e);}
 
-if(part=="upper_deck_L")p108f_upper_deck_half(-1);
+if(part=="upper_deck_L")p108f_upper_deck_L_print();
 else if(part=="upper_deck_R")p108f_upper_deck_half(1);
 else if(part=="lower_pocket_L")p108f_lower_pocket_half();
 else if(part=="lower_pocket_R")p108f_lower_pocket_half();
@@ -222,7 +262,7 @@ else if(part=="upper_bridge")p108f_upper_bridge();
 else if(part=="frame_standoff")p108f_frame_standoff();
 else if(part=="guide_L")translate([0,0,10])p108f_guide(-1);
 else if(part=="guide_R")translate([0,0,10])p108f_guide(1);
-else if(part=="cheek_L")translate([0,0,38])p108f_cheek(-1);
+else if(part=="cheek_L")p108f_cheek_L_print();
 else if(part=="cheek_R")translate([0,0,38])p108f_cheek(1);
 else if(part=="assembly")p108f_stage1_assembly(angle,explode);
 else assert(false,str("unknown P2-108f frame part: ",part));

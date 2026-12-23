@@ -18,6 +18,7 @@ import trimesh
 
 COLLISION_EPS_CM3 = 1e-5
 SUPPORT_MIN = 0.90
+EXTRA_DEFINES: list[str] = []
 SOURCE_FILES = ("p2108f-motion.scad", "p2108f-frame.scad")
 
 
@@ -67,7 +68,7 @@ def worktree_hash(path: Path) -> str:
 
 def export_one(openscad: str, selector: Path, target: Path, define: str, angle: int) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
-    command = [openscad, "--backend=Manifold", "-o", str(target), "-D", define, "-D", f"angle={angle}", str(selector)]
+    command = [openscad, "--backend=Manifold", "-o", str(target), "-D", define, "-D", f"angle={angle}", *EXTRA_DEFINES, str(selector)]
     completed = subprocess.run(command, text=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     if completed.returncode != 0 or not target.exists():
         raise RuntimeError(f"OpenSCAD export failed for {target.name}: {completed.stderr[-1200:]}")
@@ -212,7 +213,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
     by_component = {row["body"]: row for row in components}
     encoder_gap = mesh_clearance_mm(mesh_for(out, moving, "magnet", 0), mesh_for(out, moving, "as5600_board", 0))
     actuator_names = (
-        "cradle", "kfl08", "fit0186", "tr8_rod", "pulleys_belt", "nut_arm", "nut_trunnion", "g14",
+        "cradle", "kfl08", "kfl_screw_plus", "kfl_screw_minus", "fit0186", "motor_screws", "tr8_rod", "pulleys_belt", "nut_arm", "nut_trunnion", "g14",
         "trunnion_pin_sensor", "trunnion_pin_plain", "trunnion_nut_sensor", "trunnion_nut_plain",
         "cap_nut", "pin_nyloc", "magnet_cap", "magnet",
     )
@@ -462,7 +463,10 @@ def main() -> int:
     parser.add_argument("--jobs", type=int, default=max(1, min(8, os.cpu_count() or 1)))
     parser.add_argument("--source-ref", default="WORKTREE")
     parser.add_argument("--skip-export", action="store_true")
+    parser.add_argument("--centres", type=float, help="belt centre distance other than nominal; writes its own result file into --out")
     args = parser.parse_args()
+    if args.centres is not None:
+        EXTRA_DEFINES.extend(["-D", f"$p108f_c={args.centres}"])
     script = Path(__file__).resolve()
     repo = script.parents[2]
     manifest_path = script.with_name("p2108f-mesh-gate-manifest.json")
@@ -471,6 +475,9 @@ def main() -> int:
         export_meshes(repo, args.out, manifest, args.openscad, args.jobs)
     result = evaluate(repo, args.out, manifest, args.source_ref)
     result_path = script.with_name("p2108f-mesh-gate-results.json")
+    if args.centres is not None:
+        result_path = args.out / "results.json"
+        result["belt_centres_mm"] = args.centres
     result_path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print(f"status: {result['status']}")
     for row in result["collisions"]:

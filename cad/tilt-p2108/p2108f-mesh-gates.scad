@@ -46,7 +46,14 @@ module mg_body(name,a=angle){
   else if(name=="bearing_R")translate([P[0],227.5,P[2]])rotate([90,0,0])p108f_608();
   else if(name=="cradle")p108f_screw_pose(a)p108f_cradle();
   else if(name=="kfl08")p108f_screw_pose(a)p108f_kfl08();
+  else if(name=="kfl_screw_plus")p108f_screw_pose(a)p108f_kfl_screw(1);
+  else if(name=="kfl_screw_minus")p108f_screw_pose(a)p108f_kfl_screw(-1);
+  else if(name=="low_switch_screw")p108f_low_switch_screw();
+  else if(name=="low_switch_pin")p108f_low_switch_pin();
+  else if(name=="cheek_deck_screw_20")mg_moving(a)p108f_cheek_deck_screw(20);
+  else if(name=="cheek_deck_screw_145")mg_moving(a)p108f_cheek_deck_screw(145);
   else if(name=="fit0186")p108f_screw_pose(a)p108f_fit0186();
+  else if(name=="motor_screws")p108f_screw_pose(a)p108f_motor_screws();
   else if(name=="tr8_rod")p108f_screw_pose(a)p108f_tr8();
   else if(name=="pulleys_belt")p108f_screw_pose(a)p108f_pulleys_belt();
   else if(name=="nut_arm")mg_moving(a)p108f_nut_arm();

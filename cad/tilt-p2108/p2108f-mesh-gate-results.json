@@ -78,6 +78,17 @@
       "pass": true
     },
     {
+      "name": "limit_head_to_drive_wheel",
+      "minimum_mm": 5.0,
+      "worst": {
+        "angle_deg": -4,
+        "a": "limit_pin_L",
+        "b": "drive_wheel_L",
+        "clearance_mm": 12.5106
+      },
+      "pass": true
+    },
+    {
       "name": "low_switch_to_real_a1",
       "minimum_mm": 1.0,
       "worst": {
@@ -89,13 +100,68 @@
       "pass": true
     },
     {
+      "name": "low_switch_fixings_to_a1_and_deck",
+      "minimum_mm": 1.0,
+      "worst": {
+        "angle_deg": 21,
+        "a": "low_switch_pin",
+        "b": "wheel_L",
+        "clearance_mm": 5.6981
+      },
+      "pass": true
+    },
+    {
+      "name": "low_switch_fixings_to_cheek",
+      "minimum_mm": 1.0,
+      "worst": {
+        "angle_deg": -4,
+        "a": "low_switch_pin",
+        "b": "cheek_L",
+        "clearance_mm": 2.15
+      },
+      "pass": true
+    },
+    {
+      "name": "belt_to_kfl_screws",
+      "minimum_mm": 2.0,
+      "worst": {
+        "angle_deg": -4,
+        "a": "pulleys_belt",
+        "b": "kfl_screw_minus",
+        "clearance_mm": 2.1
+      },
+      "pass": true
+    },
+    {
+      "name": "belt_to_motor_screws",
+      "minimum_mm": 2.0,
+      "worst": {
+        "angle_deg": -4,
+        "a": "pulleys_belt",
+        "b": "motor_screws",
+        "clearance_mm": 5.522
+      },
+      "pass": true
+    },
+    {
+      "name": "motor_to_consoles",
+      "minimum_mm": 5.0,
+      "worst": {
+        "angle_deg": 8,
+        "a": "fit0186",
+        "b": "console_inboard",
+        "clearance_mm": 18.9554
+      },
+      "pass": true
+    },
+    {
       "name": "belt_to_cradle",
       "minimum_mm": 2.0,
       "worst": {
         "angle_deg": -4,
         "a": "pulleys_belt",
         "b": "cradle",
-        "clearance_mm": 2.1209
+        "clearance_mm": 2.125
       },
       "pass": true
     }
@@ -349,7 +415,7 @@
       "body": "console_inboard",
       "connected_components": 1,
       "component_volumes_cm3": [
-        103.98211
+        103.74781
       ],
       "pass": true
     },
@@ -357,7 +423,7 @@
       "body": "console_outboard",
       "connected_components": 1,
       "component_volumes_cm3": [
-        51.025062
+        50.969581
       ],
       "pass": true
     },
@@ -365,7 +431,7 @@
       "body": "cassette_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        78.3403
+        76.747597
       ],
       "pass": true
     },
@@ -373,7 +439,7 @@
       "body": "cassette_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        82.569465
+        82.435186
       ],
       "pass": true
     },
@@ -389,7 +455,7 @@
       "body": "cradle",
       "connected_components": 1,
       "component_volumes_cm3": [
-        49.183678
+        51.345713
       ],
       "pass": true
     },
@@ -397,7 +463,7 @@
       "body": "nut_arm",
       "connected_components": 1,
       "component_volumes_cm3": [
-        19.889083
+        21.561447
       ],
       "pass": true
     },
@@ -421,7 +487,7 @@
       "body": "upper_deck_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        142.186495
+        141.493776
       ],
       "pass": true
     },
@@ -469,7 +535,7 @@
       "body": "cheek_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        172.259993
+        172.693925
       ],
       "pass": true
     },
@@ -477,7 +543,7 @@
       "body": "cheek_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        172.259993
+        172.693925
       ],
       "pass": true
     },
@@ -657,7 +723,7 @@
         },
         {
           "body": "upper_deck_L",
-          "material_fraction": 1.0,
+          "material_fraction": 0.935,
           "pass": true
         }
       ],
@@ -676,7 +742,7 @@
         },
         {
           "body": "upper_deck_L",
-          "material_fraction": 1.0,
+          "material_fraction": 0.935,
           "pass": true
         }
       ],
@@ -741,7 +807,7 @@
         "body": "nut_arm",
         "connected_components": 1,
         "component_volumes_cm3": [
-          19.889083
+          21.561447
         ],
         "pass": true
       },
@@ -798,17 +864,32 @@
       {
         "angle_deg": -4,
         "body": "cradle",
-        "clearance_mm": 17.1844
+        "clearance_mm": 18.9901
       },
       {
         "angle_deg": -4,
         "body": "kfl08",
-        "clearance_mm": 45.2329
+        "clearance_mm": 36.8306
+      },
+      {
+        "angle_deg": -4,
+        "body": "kfl_screw_plus",
+        "clearance_mm": 69.2378
+      },
+      {
+        "angle_deg": -4,
+        "body": "kfl_screw_minus",
+        "clearance_mm": 34.4942
       },
       {
         "angle_deg": -4,
         "body": "fit0186",
-        "clearance_mm": 19.0667
+        "clearance_mm": 18.2437
+      },
+      {
+        "angle_deg": -4,
+        "body": "motor_screws",
+        "clearance_mm": 18.6284
       },
       {
         "angle_deg": -4,
@@ -878,17 +959,32 @@
       {
         "angle_deg": -3,
         "body": "cradle",
-        "clearance_mm": 17.2839
+        "clearance_mm": 19.052
       },
       {
         "angle_deg": -3,
         "body": "kfl08",
-        "clearance_mm": 45.2414
+        "clearance_mm": 36.8443
+      },
+      {
+        "angle_deg": -3,
+        "body": "kfl_screw_plus",
+        "clearance_mm": 69.2458
+      },
+      {
+        "angle_deg": -3,
+        "body": "kfl_screw_minus",
+        "clearance_mm": 34.5084
       },
       {
         "angle_deg": -3,
         "body": "fit0186",
-        "clearance_mm": 19.2645
+        "clearance_mm": 18.444
+      },
+      {
+        "angle_deg": -3,
+        "body": "motor_screws",
+        "clearance_mm": 18.7612
       },
       {
         "angle_deg": -3,
@@ -958,17 +1054,32 @@
       {
         "angle_deg": 0,
         "body": "cradle",
-        "clearance_mm": 17.63
+        "clearance_mm": 19.2585
       },
       {
         "angle_deg": 0,
         "body": "kfl08",
-        "clearance_mm": 45.2718
+        "clearance_mm": 36.8933
+      },
+      {
+        "angle_deg": 0,
+        "body": "kfl_screw_plus",
+        "clearance_mm": 69.2741
+      },
+      {
+        "angle_deg": 0,
+        "body": "kfl_screw_minus",
+        "clearance_mm": 34.5592
       },
       {
         "angle_deg": 0,
         "body": "fit0186",
-        "clearance_mm": 19.9468
+        "clearance_mm": 19.1352
+      },
+      {
+        "angle_deg": 0,
+        "body": "motor_screws",
+        "clearance_mm": 19.222
       },
       {
         "angle_deg": 0,
@@ -1038,17 +1149,32 @@
       {
         "angle_deg": 8,
         "body": "cradle",
-        "clearance_mm": 18.9593
+        "clearance_mm": 19.9347
       },
       {
         "angle_deg": 8,
         "body": "kfl08",
-        "clearance_mm": 45.4005
+        "clearance_mm": 37.0948
+      },
+      {
+        "angle_deg": 8,
+        "body": "kfl_screw_plus",
+        "clearance_mm": 69.3862
+      },
+      {
+        "angle_deg": 8,
+        "body": "kfl_screw_minus",
+        "clearance_mm": 34.7703
       },
       {
         "angle_deg": 8,
         "body": "fit0186",
-        "clearance_mm": 22.4918
+        "clearance_mm": 21.7176
+      },
+      {
+        "angle_deg": 8,
+        "body": "motor_screws",
+        "clearance_mm": 20.9794
       },
       {
         "angle_deg": 8,
@@ -1118,17 +1244,32 @@
       {
         "angle_deg": 15,
         "body": "cradle",
-        "clearance_mm": 20.1331
+        "clearance_mm": 20.573
       },
       {
         "angle_deg": 15,
         "body": "kfl08",
-        "clearance_mm": 45.5979
+        "clearance_mm": 37.3604
+      },
+      {
+        "angle_deg": 15,
+        "body": "kfl_screw_plus",
+        "clearance_mm": 69.5462
+      },
+      {
+        "angle_deg": 15,
+        "body": "kfl_screw_minus",
+        "clearance_mm": 35.0886
       },
       {
         "angle_deg": 15,
         "body": "fit0186",
-        "clearance_mm": 25.5806
+        "clearance_mm": 24.9731
+      },
+      {
+        "angle_deg": 15,
+        "body": "motor_screws",
+        "clearance_mm": 23.2911
       },
       {
         "angle_deg": 15,
@@ -1198,17 +1339,32 @@
       {
         "angle_deg": 20,
         "body": "cradle",
-        "clearance_mm": 20.5709
+        "clearance_mm": 21.0043
       },
       {
         "angle_deg": 20,
         "body": "kfl08",
-        "clearance_mm": 45.8108
+        "clearance_mm": 37.6425
+      },
+      {
+        "angle_deg": 20,
+        "body": "kfl_screw_plus",
+        "clearance_mm": 69.7187
+      },
+      {
+        "angle_deg": 20,
+        "body": "kfl_screw_minus",
+        "clearance_mm": 35.4277
       },
       {
         "angle_deg": 20,
         "body": "fit0186",
-        "clearance_mm": 27.1399
+        "clearance_mm": 27.9002
+      },
+      {
+        "angle_deg": 20,
+        "body": "motor_screws",
+        "clearance_mm": 25.4411
       },
       {
         "angle_deg": 20,
@@ -1278,17 +1434,32 @@
       {
         "angle_deg": 21,
         "body": "cradle",
-        "clearance_mm": 20.6533
+        "clearance_mm": 21.1047
       },
       {
         "angle_deg": 21,
         "body": "kfl08",
-        "clearance_mm": 45.8624
+        "clearance_mm": 37.7102
+      },
+      {
+        "angle_deg": 21,
+        "body": "kfl_screw_plus",
+        "clearance_mm": 69.7605
+      },
+      {
+        "angle_deg": 21,
+        "body": "kfl_screw_minus",
+        "clearance_mm": 35.5032
       },
       {
         "angle_deg": 21,
         "body": "fit0186",
-        "clearance_mm": 27.4887
+        "clearance_mm": 28.5438
+      },
+      {
+        "angle_deg": 21,
+        "body": "motor_screws",
+        "clearance_mm": 25.9212
       },
       {
         "angle_deg": 21,
@@ -1361,17 +1532,17 @@
     "status": "PASS",
     "strength_12_41_nm_plus_weight": {
       "source": "exported frame meshes and exported fastener probes",
-      "frame_volume_cm3": 1018.3209,
+      "frame_volume_cm3": 1018.4961,
       "petg_density_g_cm3": 1.27,
-      "frame_mass_kg": 1.2933,
-      "frame_weight_n": 12.687,
+      "frame_mass_kg": 1.2935,
+      "frame_weight_n": 12.6891,
       "measured_bolt_span_mm": 125.0,
       "load_torque_nm": 12.41,
       "torque_couple_force_n": 99.28,
-      "minimum_support_fraction": 1.0,
-      "petg_bearing_stress_mpa": 1.8082,
+      "minimum_support_fraction": 0.935,
+      "petg_bearing_stress_mpa": 1.934,
       "petg_allowable_mpa": 18.0,
-      "safety_factor": 9.9545,
+      "safety_factor": 9.3073,
       "pass": true
     },
     "cassette_sweep_coordinate_gate": {

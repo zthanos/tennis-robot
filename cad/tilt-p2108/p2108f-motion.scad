@@ -19,6 +19,25 @@ function p108f_gp(a,p=Nlocal)=[P[0]+p[0]*cos(a)-p[2]*sin(a),p[1],P[2]+p[0]*sin(a
 function p108f_vlen(v)=sqrt(v*v);
 function p108f_u(a)=let(d=p108f_gp(a)-B)d/p108f_vlen(d);
 function p108f_n(a)=let(u=p108f_u(a))[-u[2],0,u[0]];
+// FIT0186 as photographed 2026-12-23 (user: shaft tip 17 mm, far
+// edge 25 mm = offset ~6.5; 7.0 kept nominal).  The body centre lies on the
+// belt line, OUTSIDE the shaft, so an error in the offset only moves the belt
+// centre distance.
+motor_offset=7;
+motor_d=37;
+motor_len=78;
+motor_ring_d=12;
+motor_ring_h=3;
+motor_shaft_len=17;
+motor_pcd=31;
+motor_dir=atan2(-5/6,sqrt(11)/6);
+motor_c=[56.5,64];            // shaft-centre travel of the cradle slots
+// The gate overrides the belt centre distance through $p108f_c.
+function p108f_c()=is_undef($p108f_c)?centres:$p108f_c;
+// Four used holes, as angles from the body centre; the two on the pulley side
+// fall in the shaft opening and stay empty.
+motor_holes=[-90,-30,30,90];
+module p108f_motor_frame(c,z=-20){translate(p108f_dd(c)+[0,0,z])rotate([0,0,motor_dir])children();}
 function p108f_dd(c)=[c*sqrt(11)/6,-c*5/6,0];
 function p108f_rod_length(a)=p108f_vlen(p108f_gp(a)-B);
 function p108f_rod_inclination(a)=atan2(abs(p108f_gp(a)[2]-B[2]),abs(p108f_gp(a)[0]-B[0]));
@@ -66,13 +85,19 @@ module p108f_fixed_fork(){
     }
     for(y=[-205,-155])p108f_yhole([260,y,220],4.6,8);
     for(y=[-206.4,-153.6])p108f_yhole([260,y,220],9.6,3.2);
+    // 1 mm running relief for the KFL08 M5 nuts, which sweep past r 9.5..14
+    // on the motor side of the pivot; 5 mm of ear remains.
+    for(y=[-202.5,-157.5])intersection(){
+      translate([260,y,220])rotate([90,0,0])difference(){cylinder(r=16,h=1,center=true);cylinder(r=8.5,h=2,center=true);}
+      translate([240,y-2,205])cube([16.5,4,35]);
+    }
   }
 }
 module p108f_console_inboard(){union(){translate([0,-221.6,0])p108f_saddle_half(1);p108f_fixed_fork();}}
 module p108f_console_outboard(){
   difference(){
     translate([0,-221.6,0])p108f_saddle_half(-1);
-    for(p=[[242,131],[242,164],[304,128],[280,166]])p108f_yhole([p[0],-237.6,p[1]],9.6,4);
+    for(p=[[242,131],[242,164],[304,128],[280,166]])p108f_yhole([p[0],-238.6,p[1]],9.6,6); // seat Y-235.6, open to the outside
   }
 }
 
@@ -82,23 +107,37 @@ module p108f_cradle(){
   difference(){
     union(){
       hull(){
-        translate([0,0,-21.6])cube([32,56,8],center=true);
-        // Raise only the basket-facing skin 3.5 mm; FIT0186 centre, slots and
-        // screw axes below remain unchanged.  This preserves the full 8 mm
-        // carrier thickness while clearing the P2-105a envelope at -3 deg.
-        for(c=[58,63])translate(p108f_dd(c)+[0,0,-20.6])cylinder(d=50,h=8,center=true);
+        // One flat underside at z=-24.6: print face and washer seat.
+        translate([0,0,-21.1])cube([32,56,7],center=true);
+        for(c=motor_c)p108f_motor_frame(c,-24.6)translate([motor_offset,0,0])cylinder(d=46,h=8);
       }
       for(v=[-18,18]){
-        translate([26,v,7])cube([16,8,62],center=true);
-        translate([18,v,0])cube([24,8,16],center=true);
-        translate([0,v,0])rotate([90,0,0])cylinder(d=20,h=8,center=true);
+        // Ears span |v| 14..21.75: 0.25 mm running clearance per side in the
+        // 44 mm console fork.
+        w=sign(v)*17.875;
+        translate([26,w,6.7])cube([16,7.75,62.6],center=true);
+        translate([18,w,0])cube([24,7.75,16],center=true);
+        translate([0,w,0])rotate([90,0,0])cylinder(d=20,h=7.75,center=true);
       }
     }
-    translate([0,0,-20])cylinder(d=27,h=45,center=true);
-    for(v=[-18,18])translate([0,v,-22])cylinder(d=6.2,h=16,center=true);
-    hull()for(c=[58,63])translate(p108f_dd(c)+[0,0,-25])cylinder(d=37.6,h=24,center=true);
-    for(a=[0:60:300])hull()for(c=[58,63])
-      translate(p108f_dd(c)+[15.5*cos(a),15.5*sin(a),-24])cylinder(d=3.4,h=16,center=true);
+    // Shaft/pulley bore; the KFL08 body recess above it is cut separately.
+    translate([0,0,-42])cylinder(d=20.8,h=45);
+    translate([0,0,-17.6])cylinder(d=27,h=20.1);
+    // KFL08: M5x16 countersunk from below, sunk to z=-23.4 so the head stays
+    // out of the belt; M5 nut on the flange.  The ear is relieved for the nut
+    // (slides in along v) and the tip, keeping >4 mm to the M4 pivot bore.
+    for(v=[-18,18])translate([0,v,0]){
+      translate([0,0,-30])cylinder(d=5.5,h=23.1);
+      translate([0,0,-30])cylinder(d=10.2,h=6.6);
+      translate([0,0,-23.41])cylinder(d1=10.2,d2=5.2,h=2.5);
+      translate([-5.2,-5.2,-13.6])cube([10.4,10.4,4.4]);
+    }
+    // Motor pocket down to the motor face; 4.6 mm floor stays below it.
+    hull()for(c=motor_c)p108f_motor_frame(c)translate([motor_offset,0,0])cylinder(d=motor_d+.6,h=40);
+    // Opening for ring and pulley (the 16 mm pulley passes with the motor).
+    hull()for(c=motor_c)p108f_motor_frame(c,-40)cylinder(r=10.2,h=30);
+    for(a=motor_holes)hull()for(c=motor_c)p108f_motor_frame(c,-40)
+      translate([motor_offset+motor_pcd/2*cos(a),motor_pcd/2*sin(a),0])cylinder(d=3.4,h=30);
     for(v=[-18,18])p108f_yhole([0,v,0],4.6,12);
     // Exact purchased KFL08 envelope: coplanar seating is allowed, volume
     // interference is not.
@@ -138,21 +177,23 @@ module p108f_nut_arm(){
       // Two continuous side rails join the deck plate to both trunnion ears.
       // The central 28 mm channel remains open for Tr8/G14 at every angle.
       for(y=[-204,-156])hull(){
-        translate([-14,y-2,66])cube([28,4,4]);
+        // Foot down to the plate underside: 28x8 mm joint instead of 28x2.
+        translate([-14,y-2,60])cube([28,4,10]);
         translate([0,y,101])rotate([90,0,0])cylinder(d=20,h=4,center=true);
       }
       for(y=[-204,-156]){
         translate([0,y,101])cube([24,4,18],center=true);
         translate([0,y,110])rotate([90,0,0])cylinder(d=20,h=4,center=true);
       }
-      // Four long M3 bosses stop at the PCB inner face. The board and the
+      // Four long M3 bosses reach the PCB inner face (|Y|221.3). The board and the
       // separate outer clamp are therefore bolted directly to the nut arm.
       for(x=[-8,8],z=[102,118])
-        translate([x,-212.8,z])rotate([90,0,0])cylinder(d=6,h=13.8,center=true);
+        translate([x,-213.6,z])rotate([90,0,0])cylinder(d=6,h=15.4,center=true);
     }
     for(x=[-13,13],y=[-193,-167])translate([x,y,59])cylinder(d=4.6,h=10);
     for(y=[-204,-156])p108f_yhole([0,y,110],4.6,6);
-    for(x=[-8,8],z=[102,118])p108f_yhole([x,-212.8,z],3.2,16);
+    // D2.5 pilots: an ordinary M3x12 machine screw cuts its own thread.
+    for(x=[-8,8],z=[102,118])p108f_yhole([x,-213.3,z],2.5,17);
     // Stage-2 swept opening: Ø28 plus longer ends retain the G14 clearance
     // and give the Tr8 rod at least 1 mm at the +21 degree hard limit.
     hull(){
@@ -204,6 +245,34 @@ module p108f_switch_pad_feature(side=1){
         rotate([90,0,0])cylinder(d=3.2,h=h+2,center=true);
   }
 }
+// Low-switch fixing.  Hole A (far from the wheel): M3x16 button screw from the
+// inside, nut in the outer pocket.  Hole B (next to the wheel): no head fits
+// inside, so an M3x12 button screw enters from outside as a locating pin; its
+// head stays captive between the pocket and the cheek.
+low_switch_a=[-11.1,-5.1];
+low_switch_b=[11.1,5.1];
+module p108f_low_switch_pockets(){
+  toward=[-0.5,-0.8660254];
+  p108f_switch_pose(-1)for(k=[[low_switch_a,228.3,5.75],[low_switch_b,230.2,6.0]])
+    hull()for(t=[-1.5,1.5])translate([k[0][0]+t*toward[0],-k[1],k[0][1]+t*toward[1]])
+      rotate([90,0,0])cylinder(d=k[2]/cos(30),h=8,$fn=6);
+  // Re-open both adjustment slots: the limit plate partly refilled them.
+  p108f_switch_pose(-1)for(q=[low_switch_a,low_switch_b])hull()for(t=[-1.5,1.5])
+    translate([q[0]+t*toward[0],-224,q[1]+t*toward[1]])rotate([90,0,0])cylinder(d=3.2,h=10);
+}
+module p108f_low_switch_screw(){
+  color([.70,.72,.75])p108f_switch_pose(-1)translate([low_switch_a[0],0,low_switch_a[1]]){
+    translate([0,-214.5,0])rotate([90,0,0])cylinder(d=3,h=16);
+    translate([0,-212.85,0])rotate([90,0,0])cylinder(d=5.7,h=1.65);
+    translate([0,-228.3,0])rotate([90,0,0])cylinder(d=6.35,h=2.4,$fn=6);
+  }
+}
+module p108f_low_switch_pin(){
+  color([.70,.72,.75])p108f_switch_pose(-1)translate([low_switch_b[0],0,low_switch_b[1]]){
+    translate([0,-218.2,0])rotate([90,0,0])cylinder(d=3,h=12);
+    translate([0,-230.2,0])rotate([90,0,0])cylinder(d=5.7,h=1.65);
+  }
+}
 module p108f_microswitch_body(side=1){
   yc=side<0?-219.65:238.35;
   p108f_switch_pose(side)color([.18,.18,.20])difference(){
@@ -224,13 +293,19 @@ module p108f_microswitch_lever(side=1){
 module p108f_microswitch(side=1){p108f_microswitch_body(side);p108f_microswitch_lever(side);}
 
 module p108f_limit_pin(side=1,a=angle){
-  // M6x40 shank spans cheek, slot and the compact switch lever; the outside
-  // nut/washer is represented without introducing a special collision case.
+  // M6x35 starts under the outside head, on top of the 1.6 mm washer, at
+  // |Y|245.6 and ends at |Y|210.6.  The
+  // standard nut is captive in the tongue's inner-face pocket and never
+  // crosses |Y|234; the head/washer remain serviceable from outside.
   p108f_moving(a){
-    translate([48*cos(152.5),side*226.5,48*sin(152.5)])rotate([90,0,0])
+    translate([48*cos(152.5),side*228.1,48*sin(152.5)])rotate([90,0,0])
       color([.68,.70,.73])cylinder(d=6,h=35,center=true);
-    translate([48*cos(152.5),side*247,48*sin(152.5)])rotate([90,0,0])
+    translate([48*cos(152.5),side*236.6,48*sin(152.5)])rotate([90,0,0])
       color([.58,.60,.63])cylinder(d=11.55,h=5,center=true,$fn=6);
+    translate([48*cos(152.5),side*244.8,48*sin(152.5)])rotate([90,0,0])
+      color([.66,.68,.71])cylinder(d=12,h=1.6,center=true);
+    translate([48*cos(152.5),side*247.3,48*sin(152.5)])rotate([90,0,0])
+      color([.68,.70,.73])cylinder(d=10.5,h=3.4,center=true);
   }
 }
 
@@ -264,7 +339,18 @@ module p108f_fixed_cassette(side=1,stage2_features=true){
         p108f_switch_pad_feature(side);
       }
     }
-    for(z=[80,114])p108e_yboss([258,side*206.8,z],4.6,12);
+    // Through the whole cassette (the old |Y|200.8..212.8 bore left the
+    // inboard 3.8 mm closed).
+    for(z=[80,114])p108e_yboss([258,side*215,z],4.6,40);
+    // Fit onto the printed arch (Y- bench side): no plug in the two recesses of
+    // the knee, no 0.2 mm film behind its flange, 0.25 mm lateral clearance.
+    // The Y seating faces at |Y|203.2 and 211.6 are untouched.
+    if(side<0){
+      for(z=[80,114])p108e_yboss([258,-219.2,z],9.2,32);
+      for(t=[[.25,0,0],[-.25,0,0],[0,0,.25],[0,0,-.25],
+             [0,-.2,0],[0,-.6,0],[0,-1.5,0],[0,-3,0],[0,-5,0],[0,-7,0],[0,-9,0]])
+        translate(t)p293g_arch_assembly();
+    }
     // 608ZZ press seat Ø22.2 x7.2 and M8 running/assembly axis.
     p108e_yboss([P[0],yc,P[2]],22.2,7.2);
     p108e_yboss([P[0],yc,P[2]],8.4,14);
@@ -280,6 +366,7 @@ module p108f_fixed_cassette(side=1,stage2_features=true){
     // nor the plate can refill it.
     if(stage2_features&&side<0)p108f_switch_pose(side)
       translate([0,-215.2,0])cube([29,20,17],center=true);
+    if(stage2_features&&side<0)p108f_low_switch_pockets();
   }
 }
 
@@ -364,7 +451,8 @@ module p108f_pin_nyloc(){
   }
 }
 module p108f_kfl08(){
-  color([.42,.45,.48])difference(){
+  // Flange ears lie on local Y, over the two cradle holes at v=+-18.
+  color([.42,.45,.48])rotate([0,0,90])difference(){
     union(){
       hull()for(x=[-18,18])translate([x,0,-17.5])cylinder(d=10,h=4);
       translate([0,0,-17.5])cylinder(d=27,h=12);
@@ -373,20 +461,48 @@ module p108f_kfl08(){
     for(x=[-18,18])translate([x,0,-18])cylinder(d=6,h=6);
   }
 }
-// Reuse the robot's FIT0186 geometry, flipped so its output points toward the
-// negative local screw axis as in the proven P2-93g packaging study.
-module p108f_fit0186(){translate(p108f_dd(centres)+[0,0,-20])rotate([180,0,0])p108d_fit0186_model();}
+module p108f_kfl_screw(s=1){
+  // M5x16 ISO 10642 (length includes the head) with DIN 934 nut, AF8 x 4.
+  color([.70,.72,.75])translate([0,s*18,0]){
+    translate([0,0,-23.4])cylinder(d=5,h=16);
+    translate([0,0,-23.4])cylinder(d1=10,d2=5,h=2.5);
+    translate([0,0,-13.5])cylinder(d=9.24,h=4,$fn=6);
+  }
+}
+// Purchased motor in cradle coordinates: face at z=-20, body along +z.
+module p108f_fit0186(){
+  p108f_motor_frame(p108f_c()){
+    color([.45,.47,.50])difference(){
+      translate([motor_offset,0,0])cylinder(d=motor_d,h=motor_len);
+      // M3 thread depth is not measured; 5 mm only makes room for the model.
+      for(a=[30:60:330])translate([motor_offset+motor_pcd/2*cos(a),motor_pcd/2*sin(a),-1])cylinder(d=3.2,h=6);
+    }
+    color([.70,.72,.74])translate([0,0,-motor_ring_h])cylinder(d=motor_ring_d,h=motor_ring_h+.01);
+    color([.70,.72,.74])translate([0,0,-motor_shaft_len])intersection(){
+      cylinder(d=6,h=motor_shaft_len);translate([-3,-3,0])cube([5.5,6,motor_shaft_len]);
+    }
+  }
+}
+module p108f_motor_screws(){
+  // Stock M3x8 flanged button head (ISO 7380-2, no washer) on the flat
+  // underside: 8 - 4.6 mm floor = 3.4 mm of thread in the motor.
+  color([.70,.72,.75])p108f_motor_frame(p108f_c(),-24.6)for(a=motor_holes)
+    translate([motor_offset+motor_pcd/2*cos(a),motor_pcd/2*sin(a),0]){
+      cylinder(d=3,h=8);
+      translate([0,0,-1.65])cylinder(d=7,h=1.65);
+    }
+}
 module p108f_tr8(){translate([0,0,-35])cylinder(d=8,h=200);}
 module p108f_g14(){p108e_tr8_nut_model();}
 module p108f_pulleys_belt(){
   // Slide both pulleys and the belt 7.5 mm along their unchanged axes to
   // clear the P2-105a basket; shaft centres and C=60 stay unchanged.
   translate([0,0,-33.5])p108e_gt2_pulley(8);
-  translate(p108f_dd(centres)+[0,0,-33.5])p108e_gt2_pulley(6);
+  translate(p108f_dd(p108f_c())+[0,0,-33.5])p108e_gt2_pulley(6);
   // Hardware envelope: exact pitch-centre distance, conservative belt skin.
   color([.1,.1,.1])translate([0,0,-28.5])linear_extrude(6,center=true)difference(){
-    hull()for(p=[[0,0],p108f_dd(centres)])translate(p)circle(r=7.4);
-    hull()for(p=[[0,0],p108f_dd(centres)])translate(p)circle(r=5.4);
+    hull()for(p=[[0,0],p108f_dd(p108f_c())])translate(p)circle(r=7.4);
+    hull()for(p=[[0,0],p108f_dd(p108f_c())])translate(p)circle(r=5.4);
   }
 }
 module p108f_pulleys_belt_clearance(clearance=2){
@@ -396,6 +512,7 @@ module p108f_pulleys_belt_clearance(clearance=2){
 module p108f_pivot_assembly(a=angle){
   color([.13,.36,.66])for(s=[-1,1])p108f_fixed_cassette(s);
   for(s=[-1,1]){p108f_microswitch(s);p108f_limit_pin(s,a);}
+  p108f_low_switch_screw();p108f_low_switch_pin();
   color([.45,.47,.50])for(s=[-1,1])translate([P[0],s*227.5,P[2]])rotate([90,0,0])p108f_608();
   for(s=[-1,1])p108f_m8_shaft(s);
 }
@@ -405,7 +522,9 @@ module p108f_actuator(a=angle){
   p108f_screw_pose(a){
     color([.68,.22,.74])p108f_cradle();
     p108f_kfl08();
+    for(s=[-1,1])p108f_kfl_screw(s);
     p108f_fit0186();
+    p108f_motor_screws();
     color([.72,.74,.76])p108f_tr8();
     p108f_pulleys_belt();
   }
