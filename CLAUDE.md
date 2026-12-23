@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+Session, budget and STOP rules for every agent: see "Sessions and budget" in `AGENTS.md`.
+
 ## Project Overview
 
 4WD skid-steer tennis robot with a modular PETG v3 chassis and one shared,

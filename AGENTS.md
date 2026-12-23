@@ -1,19 +1,27 @@
 # Repository guidance for coding agents
 
+## Sessions and budget
+
+- One fresh session per approved stage. Start from its brief; the repo, not
+  chat history, is the source of truth.
+- Batch commands and checks in scripts; print short summaries; open full logs
+  only on failure.
+- Re-run a passed check only if its geometry or dependencies changed.
+- Max 2 fix attempts per blocker, then STOP: failed criterion, expected vs
+  measured, parts, angles, what was tried.
+- Never loosen limits, add exclusions or cut coverage to get a PASS.
+- End of stage: 10 lines in the brief (changes, results, open issues, next
+  step), commit, STOP.
+
 ## Execution environment
 
-- The host workspace may be opened from native Windows, but ROS 2 Humble and
-  Gazebo execution belong to the WSL 2 / Linux environment.
-- Do not report ROS-dependent tests as failing merely because `python`, ROS 2,
-  generated message packages, or Linux dependencies are unavailable in native
-  PowerShell.
-- Run ROS 2 builds, node tests, launch checks, and simulation validation from
-  WSL 2, preferably through the repository's Docker Compose services.
-- Native Windows test runs are appropriate only for explicitly ROS-independent
-  modules whose dependencies are available there.
-- When execution is unavailable from the current environment, report the test
-  as "not run in native Windows; requires WSL 2/ROS 2" rather than as a product
-  failure.
+- Canonical stack: ROS 2 Jazzy + Gazebo Harmonic. Native Ubuntu 24.04 is the
+  normal runtime; the Ubuntu 26.04 development PC uses `docker/jazzy/run.sh`.
+- ROS 2 Humble, WSL 2, native Windows and Webots are historical. Do not add
+  compatibility for them.
+- Ask the user before starting a simulation.
+- If ROS 2 is unavailable where you run, report the test as "not run; requires
+  ROS 2 Jazzy" rather than as a product failure.
 
 ## Perception contract
 
