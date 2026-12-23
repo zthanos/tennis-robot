@@ -1,0 +1,3403 @@
+{
+  "gate": "P2-108f exported-mesh audit",
+  "geometry_ref": "dcd5fd0d",
+  "source_files_match_ref": {
+    "p2108f-motion.scad": true,
+    "p2108f-frame.scad": true
+  },
+  "status": "FAIL",
+  "thresholds": {
+    "collision_cm3": 1e-05,
+    "fastener_material_fraction": 0.9,
+    "printed_connected_components": 1
+  },
+  "angles_deg": [
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "nominal_exclusions": [
+    "GT2 pulley teeth / belt teeth",
+    "Tr8 thread / G14 thread"
+  ],
+  "printed_components": [
+    {
+      "body": "console_inboard",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        104.44544
+      ],
+      "pass": true
+    },
+    {
+      "body": "console_outboard",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        51.548392
+      ],
+      "pass": true
+    },
+    {
+      "body": "cassette_L",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        92.352084
+      ],
+      "pass": true
+    },
+    {
+      "body": "cassette_R",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        92.352084
+      ],
+      "pass": true
+    },
+    {
+      "body": "as5600_mount",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        1.085811
+      ],
+      "pass": true
+    },
+    {
+      "body": "cradle",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        51.981801
+      ],
+      "pass": true
+    },
+    {
+      "body": "nut_arm",
+      "connected_components": 3,
+      "component_volumes_cm3": [
+        34.01559,
+        2.201445,
+        2.201445
+      ],
+      "pass": false
+    },
+    {
+      "body": "nut_trunnion",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        9.174135
+      ],
+      "pass": true
+    },
+    {
+      "body": "magnet_cap",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        1.187375
+      ],
+      "pass": true
+    },
+    {
+      "body": "upper_deck_L",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        143.479302
+      ],
+      "pass": true
+    },
+    {
+      "body": "upper_deck_R",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        143.860249
+      ],
+      "pass": true
+    },
+    {
+      "body": "lower_pocket_L",
+      "connected_components": 3,
+      "component_volumes_cm3": [
+        61.61974,
+        50.221168,
+        0.004426
+      ],
+      "pass": false
+    },
+    {
+      "body": "lower_pocket_R",
+      "connected_components": 3,
+      "component_volumes_cm3": [
+        61.61974,
+        50.221168,
+        0.004426
+      ],
+      "pass": false
+    },
+    {
+      "body": "guide_L",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        106.936348
+      ],
+      "pass": true
+    },
+    {
+      "body": "guide_R",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        106.936348
+      ],
+      "pass": true
+    },
+    {
+      "body": "cheek_L",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        163.347937
+      ],
+      "pass": true
+    },
+    {
+      "body": "cheek_R",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        163.347937
+      ],
+      "pass": true
+    },
+    {
+      "body": "upper_bridge",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        53.603165
+      ],
+      "pass": true
+    },
+    {
+      "body": "standoff_L_front",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        5.738162
+      ],
+      "pass": true
+    },
+    {
+      "body": "standoff_L_rear",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        5.738162
+      ],
+      "pass": true
+    },
+    {
+      "body": "standoff_R_front",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        5.738162
+      ],
+      "pass": true
+    },
+    {
+      "body": "standoff_R_rear",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        5.738162
+      ],
+      "pass": true
+    }
+  ],
+  "collisions": [
+    {
+      "angle_deg": -3,
+      "a": "arch",
+      "b": "cassette_L",
+      "volume_cm3": 12.998984
+    },
+    {
+      "angle_deg": -3,
+      "a": "arch",
+      "b": "cassette_R",
+      "volume_cm3": 12.998984
+    },
+    {
+      "angle_deg": -3,
+      "a": "console_inboard",
+      "b": "console_outboard",
+      "volume_cm3": 0.095999
+    },
+    {
+      "angle_deg": -3,
+      "a": "console_inboard",
+      "b": "cassette_L",
+      "volume_cm3": 3.302587
+    },
+    {
+      "angle_deg": -3,
+      "a": "console_outboard",
+      "b": "cassette_L",
+      "volume_cm3": 0.193525
+    },
+    {
+      "angle_deg": -3,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": -3,
+      "a": "as5600_mount",
+      "b": "as5600_board",
+      "volume_cm3": 0.513881
+    },
+    {
+      "angle_deg": -3,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.536738
+    },
+    {
+      "angle_deg": -3,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": -3,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410756
+    },
+    {
+      "angle_deg": -3,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": -3,
+      "a": "nut_arm",
+      "b": "nut_trunnion",
+      "volume_cm3": 0.094371
+    },
+    {
+      "angle_deg": -3,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.000167
+    },
+    {
+      "angle_deg": -3,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": -3,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": -3,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": -3,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": -3,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": -2,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": -2,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.537108
+    },
+    {
+      "angle_deg": -2,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": -2,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410759
+    },
+    {
+      "angle_deg": -2,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": -2,
+      "a": "nut_arm",
+      "b": "nut_trunnion",
+      "volume_cm3": 0.076087
+    },
+    {
+      "angle_deg": -2,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.001272
+    },
+    {
+      "angle_deg": -2,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": -2,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": -2,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": -2,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": -2,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": -1,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": -1,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.53733
+    },
+    {
+      "angle_deg": -1,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": -1,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410761
+    },
+    {
+      "angle_deg": -1,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": -1,
+      "a": "nut_arm",
+      "b": "nut_trunnion",
+      "volume_cm3": 0.059675
+    },
+    {
+      "angle_deg": -1,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.003288
+    },
+    {
+      "angle_deg": -1,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": -1,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": -1,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": -1,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": -1,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 0,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 0,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.537404
+    },
+    {
+      "angle_deg": 0,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 0,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410761
+    },
+    {
+      "angle_deg": 0,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 0,
+      "a": "nut_arm",
+      "b": "nut_trunnion",
+      "volume_cm3": 0.045215
+    },
+    {
+      "angle_deg": 0,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.006234
+    },
+    {
+      "angle_deg": 0,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 0,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 0,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 0,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 0,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 1,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 1,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.53733
+    },
+    {
+      "angle_deg": 1,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 1,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410761
+    },
+    {
+      "angle_deg": 1,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 1,
+      "a": "nut_arm",
+      "b": "nut_trunnion",
+      "volume_cm3": 0.032721
+    },
+    {
+      "angle_deg": 1,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.010172
+    },
+    {
+      "angle_deg": 1,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 1,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 1,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 1,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 1,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 2,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 2,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.537108
+    },
+    {
+      "angle_deg": 2,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 2,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410758
+    },
+    {
+      "angle_deg": 2,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 2,
+      "a": "nut_arm",
+      "b": "nut_trunnion",
+      "volume_cm3": 0.022218
+    },
+    {
+      "angle_deg": 2,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.01506
+    },
+    {
+      "angle_deg": 2,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 2,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 2,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 2,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 2,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 3,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 3,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.536738
+    },
+    {
+      "angle_deg": 3,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 3,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410756
+    },
+    {
+      "angle_deg": 3,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 3,
+      "a": "nut_arm",
+      "b": "nut_trunnion",
+      "volume_cm3": 0.013796
+    },
+    {
+      "angle_deg": 3,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.020894
+    },
+    {
+      "angle_deg": 3,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 3,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 3,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 3,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 3,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 4,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 4,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.536224
+    },
+    {
+      "angle_deg": 4,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 4,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410754
+    },
+    {
+      "angle_deg": 4,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 4,
+      "a": "nut_arm",
+      "b": "nut_trunnion",
+      "volume_cm3": 0.007445
+    },
+    {
+      "angle_deg": 4,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.027657
+    },
+    {
+      "angle_deg": 4,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 4,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 4,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 4,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 4,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 5,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 5,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.535572
+    },
+    {
+      "angle_deg": 5,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 5,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410752
+    },
+    {
+      "angle_deg": 5,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 5,
+      "a": "nut_arm",
+      "b": "nut_trunnion",
+      "volume_cm3": 0.003102
+    },
+    {
+      "angle_deg": 5,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.035304
+    },
+    {
+      "angle_deg": 5,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 5,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 5,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 5,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 5,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 6,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 6,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.534792
+    },
+    {
+      "angle_deg": 6,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 6,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410753
+    },
+    {
+      "angle_deg": 6,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 6,
+      "a": "nut_arm",
+      "b": "nut_trunnion",
+      "volume_cm3": 0.00072
+    },
+    {
+      "angle_deg": 6,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.043809
+    },
+    {
+      "angle_deg": 6,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 6,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 6,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 6,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 6,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 7,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 7,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.533887
+    },
+    {
+      "angle_deg": 7,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 7,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410753
+    },
+    {
+      "angle_deg": 7,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 7,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.000522
+    },
+    {
+      "angle_deg": 7,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.053136
+    },
+    {
+      "angle_deg": 7,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 7,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 7,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 7,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 7,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 8,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 8,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.532861
+    },
+    {
+      "angle_deg": 8,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 8,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410755
+    },
+    {
+      "angle_deg": 8,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 8,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.002674
+    },
+    {
+      "angle_deg": 8,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.063143
+    },
+    {
+      "angle_deg": 8,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 8,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 8,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 8,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 8,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 9,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 9,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.531714
+    },
+    {
+      "angle_deg": 9,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 9,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410758
+    },
+    {
+      "angle_deg": 9,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 9,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.007021
+    },
+    {
+      "angle_deg": 9,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.073503
+    },
+    {
+      "angle_deg": 9,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 9,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 9,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 9,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 9,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 10,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 10,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.530452
+    },
+    {
+      "angle_deg": 10,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 10,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410764
+    },
+    {
+      "angle_deg": 10,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 10,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.014045
+    },
+    {
+      "angle_deg": 10,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.084033
+    },
+    {
+      "angle_deg": 10,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 10,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 10,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 10,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 10,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 11,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 11,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.529081
+    },
+    {
+      "angle_deg": 11,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 11,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410769
+    },
+    {
+      "angle_deg": 11,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 11,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.02426
+    },
+    {
+      "angle_deg": 11,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.094597
+    },
+    {
+      "angle_deg": 11,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 11,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 11,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 11,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 11,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 12,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 12,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.527613
+    },
+    {
+      "angle_deg": 12,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 12,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410778
+    },
+    {
+      "angle_deg": 12,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 12,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.038141
+    },
+    {
+      "angle_deg": 12,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.105119
+    },
+    {
+      "angle_deg": 12,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 12,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 12,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 12,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 12,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028533
+    },
+    {
+      "angle_deg": 13,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 13,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.526048
+    },
+    {
+      "angle_deg": 13,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 13,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410788
+    },
+    {
+      "angle_deg": 13,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 13,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.056215
+    },
+    {
+      "angle_deg": 13,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.115557
+    },
+    {
+      "angle_deg": 13,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 13,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 13,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 13,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 13,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 14,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 14,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.524386
+    },
+    {
+      "angle_deg": 14,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 14,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.4108
+    },
+    {
+      "angle_deg": 14,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 14,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.07908
+    },
+    {
+      "angle_deg": 14,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.125888
+    },
+    {
+      "angle_deg": 14,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 14,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 14,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 14,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 14,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 15,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 15,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.522627
+    },
+    {
+      "angle_deg": 15,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 15,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410815
+    },
+    {
+      "angle_deg": 15,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 15,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.107402
+    },
+    {
+      "angle_deg": 15,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.136088
+    },
+    {
+      "angle_deg": 15,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 15,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 15,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 15,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 15,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 16,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 16,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.520768
+    },
+    {
+      "angle_deg": 16,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 16,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410832
+    },
+    {
+      "angle_deg": 16,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 16,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.14194
+    },
+    {
+      "angle_deg": 16,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.146158
+    },
+    {
+      "angle_deg": 16,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 16,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 16,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 16,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 16,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 17,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 17,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.518808
+    },
+    {
+      "angle_deg": 17,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 17,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410852
+    },
+    {
+      "angle_deg": 17,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 17,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.183566
+    },
+    {
+      "angle_deg": 17,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.156113
+    },
+    {
+      "angle_deg": 17,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 17,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 17,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 17,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 17,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 18,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 18,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.516763
+    },
+    {
+      "angle_deg": 18,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 18,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410876
+    },
+    {
+      "angle_deg": 18,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 18,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.233279
+    },
+    {
+      "angle_deg": 18,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.165956
+    },
+    {
+      "angle_deg": 18,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 18,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 18,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 18,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405161
+    },
+    {
+      "angle_deg": 18,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 19,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 19,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.514664
+    },
+    {
+      "angle_deg": 19,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 19,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410902
+    },
+    {
+      "angle_deg": 19,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 19,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.292231
+    },
+    {
+      "angle_deg": 19,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.175712
+    },
+    {
+      "angle_deg": 19,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 19,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 19,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 19,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 19,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    },
+    {
+      "angle_deg": 20,
+      "a": "cassette_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.088218
+    },
+    {
+      "angle_deg": 20,
+      "a": "as5600_mount",
+      "b": "wheel_R",
+      "volume_cm3": 0.512525
+    },
+    {
+      "angle_deg": 20,
+      "a": "as5600_board",
+      "b": "shaft_R",
+      "volume_cm3": 0.110017
+    },
+    {
+      "angle_deg": 20,
+      "a": "as5600_board",
+      "b": "wheel_R",
+      "volume_cm3": 0.410932
+    },
+    {
+      "angle_deg": 20,
+      "a": "bearing_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.05126
+    },
+    {
+      "angle_deg": 20,
+      "a": "tr8_rod",
+      "b": "nut_arm",
+      "volume_cm3": 0.361757
+    },
+    {
+      "angle_deg": 20,
+      "a": "nut_arm",
+      "b": "g14",
+      "volume_cm3": 0.185426
+    },
+    {
+      "angle_deg": 20,
+      "a": "shaft_L",
+      "b": "wheel_L",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 20,
+      "a": "shaft_R",
+      "b": "magnet_cap",
+      "volume_cm3": 0.171096
+    },
+    {
+      "angle_deg": 20,
+      "a": "shaft_R",
+      "b": "magnet",
+      "volume_cm3": 0.025005
+    },
+    {
+      "angle_deg": 20,
+      "a": "shaft_R",
+      "b": "wheel_R",
+      "volume_cm3": 0.405162
+    },
+    {
+      "angle_deg": 20,
+      "a": "magnet_cap",
+      "b": "wheel_R",
+      "volume_cm3": 0.028532
+    }
+  ],
+  "fastener_support": [
+    {
+      "finding": 3,
+      "joint": "nut_arm/deck x-13 y167",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "nut_arm",
+          "material_fraction": 1.0,
+          "pass": true
+        },
+        {
+          "body": "upper_deck_L",
+          "material_fraction": 0.8204,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 3,
+      "joint": "nut_arm/deck x-13 y193",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "nut_arm",
+          "material_fraction": 1.0,
+          "pass": true
+        },
+        {
+          "body": "upper_deck_L",
+          "material_fraction": 0.8204,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 3,
+      "joint": "nut_arm/deck x13 y167",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "nut_arm",
+          "material_fraction": 1.0,
+          "pass": true
+        },
+        {
+          "body": "upper_deck_L",
+          "material_fraction": 0.1435,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 3,
+      "joint": "nut_arm/deck x13 y193",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "nut_arm",
+          "material_fraction": 1.0,
+          "pass": true
+        },
+        {
+          "body": "upper_deck_L",
+          "material_fraction": 0.634,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 7,
+      "joint": "cheek_L/lower x100",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "cheek_L",
+          "material_fraction": 0.0,
+          "pass": false
+        },
+        {
+          "body": "lower_pocket_L",
+          "material_fraction": 1.0,
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 7,
+      "joint": "cheek_L/lower x115",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "cheek_L",
+          "material_fraction": 0.0,
+          "pass": false
+        },
+        {
+          "body": "lower_pocket_L",
+          "material_fraction": 0.7251,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 7,
+      "joint": "cheek_R/lower x100",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "cheek_R",
+          "material_fraction": 0.0,
+          "pass": false
+        },
+        {
+          "body": "lower_pocket_R",
+          "material_fraction": 1.0,
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 7,
+      "joint": "cheek_R/lower x115",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "cheek_R",
+          "material_fraction": 0.0,
+          "pass": false
+        },
+        {
+          "body": "lower_pocket_R",
+          "material_fraction": 0.7251,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 8,
+      "joint": "standoff_L_front/upper",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "standoff_L_front",
+          "material_fraction": 1.0,
+          "pass": true
+        },
+        {
+          "body": "upper_deck_L",
+          "material_fraction": 0.0,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 8,
+      "joint": "standoff_L_front/lower",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "standoff_L_front",
+          "material_fraction": 1.0,
+          "pass": true
+        },
+        {
+          "body": "lower_pocket_L",
+          "material_fraction": 0.0,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 8,
+      "joint": "standoff_R_front/upper",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "standoff_R_front",
+          "material_fraction": 1.0,
+          "pass": true
+        },
+        {
+          "body": "upper_deck_R",
+          "material_fraction": 0.0,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "finding": 8,
+      "joint": "standoff_R_front/lower",
+      "probe_volume_cm3": 0.061607,
+      "available_probe_volume_per_part_cm3": 0.030803,
+      "parts": [
+        {
+          "body": "standoff_R_front",
+          "material_fraction": 1.0,
+          "pass": true
+        },
+        {
+          "body": "lower_pocket_R",
+          "material_fraction": 0.0,
+          "pass": false
+        }
+      ],
+      "pass": false
+    }
+  ],
+  "review_findings_fail": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "10": true
+  },
+  "review_finding_evidence": {
+    "1": [
+      {
+        "angle_deg": 7,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.000522
+      },
+      {
+        "angle_deg": 8,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.002674
+      },
+      {
+        "angle_deg": 9,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.007021
+      },
+      {
+        "angle_deg": 10,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.014045
+      },
+      {
+        "angle_deg": 11,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.02426
+      },
+      {
+        "angle_deg": 12,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.038141
+      },
+      {
+        "angle_deg": 13,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.056215
+      },
+      {
+        "angle_deg": 14,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.07908
+      },
+      {
+        "angle_deg": 15,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.107402
+      },
+      {
+        "angle_deg": 16,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.14194
+      },
+      {
+        "angle_deg": 17,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.183566
+      },
+      {
+        "angle_deg": 18,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.233279
+      },
+      {
+        "angle_deg": 19,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.292231
+      },
+      {
+        "angle_deg": 20,
+        "a": "tr8_rod",
+        "b": "nut_arm",
+        "volume_cm3": 0.361757
+      },
+      {
+        "angle_deg": -3,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.000167
+      },
+      {
+        "angle_deg": -2,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.001272
+      },
+      {
+        "angle_deg": -1,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.003288
+      },
+      {
+        "angle_deg": 0,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.006234
+      },
+      {
+        "angle_deg": 1,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.010172
+      },
+      {
+        "angle_deg": 2,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.01506
+      },
+      {
+        "angle_deg": 3,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.020894
+      },
+      {
+        "angle_deg": 4,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.027657
+      },
+      {
+        "angle_deg": 5,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.035304
+      },
+      {
+        "angle_deg": 6,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.043809
+      },
+      {
+        "angle_deg": 7,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.053136
+      },
+      {
+        "angle_deg": 8,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.063143
+      },
+      {
+        "angle_deg": 9,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.073503
+      },
+      {
+        "angle_deg": 10,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.084033
+      },
+      {
+        "angle_deg": 11,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.094597
+      },
+      {
+        "angle_deg": 12,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.105119
+      },
+      {
+        "angle_deg": 13,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.115557
+      },
+      {
+        "angle_deg": 14,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.125888
+      },
+      {
+        "angle_deg": 15,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.136088
+      },
+      {
+        "angle_deg": 16,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.146158
+      },
+      {
+        "angle_deg": 17,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.156113
+      },
+      {
+        "angle_deg": 18,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.165956
+      },
+      {
+        "angle_deg": 19,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.175712
+      },
+      {
+        "angle_deg": 20,
+        "a": "nut_arm",
+        "b": "g14",
+        "volume_cm3": 0.185426
+      }
+    ],
+    "2": {
+      "components": {
+        "body": "nut_arm",
+        "connected_components": 3,
+        "component_volumes_cm3": [
+          34.01559,
+          2.201445,
+          2.201445
+        ],
+        "pass": false
+      },
+      "trunnion_collisions": [
+        {
+          "angle_deg": -3,
+          "a": "nut_arm",
+          "b": "nut_trunnion",
+          "volume_cm3": 0.094371
+        },
+        {
+          "angle_deg": -2,
+          "a": "nut_arm",
+          "b": "nut_trunnion",
+          "volume_cm3": 0.076087
+        },
+        {
+          "angle_deg": -1,
+          "a": "nut_arm",
+          "b": "nut_trunnion",
+          "volume_cm3": 0.059675
+        },
+        {
+          "angle_deg": 0,
+          "a": "nut_arm",
+          "b": "nut_trunnion",
+          "volume_cm3": 0.045215
+        },
+        {
+          "angle_deg": 1,
+          "a": "nut_arm",
+          "b": "nut_trunnion",
+          "volume_cm3": 0.032721
+        },
+        {
+          "angle_deg": 2,
+          "a": "nut_arm",
+          "b": "nut_trunnion",
+          "volume_cm3": 0.022218
+        },
+        {
+          "angle_deg": 3,
+          "a": "nut_arm",
+          "b": "nut_trunnion",
+          "volume_cm3": 0.013796
+        },
+        {
+          "angle_deg": 4,
+          "a": "nut_arm",
+          "b": "nut_trunnion",
+          "volume_cm3": 0.007445
+        },
+        {
+          "angle_deg": 5,
+          "a": "nut_arm",
+          "b": "nut_trunnion",
+          "volume_cm3": 0.003102
+        },
+        {
+          "angle_deg": 6,
+          "a": "nut_arm",
+          "b": "nut_trunnion",
+          "volume_cm3": 0.00072
+        }
+      ]
+    },
+    "3": [
+      {
+        "finding": 3,
+        "joint": "nut_arm/deck x-13 y167",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "nut_arm",
+            "material_fraction": 1.0,
+            "pass": true
+          },
+          {
+            "body": "upper_deck_L",
+            "material_fraction": 0.8204,
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "finding": 3,
+        "joint": "nut_arm/deck x-13 y193",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "nut_arm",
+            "material_fraction": 1.0,
+            "pass": true
+          },
+          {
+            "body": "upper_deck_L",
+            "material_fraction": 0.8204,
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "finding": 3,
+        "joint": "nut_arm/deck x13 y167",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "nut_arm",
+            "material_fraction": 1.0,
+            "pass": true
+          },
+          {
+            "body": "upper_deck_L",
+            "material_fraction": 0.1435,
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "finding": 3,
+        "joint": "nut_arm/deck x13 y193",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "nut_arm",
+            "material_fraction": 1.0,
+            "pass": true
+          },
+          {
+            "body": "upper_deck_L",
+            "material_fraction": 0.634,
+            "pass": false
+          }
+        ],
+        "pass": false
+      }
+    ],
+    "4": [
+      {
+        "angle_deg": -3,
+        "a": "arch",
+        "b": "cassette_L",
+        "volume_cm3": 12.998984
+      },
+      {
+        "angle_deg": -3,
+        "a": "arch",
+        "b": "cassette_R",
+        "volume_cm3": 12.998984
+      }
+    ],
+    "5": [
+      {
+        "angle_deg": -3,
+        "a": "console_inboard",
+        "b": "cassette_L",
+        "volume_cm3": 3.302587
+      },
+      {
+        "angle_deg": -3,
+        "a": "console_outboard",
+        "b": "cassette_L",
+        "volume_cm3": 0.193525
+      }
+    ],
+    "6": {
+      "lower_pocket_L": {
+        "body": "lower_pocket_L",
+        "connected_components": 3,
+        "component_volumes_cm3": [
+          61.61974,
+          50.221168,
+          0.004426
+        ],
+        "pass": false
+      },
+      "lower_pocket_R": {
+        "body": "lower_pocket_R",
+        "connected_components": 3,
+        "component_volumes_cm3": [
+          61.61974,
+          50.221168,
+          0.004426
+        ],
+        "pass": false
+      }
+    },
+    "7": [
+      {
+        "finding": 7,
+        "joint": "cheek_L/lower x100",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "cheek_L",
+            "material_fraction": 0.0,
+            "pass": false
+          },
+          {
+            "body": "lower_pocket_L",
+            "material_fraction": 1.0,
+            "pass": true
+          }
+        ],
+        "pass": false
+      },
+      {
+        "finding": 7,
+        "joint": "cheek_L/lower x115",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "cheek_L",
+            "material_fraction": 0.0,
+            "pass": false
+          },
+          {
+            "body": "lower_pocket_L",
+            "material_fraction": 0.7251,
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "finding": 7,
+        "joint": "cheek_R/lower x100",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "cheek_R",
+            "material_fraction": 0.0,
+            "pass": false
+          },
+          {
+            "body": "lower_pocket_R",
+            "material_fraction": 1.0,
+            "pass": true
+          }
+        ],
+        "pass": false
+      },
+      {
+        "finding": 7,
+        "joint": "cheek_R/lower x115",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "cheek_R",
+            "material_fraction": 0.0,
+            "pass": false
+          },
+          {
+            "body": "lower_pocket_R",
+            "material_fraction": 0.7251,
+            "pass": false
+          }
+        ],
+        "pass": false
+      }
+    ],
+    "8": [
+      {
+        "finding": 8,
+        "joint": "standoff_L_front/upper",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "standoff_L_front",
+            "material_fraction": 1.0,
+            "pass": true
+          },
+          {
+            "body": "upper_deck_L",
+            "material_fraction": 0.0,
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "finding": 8,
+        "joint": "standoff_L_front/lower",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "standoff_L_front",
+            "material_fraction": 1.0,
+            "pass": true
+          },
+          {
+            "body": "lower_pocket_L",
+            "material_fraction": 0.0,
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "finding": 8,
+        "joint": "standoff_R_front/upper",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "standoff_R_front",
+            "material_fraction": 1.0,
+            "pass": true
+          },
+          {
+            "body": "upper_deck_R",
+            "material_fraction": 0.0,
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "finding": 8,
+        "joint": "standoff_R_front/lower",
+        "probe_volume_cm3": 0.061607,
+        "available_probe_volume_per_part_cm3": 0.030803,
+        "parts": [
+          {
+            "body": "standoff_R_front",
+            "material_fraction": 1.0,
+            "pass": true
+          },
+          {
+            "body": "lower_pocket_R",
+            "material_fraction": 0.0,
+            "pass": false
+          }
+        ],
+        "pass": false
+      }
+    ],
+    "10": [
+      {
+        "angle_deg": -3,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": -2,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": -1,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 0,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 1,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 2,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 3,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 4,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 5,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 6,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 7,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 8,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 9,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 10,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 11,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 12,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 13,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 14,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 15,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 16,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 17,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 18,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 19,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": 20,
+        "a": "shaft_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.171096
+      },
+      {
+        "angle_deg": -3,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": -2,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": -1,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 0,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 1,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 2,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 3,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 4,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 5,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 6,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 7,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 8,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 9,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 10,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 11,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 12,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 13,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 14,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 15,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 16,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 17,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 18,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 19,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": 20,
+        "a": "as5600_board",
+        "b": "shaft_R",
+        "volume_cm3": 0.110017
+      },
+      {
+        "angle_deg": -3,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": -2,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": -1,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 0,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 1,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 2,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 3,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 4,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 5,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 6,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 7,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 8,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 9,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 10,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 11,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 12,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 13,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 14,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 15,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 16,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 17,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 18,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 19,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": 20,
+        "a": "cassette_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.088218
+      },
+      {
+        "angle_deg": -3,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": -2,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": -1,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 0,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 1,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 2,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 3,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 4,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 5,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 6,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 7,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 8,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 9,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 10,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 11,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 12,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 13,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 14,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 15,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 16,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 17,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 18,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 19,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      },
+      {
+        "angle_deg": 20,
+        "a": "bearing_R",
+        "b": "magnet_cap",
+        "volume_cm3": 0.05126
+      }
+    ]
+  }
+}

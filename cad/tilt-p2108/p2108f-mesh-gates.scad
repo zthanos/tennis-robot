@@ -1,0 +1,78 @@
+// P2-108f mesh gate selectors. QA only: never a manufacturing export.
+use <p2108f-frame.scad>
+use <p2108f-motion.scad>
+use <p2108e-real-wheel-bench.scad>
+use <../arch-tilt-p293/p293g-tilt-candidate.scad>
+
+body="";
+probe="";
+angle=0;
+$fn=36;
+P=[387,0,51.837363636];
+
+module mg_moving(a=angle){p108f_moving(a)children();}
+module mg_annulus_z(p,z){mg_moving()translate([p[0],p[1],z-.5])difference(){cylinder(r=5,h=1);cylinder(r=2.3,h=1.2);}}
+module mg_annulus_y(side,x,z){
+  mg_moving()translate([x,side*234,z])rotate([90,0,0])difference(){cylinder(r=5,h=1,center=true);cylinder(r=2.3,h=1.2,center=true);}
+}
+module mg_standoff_probe(side,x,z){mg_annulus_z([x,side*210],z);}
+
+module mg_body(name,a=angle){
+  if(name=="arch")p293g_arch_assembly();
+  else if(name=="console_inboard")p108f_console_inboard();
+  else if(name=="console_outboard")p108f_console_outboard();
+  else if(name=="cassette_L")p108f_fixed_cassette(-1);
+  else if(name=="cassette_R")p108f_fixed_cassette(1);
+  else if(name=="as5600_mount")translate([P[0],211,P[2]])rotate([-90,0,0])p108f_as5600_mount();
+  else if(name=="as5600_board")translate([P[0],212,P[2]])rotate([-90,0,0])p108e_as5600_board();
+  else if(name=="bearing_L")translate([P[0],-227.5,P[2]])rotate([90,0,0])p108f_608();
+  else if(name=="bearing_R")translate([P[0],227.5,P[2]])rotate([90,0,0])p108f_608();
+  else if(name=="cradle")p108f_screw_pose(a)p108f_cradle();
+  else if(name=="kfl08")p108f_screw_pose(a)p108f_kfl08();
+  else if(name=="fit0186")p108f_screw_pose(a)p108f_fit0186();
+  else if(name=="tr8_rod")p108f_screw_pose(a)p108f_tr8();
+  else if(name=="pulleys_belt")p108f_screw_pose(a)p108f_pulleys_belt();
+  else if(name=="nut_arm")mg_moving(a)p108f_nut_arm();
+  else if(name=="nut_trunnion")p108f_screw_pose(a,p108f_gp(a))p108f_nut_trunnion();
+  else if(name=="g14")p108f_screw_pose(a,p108f_gp(a))p108f_g14();
+  else if(name=="shaft_L")p108f_m8_shaft(-1);
+  else if(name=="shaft_R")p108f_m8_shaft(1);
+  else if(name=="magnet_cap")mg_moving(a)translate([0,214.5,0])rotate([-90,0,0])p108f_magnet_cap();
+  else if(name=="magnet")mg_moving(a)translate([0,224.4,0])rotate([90,0,0])cylinder(d=4,h=2,center=true);
+  else if(name=="upper_deck_L")mg_moving(a)translate([0,0,52])mirror([0,1,0])p108f_upper_deck_half(-1);
+  else if(name=="upper_deck_R")mg_moving(a)translate([0,0,52])p108f_upper_deck_half(1);
+  else if(name=="lower_pocket_L")mg_moving(a)translate([0,0,-14])mirror([0,1,0])p108f_lower_pocket_half();
+  else if(name=="lower_pocket_R")mg_moving(a)translate([0,0,-14])p108f_lower_pocket_half();
+  else if(name=="guide_L")mg_moving(a)p108f_guide(-1);
+  else if(name=="guide_R")mg_moving(a)p108f_guide(1);
+  else if(name=="cheek_L")mg_moving(a)translate([0,-244,0])rotate([-90,0,0])mirror([0,1,0])p108f_cheek(-1);
+  else if(name=="cheek_R")mg_moving(a)translate([0,244,0])rotate([90,0,0])p108f_cheek(1);
+  else if(name=="upper_bridge")mg_moving(a)translate([0,0,60])p108f_upper_bridge();
+  else if(name=="standoff_L_front")mg_moving(a)translate([-27,-210,10])p108f_frame_standoff();
+  else if(name=="standoff_L_rear")mg_moving(a)translate([137,-210,10])p108f_frame_standoff();
+  else if(name=="standoff_R_front")mg_moving(a)translate([-27,210,10])p108f_frame_standoff();
+  else if(name=="standoff_R_rear")mg_moving(a)translate([137,210,10])p108f_frame_standoff();
+  else if(name=="wheel_L")mg_moving(a)p108f_static_wheel(-1);
+  else if(name=="wheel_R")mg_moving(a)p108f_static_wheel(1);
+  else assert(false,str("unknown mesh-gate body: ",name));
+}
+
+module mg_probe(name){
+  if(name=="nut_m13_167")mg_annulus_z([-13,-167],60);
+  else if(name=="nut_m13_193")mg_annulus_z([-13,-193],60);
+  else if(name=="nut_p13_167")mg_annulus_z([13,-167],60);
+  else if(name=="nut_p13_193")mg_annulus_z([13,-193],60);
+  else if(name=="cheek_L_100_low")mg_annulus_y(-1,100,-2);
+  else if(name=="cheek_L_115_low")mg_annulus_y(-1,115,-2);
+  else if(name=="cheek_R_100_low")mg_annulus_y(1,100,-2);
+  else if(name=="cheek_R_115_low")mg_annulus_y(1,115,-2);
+  else if(name=="standoff_L_front_upper")mg_standoff_probe(-1,-27,52);
+  else if(name=="standoff_L_front_lower")mg_standoff_probe(-1,-27,10);
+  else if(name=="standoff_R_front_upper")mg_standoff_probe(1,-27,52);
+  else if(name=="standoff_R_front_lower")mg_standoff_probe(1,-27,10);
+  else assert(false,str("unknown mesh-gate probe: ",name));
+}
+
+if(body!="")mg_body(body,angle);
+else if(probe!="")mg_probe(probe);
+else assert(false,"set body or probe");

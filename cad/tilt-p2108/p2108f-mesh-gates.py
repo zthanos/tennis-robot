@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Mesh-derived P2-108f connectivity, collision and fastener-support gates."""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import hashlib
+import itertools
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import trimesh
+
+
+COLLISION_EPS_CM3 = 1e-5
+SUPPORT_MIN = 0.90
+SOURCE_FILES = ("p2108f-motion.scad", "p2108f-frame.scad")
+
+
+def load_mesh(path: Path) -> trimesh.Trimesh:
+    value = trimesh.load_mesh(path, process=True)
+    mesh = value.to_mesh() if isinstance(value, trimesh.Scene) else value
+    mesh.remove_unreferenced_vertices()
+    return mesh
+
+
+def exported_volume_cm3(mesh: trimesh.Trimesh) -> float:
+    return abs(float(mesh.volume)) / 1000.0
+
+
+def intersection_cm3(a: trimesh.Trimesh, b: trimesh.Trimesh) -> float:
+    if np.any(a.bounds[1] <= b.bounds[0]) or np.any(b.bounds[1] <= a.bounds[0]):
+        return 0.0
+    try:
+        result = trimesh.boolean.intersection([a, b], engine="manifold")
+    except Exception as exc:
+        raise RuntimeError(f"mesh Boolean failed: {exc}") from exc
+    if result is None:
+        return 0.0
+    return exported_volume_cm3(result)
+
+
+def git_blob_hash(root: Path, ref: str, relative: str) -> str:
+    data = subprocess.check_output(["git", "show", f"{ref}:cad/tilt-p2108/{relative}"], cwd=root)
+    return hashlib.sha256(data).hexdigest()
+
+
+def worktree_hash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def export_one(openscad: str, selector: Path, target: Path, define: str, angle: int) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    command = [openscad, "-o", str(target), "-D", define, "-D", f"angle={angle}", str(selector)]
+    completed = subprocess.run(command, text=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    if completed.returncode != 0 or not target.exists():
+        raise RuntimeError(f"OpenSCAD export failed for {target.name}: {completed.stderr[-1200:]}")
+
+
+def export_meshes(root: Path, out: Path, manifest: dict, openscad: str, jobs: int) -> None:
+    selector = root / "cad/tilt-p2108/p2108f-mesh-gates.scad"
+    tasks: list[tuple[str, Path, Path, str, int]] = []
+    for row in manifest["bodies"]:
+        angles = manifest["angles_deg"] if row["moving"] else [0]
+        for angle in angles:
+            target = out / "bodies" / f"{row['name']}__{angle}.stl"
+            tasks.append((openscad, selector, target, f'body="{row["name"]}"', angle))
+    for row in manifest["support_checks"]:
+        target = out / "probes" / f"{row['probe']}.stl"
+        tasks.append((openscad, selector, target, f'probe="{row["probe"]}"', 0))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        futures = [pool.submit(export_one, *task) for task in tasks]
+        for index, future in enumerate(concurrent.futures.as_completed(futures), 1):
+            future.result()
+            if index % 100 == 0:
+                print(f"exported {index}/{len(tasks)} meshes", file=sys.stderr)
+
+
+def mesh_for(out: Path, moving: dict[str, bool], name: str, angle: int) -> trimesh.Trimesh:
+    export_angle = angle if moving[name] else 0
+    return load_mesh(out / "bodies" / f"{name}__{export_angle}.stl")
+
+
+def collision_lookup(collisions: list[dict], left: str, right: str) -> list[dict]:
+    pair = {left, right}
+    return [row for row in collisions if {row["a"], row["b"]} == pair and row["volume_cm3"] > COLLISION_EPS_CM3]
+
+
+def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
+    body_rows = manifest["bodies"]
+    names = [row["name"] for row in body_rows]
+    moving = {row["name"]: bool(row["moving"]) for row in body_rows}
+    printed = [row["name"] for row in body_rows if row["kind"] == "printed"]
+    source_match = {
+        name: worktree_hash(root / "cad/tilt-p2108" / name) == git_blob_hash(root, source_ref, name)
+        for name in SOURCE_FILES
+    }
+
+    components = []
+    for name in printed:
+        value = mesh_for(out, moving, name, 0)
+        pieces = [piece for piece in value.split(only_watertight=False) if exported_volume_cm3(piece) > 0.001]
+        components.append({
+            "body": name,
+            "connected_components": len(pieces),
+            "component_volumes_cm3": sorted((round(exported_volume_cm3(p), 6) for p in pieces), reverse=True),
+            "pass": len(pieces) == 1,
+        })
+
+    mesh_cache: dict[tuple[str, int], trimesh.Trimesh] = {}
+    collisions = []
+    for angle in manifest["angles_deg"]:
+        for name in names:
+            key = (name, angle if moving[name] else 0)
+            if key not in mesh_cache:
+                mesh_cache[key] = mesh_for(out, moving, name, angle)
+        for a, b in itertools.combinations(names, 2):
+            if not (moving[a] or moving[b]) and angle != manifest["angles_deg"][0]:
+                continue
+            ma = mesh_cache[(a, angle if moving[a] else 0)]
+            mb = mesh_cache[(b, angle if moving[b] else 0)]
+            volume = intersection_cm3(ma, mb)
+            if volume > COLLISION_EPS_CM3:
+                collisions.append({"angle_deg": angle, "a": a, "b": b, "volume_cm3": round(volume, 6)})
+
+    supports = []
+    for check in manifest["support_checks"]:
+        probe = load_mesh(out / "probes" / f"{check['probe']}.stl")
+        probe_volume = exported_volume_cm3(probe)
+        part_rows = []
+        # The exported annular probe straddles the nominal mating plane by
+        # equal 0.5 mm slabs.  Each part is therefore measured against its
+        # own half-ring, not against material that belongs to its neighbour.
+        available_volume = probe_volume / 2.0
+        for name in check["parts"]:
+            coverage = min(1.0, intersection_cm3(mesh_for(out, moving, name, 0), probe) / available_volume)
+            part_rows.append({"body": name, "material_fraction": round(coverage, 4), "pass": coverage >= SUPPORT_MIN})
+        supports.append({
+            "finding": check["finding"],
+            "joint": check["joint"],
+            "probe_volume_cm3": round(probe_volume, 6),
+            "available_probe_volume_per_part_cm3": round(available_volume, 6),
+            "parts": part_rows,
+            "pass": all(row["pass"] for row in part_rows),
+        })
+
+    by_component = {row["body"]: row for row in components}
+    evidence = {
+        "1": collision_lookup(collisions, "nut_arm", "tr8_rod") + collision_lookup(collisions, "nut_arm", "g14"),
+        "2": {"components": by_component["nut_arm"], "trunnion_collisions": collision_lookup(collisions, "nut_arm", "nut_trunnion")},
+        "3": [row for row in supports if row["finding"] == 3 and not row["pass"]],
+        "4": collision_lookup(collisions, "cassette_L", "arch") + collision_lookup(collisions, "cassette_R", "arch"),
+        "5": sum((collision_lookup(collisions, cassette, console) for cassette in ("cassette_L", "cassette_R") for console in ("console_inboard", "console_outboard")), []),
+        "6": {name: by_component[name] for name in ("lower_pocket_L", "lower_pocket_R")},
+        "7": [row for row in supports if row["finding"] == 7 and not row["pass"]],
+        "8": [row for row in supports if row["finding"] == 8 and not row["pass"]],
+        "10": sum((collision_lookup(collisions, a, b) for a, b in (("shaft_R", "magnet_cap"), ("shaft_R", "as5600_board"), ("magnet_cap", "cassette_R"), ("magnet_cap", "bearing_R"))), []),
+    }
+    finding_fail = {
+        "1": bool(evidence["1"]),
+        "2": (not by_component["nut_arm"]["pass"]) or bool(evidence["2"]["trunnion_collisions"]),
+        "3": bool(evidence["3"]),
+        "4": bool(evidence["4"]),
+        "5": bool(evidence["5"]),
+        "6": any(not by_component[name]["pass"] for name in ("lower_pocket_L", "lower_pocket_R")),
+        "7": bool(evidence["7"]),
+        "8": bool(evidence["8"]),
+        "10": bool(evidence["10"]),
+    }
+    result = {
+        "gate": "P2-108f exported-mesh audit",
+        "geometry_ref": source_ref,
+        "source_files_match_ref": source_match,
+        "status": "FAIL" if collisions or any(not row["pass"] for row in components) or any(not row["pass"] for row in supports) else "PASS",
+        "thresholds": {"collision_cm3": COLLISION_EPS_CM3, "fastener_material_fraction": SUPPORT_MIN, "printed_connected_components": 1},
+        "angles_deg": manifest["angles_deg"],
+        "nominal_exclusions": manifest["nominal_exclusions"],
+        "printed_components": components,
+        "collisions": collisions,
+        "fastener_support": supports,
+        "review_findings_fail": finding_fail,
+        "review_finding_evidence": evidence,
+    }
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--openscad", default=os.environ.get("OPENSCAD_BIN", "openscad"))
+    parser.add_argument("--jobs", type=int, default=max(1, min(8, os.cpu_count() or 1)))
+    parser.add_argument("--source-ref", default="dcd5fd0d")
+    parser.add_argument("--skip-export", action="store_true")
+    args = parser.parse_args()
+    script = Path(__file__).resolve()
+    repo = script.parents[2]
+    manifest_path = script.with_name("p2108f-mesh-gate-manifest.json")
+    manifest = json.loads(manifest_path.read_text())
+    if not args.skip_export:
+        export_meshes(repo, args.out, manifest, args.openscad, args.jobs)
+    result = evaluate(repo, args.out, manifest, args.source_ref)
+    result_path = script.with_name("p2108f-mesh-gate-results.json")
+    result_path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+    summary = {
+        "status": result["status"],
+        "geometry_ref": result["geometry_ref"],
+        "source_files_match_ref": result["source_files_match_ref"],
+        "review_findings_fail": result["review_findings_fail"],
+        "collision_rows": len(result["collisions"]),
+    }
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    expected = {"1", "2", "3", "4", "5", "6", "7", "8", "10"}
+    proved = {key for key, failed in result["review_findings_fail"].items() if failed}
+    return 0 if result["status"] == "PASS" else (2 if proved == expected else 3)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
