@@ -1,5 +1,5 @@
-// P2-108f Stage 1.2 — connected static-A1 moving frame, HOLD.
-// No legacy motor adapter, ballast, gas strut, stop or microswitch geometry.
+// P2-108f Stage 2 — connected static-A1 frame with hard limits and switches.
+// No legacy motor adapter, ballast or gas-strut geometry.
 use <p2108f-motion.scad>
 use <p2108e-real-wheel-bench.scad>
 
@@ -37,8 +37,8 @@ module p108f_cassette_sweep_local(part_z=0){
   // The convex hull of both end poses is a conservative envelope for the
   // monotonic 23-degree rotation; both fixed cassettes are included.
   translate([0,0,-part_z])minkowski(){
-    hull()for(a=[-3,20],s=[-1,1])
-      rotate([0,a,0])translate([-387,0,-51.837363636])p108f_fixed_cassette(s);
+    hull()for(a=[-4,21],s=[-1,1])
+      rotate([0,a,0])translate([-387,0,-51.837363636])p108f_fixed_cassette(s,false);
     sphere(r=.4,$fn=8);
   }
 }
@@ -124,6 +124,23 @@ module p108f_upper_bridge(){
 }
 
 module p108f_frame_standoff(){difference(){cylinder(d=14,h=42);translate([0,0,-1])cylinder(d=4.6,h=44);}}
+module p108f_stop_striker_plan(){translate([16,-2])square([24,4]);}
+module p108f_stop_connector_plan(){
+  union(){
+    // The connector remains inside the cheek thickness; only the R16...40
+    // contact pad protrudes inward toward the fixed hard stop.
+    translate([38,-2])square([175,4]);
+    translate([60,-2])square([4,42]);
+  }
+}
+module p108f_switch_cam_plan(){translate([199,-2])square([12,4]);}
+module p108f_stop_striker_feature(){
+  union(){
+    translate([0,0,9])linear_extrude(3)p108f_stop_striker_plan();
+    linear_extrude(10)p108f_stop_connector_plan();
+  }
+}
+module p108f_switch_cam_feature(){translate([0,0,9])linear_extrude(18)p108f_switch_cam_plan();}
 
 module p108f_cheek(side=1){
   // Canonical XY becomes installed XZ. The lower edge follows the -3 degree
@@ -138,6 +155,10 @@ module p108f_cheek(side=1){
         // Full M4 washer lands and load ribs for the two lower joints.
         for(x=[90,110])hull(){translate([x,-2])circle(d=14);translate([x,-24])circle(d=14);}
       }
+      // The stop tongue overlaps each fixed block by 2 mm axially. The
+      // switch cam reaches the fixed roller but remains clear of its body.
+      p108f_stop_striker_feature();
+      p108f_switch_cam_feature();
     }
     translate([0,0,-1])cylinder(d=8.4,h=12); // M8 main pivot, clamped to cheek
     // D16.4 x5 counterbore receives the ISO 7089 washer and part of the

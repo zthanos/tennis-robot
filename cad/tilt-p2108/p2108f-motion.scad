@@ -113,11 +113,18 @@ module p108f_nut_trunnion(){
   difference(){
     union(){
       translate([0,0,-6.1])cube([32,38,8],center=true);
-      for(v=[-16.8,16.8])translate([0,v,0])rotate([90,0,0])cylinder(d=14,h=4,center=true);
+      // 6.7 mm ears accept M4 heat-set inserts from the outside. The insert
+      // locks each stud to the trunnion while the stud runs freely in the arm.
+      for(s=[-1,1])translate([0,s*18.15,0])rotate([90,0,0])cylinder(d=14,h=6.7,center=true);
     }
     translate([0,0,-15])cylinder(d=10.6,h=30);
     for(a=[0:90:270])translate([8*cos(a),8*sin(a),-15])cylinder(d=3.6,h=20);
-    for(v=[-16.8,16.8])p108f_yhole([0,v,0],4.6,5);
+    // Open the heat-set pocket at the outside face, retain a 0.5 mm inner
+    // shoulder, and pass the M4 stud through that shoulder.
+    for(s=[-1,1]){
+      p108f_yhole([0,s*(18.15+.25),0],6.0,6.2);
+      p108f_yhole([0,s*18.15,0],4.3,7.2);
+    }
     // Continuous insertion/tool opening. It also permits >35 degrees of
     // relative nut rotation without the G14 flange touching the arm.
     p108f_yhole([0,0,0],9.0,30);
@@ -148,18 +155,78 @@ module p108f_nut_arm(){
     for(x=[-13,13],y=[-193,-167])translate([x,y,59])cylinder(d=4.6,h=10);
     for(y=[-204,-156])p108f_yhole([0,y,110],4.6,6);
     for(x=[-8,8],z=[102,118])p108f_yhole([x,-212.8,z],3.2,16);
-    // Real swept opening: Ø26 gives the Ø22 G14 flange 2 mm radial
-    // clearance, while the long slot clears Tr8 through the full stroke.
+    // Stage-2 swept opening: Ø28 plus longer ends retain the G14 clearance
+    // and give the Tr8 rod at least 1 mm at the +21 degree hard limit.
     hull(){
-      translate([0,-180,82])rotate([90,0,0])cylinder(d=26,h=40,center=true);
-      translate([0,-180,126])rotate([90,0,0])cylinder(d=26,h=40,center=true);
+      translate([0,-180,76])rotate([90,0,0])cylinder(d=30,h=40,center=true);
+      translate([0,-180,132])rotate([90,0,0])cylinder(d=30,h=40,center=true);
     }
+    // At +21° the real Tr8 envelope passes the outer edge of the deck
+    // plate; this open edge notch retains 1 mm radial running clearance.
+    translate([22,-180,68])rotate([90,0,0])cylinder(d=12,h=40,center=true);
   }
 }
 
+// Stage-2 fixed limit hardware is fused to each new cassette, so no arch or
+// chassis hole changes. The matching moving striker/cam is part of the cheek.
+module p108f_fixed_pivot_pose(a=0){translate(P)rotate([0,-a,0])children();}
+module p108f_stop_fixed_feature(side=1,limit=-4){
+  d=limit<0?-1:1;
+  p108f_fixed_pivot_pose(limit)
+    translate([28,side*232.5,d*4])cube([24,3,4],center=true);
+}
+module p108f_switch_mount_feature(side=1){
+  limit=side<0?-3.5:20.5;
+  d=side<0?-1:1;
+  p108f_fixed_pivot_pose(limit)difference(){
+    union(){
+      // Route outboard of the A1 swept circle, then radially to the switch.
+      hull(){
+        translate([0,side*228,d*10])cube([6,8,8],center=true);
+        translate([0,side*235.5,d*10])cube([6,3,8],center=true);
+      }
+      hull(){
+        translate([0,side*235.5,d*10])cube([6,3,8],center=true);
+        translate([205,side*235.5,d*14])cube([28,3,18],center=true);
+      }
+      hull(){
+        translate([205,side*235.5,d*14])cube([28,3,18],center=true);
+        translate([205,side*226.65,d*14])cube([28,3,18],center=true);
+      }
+    }
+    // V-type diagonal pattern, with 1.8 mm tangential slots.  At the
+    // 50 mm cam radius this gives slightly more than the required ±1° trim.
+    for(q=[[-9,-6.5],[9,6.5]])hull()
+      for(t=[-0.9,0.9])
+        p108f_yhole([205+q[0],side*223.3,d*14+q[1]+t],3.2,20);
+  }
+}
+module p108f_microswitch_body(side=1){
+  limit=side<0?-3.5:20.5;
+  d=side<0?-1:1;
+  p108f_fixed_pivot_pose(limit)color([.18,.18,.20])difference(){
+    translate([205,side*220,d*14])cube([28,10.3,16],center=true);
+    for(q=[[-9,-6.5],[9,6.5]])
+      p108f_yhole([205+q[0],side*220,d*14+q[1]],3.1,12);
+  }
+}
+module p108f_microswitch_lever(side=1){
+  limit=side<0?-3.5:20.5;
+  d=side<0?-1:1;
+  p108f_fixed_pivot_pose(limit){
+    color([.72,.74,.76])hull(){
+      for(p=[[193,d*6],[205,d*4]])
+        translate([p[0],side*231.5,p[1]])rotate([90,0,0])cylinder(d=1.5,h=2,center=true);
+    }
+    color([.55,.57,.60])translate([205,side*232.5,d*4])
+      rotate([90,0,0])cylinder(d=4,h=4,center=true);
+  }
+}
+module p108f_microswitch(side=1){p108f_microswitch_body(side);p108f_microswitch_lever(side);}
+
 // Fixed pivot cassette: the Ø34 boss and 608ZZ sit inboard of each cheek.
 // The two sides are mirrored; only Y- retains the actuator-console relief.
-module p108f_fixed_cassette(side=1){
+module p108f_fixed_cassette(side=1,stage2_features=true){
   yc=side*227.5;
   difference(){
     union(){
@@ -179,6 +246,13 @@ module p108f_fixed_cassette(side=1){
           union(){p108f_console_inboard();p108f_console_outboard();}
           sphere(r=.4,$fn=8);
         }
+      }
+      // Both hard stops are duplicated left/right; the switch mount is low
+      // on Y- and high on Y+, one purchased switch per limit.
+      if(stage2_features){
+        p108f_stop_fixed_feature(side,-4);
+        p108f_stop_fixed_feature(side,21);
+        p108f_switch_mount_feature(side);
       }
     }
     for(z=[80,114])p108e_yboss([258,side*206.8,z],4.6,12);
@@ -211,7 +285,15 @@ module p108f_as5600_mount(){
 }
 module p108f_magnet_cap(){
   difference(){
-    union(){cylinder(d=13,h=3);translate([0,0,3])cylinder(d=14,h=4);}
+    union(){
+      // The keyed hub reaches the Y- arm sleeve; the body contains an M4
+      // nut inserted during printing, so the cap cannot slip around the stud.
+      translate([0,0,-5.4])cylinder(d=8,h=5.4);
+      cylinder(d=13,h=3);
+      translate([0,0,3])cylinder(d=14,h=4);
+    }
+    translate([0,0,-6])cylinder(d=4.3,h=11.2);
+    translate([0,0,2.2])cylinder(d=8.3,h=3.4,center=true,$fn=6);
     translate([0,0,5])cylinder(d=4.2,h=2.2);
   }
 }
@@ -239,10 +321,36 @@ module p108f_m8_nyloc(side=1){
     p108e_yboss([P[0],side*244.6,P[2]],8,9);
   }
 }
-// Purchased M4 trunnion pin. In screw-local coordinates +Y maps toward
-// world Y-, so the pin crosses the outer ear and ends at local Y=-214.2.
-module p108f_encoder_pin(){
-  color([.66,.68,.71])translate([0,24.3,0])rotate([90,0,0])cylinder(d=4,h=15,center=true);
+// Two M4 studs are threaded into heat-set inserts locked in the trunnion.
+// In screw-local coordinates +Y maps toward world Y- (the encoder side).
+module p108f_trunnion_pin(side=1){
+  a=side>0?15.2:-32.2;
+  b=side>0?36.2:-15.2;
+  color([.66,.68,.71])translate([0,(a+b)/2,0])rotate([90,0,0])cylinder(d=4,h=abs(b-a),center=true);
+}
+module p108f_trunnion_insert(side=1){
+  color([.78,.52,.16])difference(){
+    translate([0,side*18.15,0])rotate([90,0,0])cylinder(d=6,h=6,center=true);
+    translate([0,side*18.15,0])rotate([90,0,0])cylinder(d=3.35,h=7,center=true);
+  }
+}
+module p108f_trunnion_sleeve(side=1){
+  color([.55,.57,.60])difference(){
+    translate([0,side*23.9,0])rotate([90,0,0])cylinder(d=6,h=4.8,center=true);
+    translate([0,side*23.9,0])rotate([90,0,0])cylinder(d=4.35,h=5.8,center=true);
+  }
+}
+module p108f_cap_nut(){
+  color([.60,.62,.65])difference(){
+    translate([0,0,2.2])cylinder(d=8.08,h=3.2,center=true,$fn=6);
+    translate([0,0,2.2])cylinder(d=3.35,h=4.2,center=true);
+  }
+}
+module p108f_pin_nyloc(){
+  color([.60,.62,.65])difference(){
+    translate([0,-29.2,0])rotate([90,0,0])cylinder(d=8.08,h=5,center=true,$fn=6);
+    translate([0,-29.2,0])rotate([90,0,0])cylinder(d=3.35,h=6,center=true);
+  }
 }
 module p108f_kfl08(){
   color([.42,.45,.48])difference(){
@@ -276,6 +384,7 @@ module p108f_pulleys_belt_clearance(clearance=2){
 
 module p108f_pivot_assembly(a=angle){
   color([.13,.36,.66])for(s=[-1,1])p108f_fixed_cassette(s);
+  for(s=[-1,1])p108f_microswitch(s);
   color([.45,.47,.50])for(s=[-1,1])translate([P[0],s*227.5,P[2]])rotate([90,0,0])p108f_608();
   for(s=[-1,1])p108f_m8_shaft(s);
 }
@@ -297,8 +406,16 @@ module p108f_actuator(a=angle){
   p108f_screw_pose(a,p108f_gp(a)){
     color([.68,.22,.74])p108f_nut_trunnion();
     p108f_g14();
-    p108f_encoder_pin();
-    color([.76,.18,.62])translate([0,31.8,0])rotate([-90,0,0])p108f_magnet_cap();
+    for(s=[-1,1]){
+      p108f_trunnion_pin(s);
+      p108f_trunnion_insert(s);
+      p108f_trunnion_sleeve(s);
+    }
+    p108f_pin_nyloc();
+    translate([0,31.8,0])rotate([-90,0,0]){
+      color([.76,.18,.62])p108f_magnet_cap();
+      p108f_cap_nut();
+    }
   }
 }
 
