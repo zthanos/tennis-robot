@@ -229,68 +229,137 @@ module p108f_limit_plate_feature(side=1){
     translate([-200,-20,-200])cube([145,40,202.162636]);
   }
 }
+// ---- LOW switch: the user's real one (green 10(3)A 250VAC, bent lever, no
+// roller).  Photo estimates +-1 mm, 2026-12-23.  Switch axes: origin at the body
+// centre, u along the body towards the lever tip, w towards the lever side.
+// In the local frame of p108f_switch_pose(-1): u=+x, w=-z.
+low_sw_body=[28,10.3,16];
+low_sw_u=20.5;                // contact point on the bent tip
+low_sw_w_free=15.1;
+low_sw_w_click=13.5;          // unknown: designed mid-range, adjusted by the slots
+low_sw_w_pressed=11.9;        // lever bottomed on the body
+low_sw_elbow=[9,11.05];       // blade centre line at u=9, lever free
+low_sw_hinge=[-10.5,8.6];
+low_sw_tip_r=1.5;
+low_sw_blade=[4,.5];          // width in Y, thickness
+low_sw_adjust=1.5;            // slot half travel along w
+low_sw_press=80;              // world X-Z direction in which the pin presses
+low_sw_click_angle=-3.5;
+low_sw_floor=225.2;           // |Y| seat of the body on the cassette
+low_sw_yc=-(low_sw_floor-.05-low_sw_body[1]/2);
+// Offset of the switch in its slots (+ = away from the pin); QA overrides it.
+function p108f_sw_shift()=is_undef($p108f_sw_shift)?0:$p108f_sw_shift;
+function p108f_pin_xz(a)=48*[cos(152.5+a),sin(152.5+a)];
+function p108f_low_sw_c()=let(b=low_sw_press)p108f_pin_xz(low_sw_click_angle)
+  +(3+low_sw_w_click)*[cos(b),sin(b)]-low_sw_u*[sin(b),-cos(b)];
+// Pin centre in switch axes [u,w] at tilt angle a.
+function p108f_pin_uw(a)=let(b=low_sw_press,d=p108f_pin_xz(a)-p108f_low_sw_c()-p108f_sw_shift()*[cos(b),sin(b)])
+  [d[0]*sin(b)-d[1]*cos(b),-d[0]*cos(b)-d[1]*sin(b)];
+// Lever rotation (0 = free) that puts the contact point at height w.
+low_sw_tip0=[low_sw_u,low_sw_w_free-low_sw_tip_r]-low_sw_hinge;
+function p108f_lever_rot(w)=asin((w-low_sw_tip_r-low_sw_hinge[1])/norm(low_sw_tip0))-atan2(low_sw_tip0[1],low_sw_tip0[0]);
+// Contact height imposed by the M6 pin; the lever never rises above free nor
+// sinks below its bottomed height (the gate then reports the overlap).
+function p108f_lever_w(a,w=low_sw_w_free,n=6)=n==0?w:
+  let(r=p108f_lever_rot(w)+atan2(low_sw_tip0[1],low_sw_tip0[0]),
+      q=p108f_pin_uw(a),du=q[0]-low_sw_hinge[0]-norm(low_sw_tip0)*cos(r),
+      R=3+low_sw_tip_r)
+  p108f_lever_w(a,abs(du)>=R?low_sw_w_free:
+    max(low_sw_w_pressed,min(low_sw_w_free,q[1]-sqrt(R*R-du*du)+low_sw_tip_r)),n-1);
+
 module p108f_switch_pose(side=1){
-  c=side<0?[-20.57,26.59]:[-59.39,42.92];
-  a=side<0?-59:110.5;
+  c=side<0?p108f_low_sw_c():[-59.39,42.92];
+  a=side<0?low_sw_press-90:110.5;
   translate([P[0]+c[0],0,P[2]+c[1]])rotate([0,-a,0])children();
 }
+// Same frame, moved with the switch along its adjustment slots.
+module p108f_low_sw_pose(){p108f_switch_pose(-1)translate([0,0,p108f_sw_shift()])children();}
+module p108f_uw_box(u,w,y){translate([u[0],-y[1],-w[1]])cube([u[1]-u[0],y[1]-y[0],w[1]-w[0]]);}
 module p108f_switch_pad_feature(side=1){
-  yc=side<0?-229:228;
-  h=side<0?8:10;
-  toward=side<0?[-0.5,-0.8660254]:[0.5,-0.8660254];
-  p108f_switch_pose(side)difference(){
-    translate([0,yc,0])cube([30,h,18],center=true);
+  if(side<0)p108f_switch_pose(-1){
+    // Outer plate behind the switch, then a ramp back into both arms: it
+    // replaces the arm material removed for the terminals and connectors.
+    // The end next to the pin stops lower: +21 deg deck clearance.
+    p108f_uw_box([-40,0],[-17,15],[221,233]);
+    p108f_uw_box([-1,16],[-12,15],[221,233]);
+    hull(){
+      p108f_uw_box([-41,-37],[-17,15],[220,233]);
+      p108f_uw_box([-56,-52],[-17,11],[209,217]);
+    }
+  }
+  else p108f_switch_pose(side)difference(){
+    translate([0,228,0])cube([30,10,18],center=true);
     for(q=[[-11.1,-5.1],[11.1,5.1]])hull()for(t=[-1.5,1.5])
-      translate([q[0]+t*toward[0],yc,q[1]+t*toward[1]])
-        rotate([90,0,0])cylinder(d=3.2,h=h+2,center=true);
+      translate([q[0]+t*.5,228,q[1]-t*.8660254])
+        rotate([90,0,0])cylinder(d=3.2,h=12,center=true);
   }
 }
-// Low-switch fixing.  Hole A (far from the wheel): M3x16 button screw from the
-// inside, nut in the outer pocket.  Hole B (next to the wheel): no head fits
-// inside, so an M3x12 button screw enters from outside as a locating pin; its
-// head stays captive between the pocket and the cheek.
+// Low-switch fixing: two identical M3x16 button screws from the inside, plain
+// M3 nuts sliding in outer pockets along the slots.  Holes on the REAL diagonal:
+// (u +11.1, w -5.1) and (u -11.1, w +5.1).
 low_switch_a=[-11.1,-5.1];
 low_switch_b=[11.1,5.1];
+low_sw_nut_y=228.3;
 module p108f_low_switch_pockets(){
-  toward=[-0.5,-0.8660254];
-  p108f_switch_pose(-1)for(k=[[low_switch_a,228.3,5.75],[low_switch_b,230.2,6.0]])
-    hull()for(t=[-1.5,1.5])translate([k[0][0]+t*toward[0],-k[1],k[0][1]+t*toward[1]])
-      rotate([90,0,0])cylinder(d=k[2]/cos(30),h=8,$fn=6);
-  // Re-open both adjustment slots: the limit plate partly refilled them.
-  p108f_switch_pose(-1)for(q=[low_switch_a,low_switch_b])hull()for(t=[-1.5,1.5])
-    translate([q[0]+t*toward[0],-224,q[1]+t*toward[1]])rotate([90,0,0])cylinder(d=3.2,h=10);
-}
-module p108f_low_switch_screw(){
-  color([.70,.72,.75])p108f_switch_pose(-1)translate([low_switch_a[0],0,low_switch_a[1]]){
-    translate([0,-214.5,0])rotate([90,0,0])cylinder(d=3,h=16);
-    translate([0,-212.85,0])rotate([90,0,0])cylinder(d=5.7,h=1.65);
-    translate([0,-228.3,0])rotate([90,0,0])cylinder(d=6.35,h=2.4,$fn=6);
+  p108f_switch_pose(-1){
+    // Body and rear terminal, terminals + female connectors, lever blade.
+    p108f_uw_box([-14.6,14.6],[-16.5,10],[200,low_sw_floor]);
+    p108f_uw_box([-36,-14],[-9,9],[200,low_sw_floor]);
+    p108f_uw_box([-14,24],[8,17],[200,222.95]);
+    // 0.4 mm step at the pad end: the deck edge passes at |Y|233.8 at +21 deg.
+    p108f_uw_box([12.5,18],[-13,6],[232.6,240]);
+    for(q=[low_switch_a,low_switch_b])hull()for(t=[-1,1])translate([q[0],0,q[1]+t*low_sw_adjust]){
+      translate([0,-low_sw_nut_y,0])rotate([90,30,0])cylinder(d=5.75/cos(30),h=8,$fn=6);
+    }
+    for(q=[low_switch_a,low_switch_b])hull()for(t=[-1,1])translate([q[0],0,q[1]+t*low_sw_adjust])
+      translate([0,-220,0])rotate([90,0,0])cylinder(d=3.3,h=12);
   }
 }
-module p108f_low_switch_pin(){
-  color([.70,.72,.75])p108f_switch_pose(-1)translate([low_switch_b[0],0,low_switch_b[1]]){
-    translate([0,-218.2,0])rotate([90,0,0])cylinder(d=3,h=12);
-    translate([0,-230.2,0])rotate([90,0,0])cylinder(d=5.7,h=1.65);
+module p108f_low_switch_fixing(q){
+  color([.70,.72,.75])p108f_low_sw_pose()translate([q[0],0,q[1]]){
+    y0=low_sw_floor-.05-low_sw_body[1];
+    translate([0,-y0,0])rotate([90,0,0])cylinder(d=3,h=16);
+    translate([0,-y0+1.65,0])rotate([90,0,0])cylinder(d=5.7,h=1.65);
+    translate([0,-low_sw_nut_y,0])rotate([90,30,0])cylinder(d=6.35,h=2.4,$fn=6);
   }
 }
+module p108f_low_switch_screw(){p108f_low_switch_fixing(low_switch_a);}
+module p108f_low_switch_screw_b(){p108f_low_switch_fixing(low_switch_b);}
 module p108f_microswitch_body(side=1){
-  yc=side<0?-219.65:238.35;
-  p108f_switch_pose(side)color([.18,.18,.20])difference(){
+  yc=side<0?low_sw_yc:238.35;
+  module b()color([.18,.18,.20])difference(){
     translate([0,yc,0])cube([28,10.3,16],center=true);
     for(q=[[-11.1,-5.1],[11.1,5.1]])
       translate([q[0],yc,q[1]])rotate([90,0,0])cylinder(d=3.1,h=12,center=true);
   }
+  if(side<0)p108f_low_sw_pose()b(); else p108f_switch_pose(side)b();
 }
-module p108f_microswitch_lever(side=1){
-  // The lever runs in the middle of the 10.3 mm body thickness.
-  yc=side<0?-219.65:238.35;
-  roller_x=side<0?-9:9;
-  p108f_switch_pose(side)color([.72,.74,.76])hull(){
-    translate([-roller_x,yc,-13.2])rotate([90,0,0])cylinder(d=1.5,h=2,center=true);
-    translate([roller_x,yc,-13.2])rotate([90,0,0])cylinder(d=4.8,h=2,center=true);
+// Terminals with 4.8 mm female connectors and wire: two at the far end, one on
+// the back, whose tongue direction is unknown, so the whole back is reserved.
+module p108f_low_switch_terminals(){
+  color([.80,.45,.20])p108f_low_sw_pose(){
+    for(w=[-6.5,1])p108f_uw_box([-34,-14.01],[w,w+5.5],[-low_sw_yc-4,-low_sw_yc+4]);
+    p108f_uw_box([-14,14],[-14.5,-8.01],[-low_sw_yc-4,-low_sw_yc+4]);
   }
 }
-module p108f_microswitch(side=1){p108f_microswitch_body(side);p108f_microswitch_lever(side);}
+// Bent lever with its contact point at height w (free, click or pressed).
+module p108f_low_switch_lever(w=low_sw_w_free){
+  module at(q,d)translate([q[0],low_sw_yc,-q[1]])rotate([90,0,0])cylinder(d=d,h=low_sw_blade[0],center=true);
+  color([.72,.74,.76])p108f_low_sw_pose()
+    translate([low_sw_hinge[0],0,-low_sw_hinge[1]])rotate([0,p108f_lever_rot(w),0])translate([-low_sw_hinge[0],0,low_sw_hinge[1]]){
+      hull(){at(low_sw_hinge,low_sw_blade[1]);at(low_sw_elbow,low_sw_blade[1]);}
+      hull(){at(low_sw_elbow,low_sw_blade[1]);at(low_sw_hinge+low_sw_tip0,2*low_sw_tip_r);}
+    }
+}
+module p108f_microswitch_lever(side=1,a=angle){
+  if(side<0)p108f_low_switch_lever(p108f_lever_w(a));
+  // Y+ still carries the generic V-15 model: same error, open item.
+  else p108f_switch_pose(side)color([.72,.74,.76])hull(){
+    translate([-9,238.35,-13.2])rotate([90,0,0])cylinder(d=1.5,h=2,center=true);
+    translate([9,238.35,-13.2])rotate([90,0,0])cylinder(d=4.8,h=2,center=true);
+  }
+}
+module p108f_microswitch(side=1,a=angle){p108f_microswitch_body(side);p108f_microswitch_lever(side,a);}
 
 module p108f_limit_pin(side=1,a=angle){
   // M6x35 starts under the outside head, on top of the 1.6 mm washer, at
@@ -365,10 +434,8 @@ module p108f_fixed_cassette(side=1,stage2_features=true){
     // cassette union cannot refill it.  H80 clears the complete Y thickness.
     p108f_fixed_pivot_pose(0)translate([0,side*228,0])
       p108f_arc_sweep(48,6.4,148.74,173.26,2.5,80);
-    // Low-switch pocket to |Y|225.2, also cut last so that neither the arm
-    // nor the plate can refill it.
-    if(stage2_features&&side<0)p108f_switch_pose(side)
-      translate([0,-215.2,0])cube([29,20,17],center=true);
+    // Low-switch pockets and slots, also cut last so that neither the arm nor
+    // the plate can refill them.
     if(stage2_features&&side<0)p108f_low_switch_pockets();
   }
 }
@@ -532,8 +599,8 @@ module p108f_pulleys_belt_clearance(clearance=2){
 
 module p108f_pivot_assembly(a=angle){
   color([.13,.36,.66])for(s=[-1,1])p108f_fixed_cassette(s);
-  for(s=[-1,1]){p108f_microswitch(s);p108f_limit_pin(s,a);}
-  p108f_low_switch_screw();p108f_low_switch_pin();
+  for(s=[-1,1]){p108f_microswitch(s,a);p108f_limit_pin(s,a);}
+  p108f_low_switch_screw();p108f_low_switch_screw_b();p108f_low_switch_terminals();
   color([.45,.47,.50])for(s=[-1,1])translate([P[0],s*227.5,P[2]])rotate([90,0,0])p108f_608();
   for(s=[-1,1])p108f_m8_shaft(s);
 }

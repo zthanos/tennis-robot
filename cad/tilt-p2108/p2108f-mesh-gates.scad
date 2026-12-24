@@ -49,7 +49,8 @@ module mg_body(name,a=angle){
   else if(name=="kfl_screw_plus")p108f_screw_pose(a)p108f_kfl_screw(1);
   else if(name=="kfl_screw_minus")p108f_screw_pose(a)p108f_kfl_screw(-1);
   else if(name=="low_switch_screw")p108f_low_switch_screw();
-  else if(name=="low_switch_pin")p108f_low_switch_pin();
+  else if(name=="low_switch_screw_b")p108f_low_switch_screw_b();
+  else if(name=="low_switch_terminals")p108f_low_switch_terminals();
   else if(name=="cheek_deck_screw_20")mg_moving(a)p108f_cheek_deck_screw(20);
   else if(name=="cheek_deck_screw_145")mg_moving(a)p108f_cheek_deck_screw(145);
   else if(name=="fit0186")p108f_screw_pose(a)p108f_fit0186();
@@ -79,8 +80,8 @@ module mg_body(name,a=angle){
   else if(name=="limit_pin_R")p108f_limit_pin(1,a);
   else if(name=="microswitch_body_low")p108f_microswitch_body(-1);
   else if(name=="microswitch_body_high")p108f_microswitch_body(1);
-  else if(name=="microswitch_lever_low")p108f_microswitch_lever(-1);
-  else if(name=="microswitch_lever_high")p108f_microswitch_lever(1);
+  else if(name=="microswitch_lever_low")p108f_microswitch_lever(-1,a);
+  else if(name=="microswitch_lever_high")p108f_microswitch_lever(1,a);
   // Context envelopes participate in the same moving/fixed pair gate.
   else if(name=="a1_L")mg_moving(a)translate([0,-207,0])cube([40,20,40],center=true);
   else if(name=="a1_R")mg_moving(a)translate([0,207,0])cube([40,20,40],center=true);
@@ -119,6 +120,9 @@ module mg_probe(name){
   else if(name=="pin_trunnion_plain")mg_pin_bearing_probe(-1,false);
   else if(name=="pin_arm_sensor")mg_pin_bearing_probe(1,true);
   else if(name=="pin_arm_plain")mg_pin_bearing_probe(-1,true);
+  // Fixed lever poses of the low switch at its current slot position.
+  else if(name=="low_lever_click")p108f_low_switch_lever(13.5+p108f_sw_shift());
+  else if(name=="low_lever_pressed")p108f_low_switch_lever(11.9);
   else assert(false,str("unknown mesh-gate probe: ",name));
 }
 

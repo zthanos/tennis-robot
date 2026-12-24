@@ -93,9 +93,9 @@
       "minimum_mm": 1.0,
       "worst": {
         "angle_deg": 21,
-        "a": "microswitch_body_low",
-        "b": "wheel_L",
-        "clearance_mm": 1.6006
+        "a": "low_switch_terminals",
+        "b": "upper_deck_L",
+        "clearance_mm": 5.8956
       },
       "pass": true
     },
@@ -104,9 +104,9 @@
       "minimum_mm": 1.0,
       "worst": {
         "angle_deg": 21,
-        "a": "low_switch_pin",
-        "b": "wheel_L",
-        "clearance_mm": 5.6981
+        "a": "low_switch_screw_b",
+        "b": "upper_deck_L",
+        "clearance_mm": 2.9859
       },
       "pass": true
     },
@@ -114,10 +114,21 @@
       "name": "low_switch_fixings_to_cheek",
       "minimum_mm": 1.0,
       "worst": {
-        "angle_deg": -4,
-        "a": "low_switch_pin",
+        "angle_deg": 21,
+        "a": "low_switch_screw_b",
         "b": "cheek_L",
-        "clearance_mm": 2.15
+        "clearance_mm": 3.15
+      },
+      "pass": true
+    },
+    {
+      "name": "low_switch_to_cheek",
+      "minimum_mm": 1.0,
+      "worst": {
+        "angle_deg": 20,
+        "a": "microswitch_body_low",
+        "b": "cheek_L",
+        "clearance_mm": 8.85
       },
       "pass": true
     },
@@ -139,7 +150,7 @@
         "angle_deg": 21,
         "a": "upper_deck_L",
         "b": "cassette_L",
-        "clearance_mm": 0.9242
+        "clearance_mm": 0.9237
       },
       "pass": true
     },
@@ -243,11 +254,11 @@
         "limit": "low",
         "side": "L",
         "angle_deg": -4,
-        "contact_gap_mm": 0.0021,
+        "contact_gap_mm": 0.003,
         "interior_clearances": [
           {
             "angle_deg": -3,
-            "gap_mm": 0.2098
+            "gap_mm": 0.1951
           },
           {
             "angle_deg": 0,
@@ -323,7 +334,7 @@
         "interior_clearances": [
           {
             "angle_deg": -3,
-            "gap_mm": 0.2098
+            "gap_mm": 0.1951
           },
           {
             "angle_deg": 0,
@@ -395,14 +406,21 @@
     "switch_events": [
       {
         "pusher": "limit_pin_L",
-        "lever_model": "undeflected_rest_shape",
+        "lever_model": "real bent lever, deflected by the pin",
         "limit": "low",
         "event_angle_deg": -3.5,
-        "event_gap_mm": 0.0089,
+        "event_gap_mm": 0.0209,
         "operating_angle_deg": -3,
-        "operating_gap_mm": 0.381,
+        "operating_gap_to_click_mm": 0.4078,
         "stop_angle_deg": -4,
-        "allowed_rest_lever_overlap_at_stop_cm3": 0.000968,
+        "click_lever_overlap_at_stop_cm3": 0.001809,
+        "bottomed_lever_gap_at_stop_mm": 1.2227,
+        "bottomed_lever_overlap_at_stop_cm3": 0.0,
+        "lever_follow_gap_mm": {
+          "-4": 0.0093,
+          "-3.5": 0.0158,
+          "-3": 0.0082
+        },
         "pass": true
       },
       {
@@ -442,7 +460,7 @@
       "body": "cassette_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        76.675413
+        72.748642
       ],
       "pass": true
     },

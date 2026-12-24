@@ -19,6 +19,8 @@ import trimesh
 COLLISION_EPS_CM3 = 1e-5
 SUPPORT_MIN = 0.90
 EXTRA_DEFINES: list[str] = []
+# Low switch, real lever posed at the click height and bottomed on the body.
+LOW_LEVER_PROBES = ("low_lever_click", "low_lever_pressed")
 SOURCE_FILES = ("p2108f-motion.scad", "p2108f-frame.scad")
 
 
@@ -88,8 +90,11 @@ def export_meshes(root: Path, out: Path, manifest: dict, openscad: str, jobs: in
     for row in manifest.get("bearing_checks", []):
         target = out / "probes" / f"{row['probe']}.stl"
         tasks.append((openscad, selector, target, f'probe="{row["probe"]}"', 0))
+    for probe in LOW_LEVER_PROBES:
+        target = out / "probes" / f"{probe}.stl"
+        tasks.append((openscad, selector, target, f'probe="{probe}"', 0))
     for event_angle in manifest.get("event_angles_deg", []):
-        for name in ("limit_pin_L", "limit_pin_R", "cheek_L", "cheek_R"):
+        for name in ("limit_pin_L", "limit_pin_R", "cheek_L", "cheek_R", "microswitch_lever_low"):
             target = out / "bodies" / f"{name}__{event_angle}.stl"
             tasks.append((openscad, selector, target, f'body="{name}"', event_angle))
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -156,7 +161,6 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
     mesh_cache: dict[tuple[str, int], trimesh.Trimesh] = {}
     collisions = []
     stop_overtravel = {
-        (-4, frozenset(("limit_pin_L", "microswitch_lever_low"))),
         (21, frozenset(("cheek_R", "microswitch_lever_high"))),
     }
     for angle in manifest["angles_deg"]:
@@ -167,8 +171,9 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         for a, b in itertools.combinations(pair_names, 2):
             if frozenset((a, b)) in excluded_pairs:
                 continue
-            # The exported V-15 lever is its undeflected rest shape.  Only
-            # these two endpoint overlaps represent real lever overtravel.
+            # The exported high V-15 lever is its undeflected rest shape: only
+            # this endpoint overlap represents real lever overtravel.  The low
+            # lever is exported deflected at every angle and needs no exemption.
             if (angle, frozenset((a, b))) in stop_overtravel:
                 continue
             # Context envelopes are not physical peers of bodies in the same
@@ -313,8 +318,32 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
             })
 
     switch_rows = []
+    # Low switch: the deflected lever must follow the pin, the click-pose lever
+    # must be reached at -3.5 and not before -3, and at the -4 stop the pin must
+    # still be clear of the bottomed lever, so the hard stop takes the force.
+    click, pressed = (load_mesh(out / "probes" / f"{name}.stl") for name in LOW_LEVER_PROBES)
+    pin = {angle: mesh_for(out, moving, "limit_pin_L", angle) for angle in (-4, -3.5, -3)}
+    follow = {angle: mesh_clearance_mm(mesh_for(out, moving, "microswitch_lever_low", angle), pin[angle]) for angle in pin}
+    event_gap = mesh_clearance_mm(click, pin[-3.5])
+    operating_gap = mesh_clearance_mm(click, pin[-3])
+    operating_overlap = intersection_cm3(click, pin[-3])
+    stop_overlap = intersection_cm3(click, pin[-4])
+    bottom_gap = mesh_clearance_mm(pressed, pin[-4])
+    bottom_overlap = intersection_cm3(pressed, pin[-4])
+    switch_rows.append({
+        "pusher": "limit_pin_L", "lever_model": "real bent lever, deflected by the pin",
+        "limit": "low", "event_angle_deg": -3.5, "event_gap_mm": round(event_gap, 4),
+        "operating_angle_deg": -3, "operating_gap_to_click_mm": round(operating_gap, 4),
+        "stop_angle_deg": -4, "click_lever_overlap_at_stop_cm3": round(stop_overlap, 6),
+        "bottomed_lever_gap_at_stop_mm": round(bottom_gap, 4),
+        "bottomed_lever_overlap_at_stop_cm3": round(bottom_overlap, 6),
+        "lever_follow_gap_mm": {str(angle): round(gap, 4) for angle, gap in follow.items()},
+        "pass": bool(
+            event_gap <= 0.08 and operating_gap >= 0.2 and operating_overlap <= COLLISION_EPS_CM3
+            and stop_overlap > 0.0001 and bottom_gap > 0.0 and bottom_overlap <= COLLISION_EPS_CM3
+        ),
+    })
     for label, pusher, event_angle, operating_angle, stop_angle in (
-        ("low", "limit_pin_L", -3.5, -3, -4),
         ("high", "cheek_R", 20.5, 20, 21),
     ):
         lever = mesh_for(out, moving, f"microswitch_lever_{label}", event_angle)
@@ -464,9 +493,12 @@ def main() -> int:
     parser.add_argument("--source-ref", default="WORKTREE")
     parser.add_argument("--skip-export", action="store_true")
     parser.add_argument("--centres", type=float, help="belt centre distance other than nominal; writes its own result file into --out")
+    parser.add_argument("--switch-shift", type=float, help="low-switch slot position other than mid; writes its own result file into --out")
     args = parser.parse_args()
     if args.centres is not None:
         EXTRA_DEFINES.extend(["-D", f"$p108f_c={args.centres}"])
+    if args.switch_shift is not None:
+        EXTRA_DEFINES.extend(["-D", f"$p108f_sw_shift={args.switch_shift}"])
     script = Path(__file__).resolve()
     repo = script.parents[2]
     manifest_path = script.with_name("p2108f-mesh-gate-manifest.json")
@@ -478,6 +510,9 @@ def main() -> int:
     if args.centres is not None:
         result_path = args.out / "results.json"
         result["belt_centres_mm"] = args.centres
+    if args.switch_shift is not None:
+        result_path = args.out / "results.json"
+        result["low_switch_shift_mm"] = args.switch_shift
     result_path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print(f"status: {result['status']}")
     for row in result["collisions"]:
