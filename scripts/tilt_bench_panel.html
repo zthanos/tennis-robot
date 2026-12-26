@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilt · δοκιμή στο τραπέζι</title>
+<style>
+:root{color-scheme:dark;--bg:#09110f;--panel:#111d19;--line:#294238;--ink:#f2f7f4;--muted:#a7b9b1;--green:#43d17f;--amber:#f5b942;--red:#ff665f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{width:min(760px,100%);margin:0 auto;padding:16px 14px 110px}
+h1{font-size:24px;margin:0 0 12px}h2{font-size:16px;margin:0 0 8px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+section.off{opacity:.45}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row+.row{margin-top:10px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stat div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:18px;font-variant-numeric:tabular-nums}
+.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+button,input{font:inherit;min-height:46px;border-radius:10px;border:1px solid #3e6b56;padding:8px 14px;color:var(--ink)}
+button{background:#1d4d37;font-weight:700;cursor:pointer}button.alt{background:transparent;border-color:var(--line)}button:disabled{opacity:.35;cursor:not-allowed}
+button.sel{outline:3px solid var(--green)}input{background:#0a1512;width:110px}
+.jog{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jog button{min-height:86px;font-size:17px}.jog small{display:block;font-weight:400;color:#cfe0d8}
+.bar{position:relative;height:16px;background:#0a1512;border:1px solid var(--line);border-radius:8px;margin:12px 0 4px}.bar i{position:absolute;top:0;bottom:0;background:#1d4d37;border-radius:8px}.bar b{position:absolute;top:-5px;width:6px;height:24px;margin-left:-3px;background:var(--green);border-radius:3px}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.msg{min-height:22px;color:var(--amber);margin:8px 0 0}.muted{color:var(--muted);font-size:14px;margin:6px 0 0}
+#fault{border-color:var(--red);background:#2a1312}
+#log{height:190px;overflow:auto;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;color:#b9d8c9}#log .fault{color:var(--red)}#log .jog{display:block;color:var(--green)}
+#stop{position:fixed;left:0;right:0;bottom:0;min-height:86px;border:0;border-radius:0;background:var(--red);color:#240403;font-size:28px;font-weight:900}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Tilt: δοκιμή ντίζας στο τραπέζι</h1>
+<section class="stat">
+  <div><span>Mega</span><strong id="conn">…</strong></div>
+  <div><span>Κατάσταση</span><strong id="state">…</strong></div>
+  <div><span>E-stop</span><strong id="estop">…</strong></div>
+  <div><span>Απόσταση πείρων</span><strong id="mm">…</strong></div>
+  <div><span>Κλίση αν ήταν στο ρομπότ</span><strong id="deg">…</strong></div>
+</section>
+
+<section id="fault" hidden>
+  <h2 class="bad" id="faultTitle"></h2><p id="faultText"></p>
+  <button data-a="ack">Το έλεγξα</button>
+</section>
+
+<section id="s1"><h2>1. Μέτρησε με χάρακα</h2>
+  <div class="row"><input id="mmIn" inputmode="decimal" placeholder="π.χ. 128"><span>mm</span><button id="mmBtn">Καταχώριση</button></div>
+  <p class="muted">Από το κέντρο του πείρου του <code>cradle</code> ως το κέντρο του πείρου του <code>nut_trunnion</code>. Ξεκίνα κοντά στη μέση (113–142).</p>
+</section>
+
+<section id="s2"><h2>2. Όπλισε</h2>
+  <div class="row"><button data-a="arm" id="arm">Όπλιση</button><button data-a="disarm" class="alt">Αφόπλιση</button></div>
+  <div class="row"><span>Ισχύς:</span><span class="row" id="pwms"></span></div>
+  <p class="muted">Ξεκίνα από τη μικρότερη. Αν δεν ξεκινάει καθόλου, ανέβα μία θέση.</p>
+</section>
+
+<section id="s3"><h2>3. Βρες τη φορά</h2>
+  <div class="row"><button id="testP">Δοκιμή 1 mm Α</button><button id="testN" class="alt">Δοκιμή 1 mm Β</button></div>
+  <div id="ask" hidden><p id="askText"></p>
+    <div class="row"><button data-a="direction&dir=toward">Πλησίασε στο μοτέρ</button><button data-a="direction&dir=away">Απομακρύνθηκε</button></div></div>
+</section>
+
+<section id="s4"><h2>4. Μπρος / πίσω</h2>
+  <div class="row"><span>Βήμα:</span><span class="row" id="steps"></span></div>
+  <div class="bar"><i id="cov"></i><b id="pos" hidden></b></div>
+  <div class="ends"><span id="minT"></span><span id="covT"></span><span id="maxT"></span></div>
+  <div class="jog"><button id="toward">◀ Προς το μοτέρ<small>το μπροστινό μέρος σηκώνεται</small></button><button id="away">Μακριά ▶<small>το μπροστινό μέρος κατεβαίνει</small></button></div>
+  <p class="muted" id="last"></p>
+</section>
+<p class="msg" id="msg" role="status"></p>
+<section><h2>Συμβάντα</h2><div id="log"></div></section>
+</main>
+<button id="stop">STOP</button>
+<script>
+const $ = id => document.getElementById(id);
+const STATE = {DISARMED:"Αφοπλισμένο", ARMED:"Οπλισμένο", ESTOPPED:"E-STOP", FAULTED:"Σφάλμα", MOVING:"Κινείται"};
+const FAULTS = {
+  STALL:["Το μοτέρ σταμάτησε να γυρίζει","Κλείσε την έξοδο του τροφοδοτικού και κοίτα αν κάτι μαγκώνει. Αν δεν ξεκίνησε καθόλου και γυρίζει ελεύθερα, ανέβασε λίγο ισχύ ή όριο ρεύματος."],
+  JOG_TIMEOUT:["Η κίνηση πήρε πολύ χρόνο","Γύριζε πολύ αργά. Έλεγξε για τριβή και μετά ανέβασε λίγο την ισχύ."],
+  ENCODER_DIRECTION:["Ο encoder μετράει ανάποδα","Κάποιο καλώδιο άλλαξε. Μετά το «Το έλεγξα» ξεκινάς ξανά από τη μέτρηση."],
+  HOST_TIMEOUT:["Χάθηκε η επικοινωνία με τη σελίδα","Το μοτέρ σταμάτησε μόνο του. Η θέση κρατήθηκε."],
+};
+let step = 0.5, pwm = 45, seq = 0, s = null;
+
+async function post(q){
+  try{
+    const r = await fetch("/api/action?name=" + q, {method:"POST"});
+    const j = await r.json();
+    $("msg").textContent = j.error || "";
+  }catch(e){ $("msg").textContent = "Δεν απαντά το Pi"; }
+  poll();
+}
+document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => post(b.dataset.a));
+$("stop").onclick = () => post("stop");
+$("mmBtn").onclick = () => post("distance&mm=" + encodeURIComponent($("mmIn").value.trim()));
+$("testP").onclick = () => post("test&sign=p&pwm=" + pwm);
+$("testN").onclick = () => post("test&sign=-&pwm=" + pwm);
+$("toward").onclick = () => post(`jog&dir=toward&mm=${step}&pwm=${pwm}`);
+$("away").onclick = () => post(`jog&dir=away&mm=${step}&pwm=${pwm}`);
+
+function choices(id, values, current, allowed, label, pick){
+  const box = $(id);
+  if(!box.children.length) values.forEach(v => {
+    const b = document.createElement("button"); b.className = "alt"; b.dataset.v = v; b.textContent = label(v);
+    b.onclick = () => { pick(v); draw(); }; box.append(b);
+  });
+  [...box.children].forEach(b => { b.classList.toggle("sel", +b.dataset.v === current); b.disabled = !allowed.includes(+b.dataset.v); });
+}
+function text(id, value, cls){ $(id).textContent = value; $(id).className = cls || ""; }
+
+function draw(){
+  if(!s) return;
+  const armed = s.connected && s.state === "ARMED" && !s.busy && !s.fault;
+  text("conn", !s.connected ? "Χωρίς σύνδεση" : s.firmware_ok ? "OK" : "Λάθος πρόγραμμα", s.connected && s.firmware_ok ? "good" : "bad");
+  text("state", s.connected ? STATE[s.state] || "…" : "…", {ARMED:"good", MOVING:"warn", ESTOPPED:"bad", FAULTED:"bad"}[s.state]);
+  text("estop", !s.connected ? "…" : s.estop_open ? "ΑΝΟΙΧΤΟ" : "Ελεύθερο", s.estop_open ? "bad" : "good");
+  text("mm", s.distance_mm === null ? "—" : s.distance_mm.toFixed(1) + " mm");
+  text("deg", s.angle_deg === null ? "—" : "≈ " + s.angle_deg.toFixed(1) + "°");
+
+  $("fault").hidden = !s.fault;
+  if(s.fault){ const f = FAULTS[s.fault] || [s.fault, ""]; $("faultTitle").textContent = f[0]; $("faultText").textContent = f[1]; }
+  $("mmBtn").disabled = s.busy || !s.connected;
+  $("arm").disabled = !s.connected || !s.firmware_ok || s.state !== "DISARMED" || !!s.fault;
+  choices("pwms", s.pwms, pwm, s.pwms, v => Math.round(v / 255 * 100) + "%", v => pwm = v);
+
+  $("s2").classList.toggle("off", !s.measured);
+  $("s3").hidden = s.direction_known;
+  $("s3").classList.toggle("off", !s.measured);
+  $("testP").disabled = $("testN").disabled = !armed || !s.measured;
+  $("ask").hidden = s.busy || Math.abs(s.test_travel_mm) < 0.4;
+  $("askText").textContent = `Έγιναν ${Math.abs(s.test_travel_mm).toFixed(1)} mm. Από εκεί που ξεκίνησε, προς τα πού πήγε το παξιμάδι;`;
+
+  $("s4").classList.toggle("off", !s.direction_known);
+  choices("steps", s.steps_mm, step, s.allowed_steps_mm, v => String(v).replace(".", ",") + " mm", v => step = v);
+  $("toward").disabled = !armed || !s.direction_known || s.blocked_toward === true;
+  $("away").disabled = !armed || !s.direction_known || s.blocked_toward === false;
+  const pct = mm => Math.max(0, Math.min(100, (mm - s.min_mm) / (s.max_mm - s.min_mm) * 100));
+  $("minT").textContent = s.min_mm + " mm (+20°)"; $("maxT").textContent = s.max_mm + " mm (−3°)";
+  $("pos").hidden = s.distance_mm === null;
+  if(s.distance_mm !== null) $("pos").style.left = pct(s.distance_mm) + "%";
+  const [lo, hi] = s.covered_mm;
+  $("cov").style.left = lo === null ? 0 : pct(lo) + "%"; $("cov").style.width = lo === null ? 0 : (pct(hi) - pct(lo)) + "%";
+  $("covT").textContent = lo === null ? "" : `πέρασε ${lo.toFixed(0)}–${hi.toFixed(0)}`;
+  const j = s.last_jog;
+  $("last").textContent = j ? `Τελευταία κίνηση: ζητήθηκε ${j.asked_mm} mm, έγινε ${j.moved_mm.toFixed(2)} mm.` : "";
+}
+let polling = false;
+async function poll(){
+  if(polling) return; polling = true;
+  try{
+    const r = await fetch("/api/status?since=" + seq, {signal:AbortSignal.timeout(900)}); s = await r.json();
+    if(s.seq < seq) { $("log").textContent = ""; seq = 0; }
+    s.events.forEach(e => { const d = document.createElement("div"); d.className = e.kind;
+      d.textContent = new Date(e.at * 1000).toLocaleTimeString("el") + "  " + e.text; $("log").prepend(d); });
+    seq = s.seq; draw();
+  }catch(e){ if(s){ s.connected = false; draw(); } $("msg").textContent = "Δεν απαντά το Pi"; }
+  polling = false;
+}
+setInterval(poll, 200); poll();
+</script>
+</body>
+</html>
