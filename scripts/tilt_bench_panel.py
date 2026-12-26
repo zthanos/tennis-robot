@@ -331,6 +331,7 @@ class TiltBenchController:
         self._last_poll = 0.0
         self._last_line = 0.0
         self._last_error = ""
+        self._heard = False  # a line has arrived since the port was opened
         self._threads: list[threading.Thread] = []
 
     def start(self) -> None:
@@ -353,6 +354,11 @@ class TiltBenchController:
         with self._serial_lock:
             if self._serial is None:
                 raise RuntimeError("Το Mega δεν είναι συνδεδεμένο")
+            if not self._heard:
+                # Opening the port resets the Mega. Bytes that reach its
+                # bootloader keep it there, so nothing is sent until the
+                # sketch itself has spoken.
+                raise RuntimeError("Το Mega ξεκινάει, περίμενε λίγο")
             self._serial.write((command + "\n").encode("ascii"))
             self._serial.flush()
         if command != "PING":
@@ -378,6 +384,7 @@ class TiltBenchController:
                     port = serial.Serial(self.port, self.baud, timeout=0.1,
                                          write_timeout=1.0, exclusive=True)
                     with self._serial_lock:
+                        self._heard = False
                         self._serial = port
                     self._last_error = ""
                     # Opening the port resets the Mega, which boots disarmed.
@@ -397,6 +404,7 @@ class TiltBenchController:
         line = raw.decode("ascii", "replace").strip() if raw else ""
         if line:
             self._last_line = time.monotonic()
+            self._heard = True
             self.bench.handle_line(line)
 
     def _heartbeat_loop(self) -> None:

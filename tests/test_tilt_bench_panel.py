@@ -250,3 +250,27 @@ def test_missed_ready_line_is_recovered(rig):
     wait(rig, lambda s: s["firmware_ok"])
     rig.bench.firmware_ok = False
     wait(rig, lambda s: s["firmware_ok"])
+
+
+def test_nothing_is_sent_while_the_mega_boots():
+    class Port:
+        def __init__(self):
+            self.sent = []
+
+        def write(self, data):
+            self.sent.append(data)
+
+        def flush(self):
+            pass
+
+        def readline(self):
+            return b"READY,TILT_BENCH_MEGA,1,DISARMED\r\n"
+
+    controller = panel.TiltBenchController("unused")
+    port = controller._serial = Port()
+    with pytest.raises(RuntimeError):
+        controller._write("PING")
+    assert port.sent == []
+    controller._read_line(port)
+    controller._write("PING")
+    assert port.sent == [b"PING\n"]
