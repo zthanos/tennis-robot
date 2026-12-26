@@ -35,6 +35,7 @@ button.sel{outline:3px solid var(--green)}input{background:#0a1512;width:110px}
   <div><span>Mega</span><strong id="conn">…</strong></div>
   <div><span>Κατάσταση</span><strong id="state">…</strong></div>
   <div><span>E-stop</span><strong id="estop">…</strong></div>
+  <div><span>Παλμοί encoder</span><strong id="count">…</strong></div>
   <div><span>Απόσταση πείρων</span><strong id="mm">…</strong></div>
   <div><span>Κλίση αν ήταν στο ρομπότ</span><strong id="deg">…</strong></div>
 </section>
@@ -115,6 +116,7 @@ function draw(){
   text("conn", !s.connected ? "Χωρίς σύνδεση" : s.firmware_ok ? "OK" : "Λάθος πρόγραμμα", s.connected && s.firmware_ok ? "good" : "bad");
   text("state", s.connected ? STATE[s.state] || "…" : "…", {ARMED:"good", MOVING:"warn", ESTOPPED:"bad", FAULTED:"bad"}[s.state]);
   text("estop", !s.connected ? "…" : s.estop_open ? "ΑΝΟΙΧΤΟ" : "Ελεύθερο", s.estop_open ? "bad" : "good");
+  text("count", s.connected ? String(s.count) : "…");
   text("mm", s.distance_mm === null ? "—" : s.distance_mm.toFixed(1) + " mm");
   text("deg", s.angle_deg === null ? "—" : "≈ " + s.angle_deg.toFixed(1) + "°");
 
