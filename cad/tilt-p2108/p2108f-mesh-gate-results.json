@@ -532,7 +532,7 @@
       "body": "lower_pocket_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        62.087244
+        57.177974
       ],
       "pass": true
     },
@@ -540,7 +540,7 @@
       "body": "lower_pocket_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        62.087244
+        57.177974
       ],
       "pass": true
     },
@@ -548,7 +548,7 @@
       "body": "guide_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        106.936348
+        106.241309
       ],
       "pass": true
     },
@@ -556,7 +556,7 @@
       "body": "guide_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        106.936348
+        106.241309
       ],
       "pass": true
     },
@@ -676,7 +676,7 @@
         },
         {
           "body": "lower_pocket_L",
-          "material_fraction": 1.0,
+          "material_fraction": 0.9987,
           "pass": true
         }
       ],
@@ -695,7 +695,7 @@
         },
         {
           "body": "lower_pocket_L",
-          "material_fraction": 1.0,
+          "material_fraction": 0.9987,
           "pass": true
         }
       ],
@@ -714,7 +714,7 @@
         },
         {
           "body": "lower_pocket_R",
-          "material_fraction": 1.0,
+          "material_fraction": 0.9987,
           "pass": true
         }
       ],
@@ -733,7 +733,7 @@
         },
         {
           "body": "lower_pocket_R",
-          "material_fraction": 1.0,
+          "material_fraction": 0.9987,
           "pass": true
         }
       ],
@@ -850,7 +850,7 @@
         "body": "lower_pocket_L",
         "connected_components": 1,
         "component_volumes_cm3": [
-          62.087244
+          57.177974
         ],
         "pass": true
       },
@@ -858,7 +858,7 @@
         "body": "lower_pocket_R",
         "connected_components": 1,
         "component_volumes_cm3": [
-          62.087244
+          57.177974
         ],
         "pass": true
       }
@@ -1561,17 +1561,17 @@
     "status": "PASS",
     "strength_12_41_nm_plus_weight": {
       "source": "exported frame meshes and exported fastener probes",
-      "frame_volume_cm3": 1017.5154,
+      "frame_volume_cm3": 1006.3068,
       "petg_density_g_cm3": 1.27,
-      "frame_mass_kg": 1.2922,
-      "frame_weight_n": 12.6769,
+      "frame_mass_kg": 1.278,
+      "frame_weight_n": 12.5373,
       "measured_bolt_span_mm": 125.0,
       "load_torque_nm": 12.41,
       "torque_couple_force_n": 99.28,
       "minimum_support_fraction": 0.935,
-      "petg_bearing_stress_mpa": 1.9338,
+      "petg_bearing_stress_mpa": 1.9313,
       "petg_allowable_mpa": 18.0,
-      "safety_factor": 9.3083,
+      "safety_factor": 9.3199,
       "pass": true
     },
     "cassette_sweep_coordinate_gate": {

@@ -28,6 +28,8 @@ POSE = {
     "nut_arm": (X, Y, Z),
     "upper_deck_L": (X, -Y, -Z),
     "cradle": (N, -Y, U),
+    "lower_pocket_L": (X, Y, Z),
+    "guide_L": (X, -Y, -Z),
 }
 
 

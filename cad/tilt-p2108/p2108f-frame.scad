@@ -125,29 +125,39 @@ module p108f_cheek_deck_screw(x=20){
   }
 }
 
-module p108f_arc_plan_half(){
-  intersection(){
-    difference(){
-      translate([wheel_x,wheel_y])circle(r=arc_r1);
-      translate([wheel_x,wheel_y])circle(r=arc_r0);
-    }
-    // Cut behind the straight guide. Nothing remains below the wheel or in
-    // the funnel. Rear tangent is retained as one continuous pocket member.
-    polygon([[75,66],[140,66],[195,105],[195,234],[75,234]]);
-  }
-}
+// Guide/pocket screws sit on the arc centreline (R115 about the wheel axis):
+// 4.7 mm of material each side of the D4.6 hole and 8 mm to the D200 wheel.
+// The earlier (155,84) lay on R109.7, where both limits cannot hold at once.
+function p108f_pocket_screw(i)=[wheel_x+115*cos([-19,-11.5][i]),wheel_y+115*sin([-19,-11.5][i])];
 
 module p108f_lower_pocket_half(){
+  c=1.5; // softened top and bottom edges
+  $fn=180;
+  r0=arc_r0/cos(180/$fn); // facet midpoints stay on R108
   difference(){
     union(){
-      linear_extrude(lower_h)p108f_arc_plan_half();
-      for(p=[[155,84],[162,90]])
-        linear_extrude(lower_h)translate(p)circle(d=12);
+      intersection(){
+        translate([wheel_x,wheel_y,0])rotate_extrude()
+          polygon([[r0+c,0],[arc_r1-c,0],[arc_r1,c],[arc_r1,lower_h-c],
+                   [arc_r1-c,lower_h],[r0+c,lower_h],[r0,lower_h-c],[r0,c]]);
+        // Radial cut through the first screw, square cheek seat at Y=234; the
+        // X=84.9 edge removes the feather of the inner arc against the cheek.
+        translate([0,0,-1])linear_extrude(lower_h+2)
+          polygon([[wheel_x,wheel_y],[wheel_x+200*cos(-19),wheel_y+200*sin(-19)],
+                   [260,234],[84.9,234],[84.9,wheel_y]]);
+      }
+      // Round ball-side end, tangent to both arc faces.
+      translate(p108f_pocket_screw(0))rotate_extrude()
+        polygon([[0,0],[7-c,0],[7,c],[7,lower_h-c],[7-c,lower_h],[0,lower_h]]);
     }
-    for(p=[[155,84],[162,90]])
-      translate([p[0],p[1],-1])cylinder(d=4.6,h=lower_h+2);
+    for(i=[0,1])translate(p108f_pocket_screw(i))translate([0,0,-1])cylinder(d=4.6,h=lower_h+2);
     p108f_cassette_sweep_local(lower_z);
-    for(x=[90,110])translate([x,235,12])rotate([90,0,0])cylinder(d=4.6,h=20,center=true);
+    // Cheek screws M4x16 (X90) and M4x20 (X110): AF7.3 nut recesses open to
+    // the wheel side, seats 1.6 and 5 mm behind the cheek joint.
+    for(q=[[90,232.4],[110,229]])translate([q[0],q[1],12]){
+      rotate([90,0,0])rotate(30)cylinder(d=7.3/cos(30),h=14,$fn=6);
+      translate([0,7,0])rotate([90,0,0])cylinder(d=4.6,h=20,center=true);
+    }
   }
 }
 
@@ -206,22 +216,38 @@ module p108f_cheek(side=1){
 module p108f_guide(side=1){
   tc=guide_throat/2+guide_t/2;
   ec=guide_entry/2+guide_t/2;
+  // Captive M4 nyloc below the flange: no spanner fits beside the wall.
+  for(x=[110,155])translate([x,side*50,43])difference(){
+    cylinder(d=14,h=5.01);
+    translate([0,0,-1])cylinder(d=7.3/cos(30),h=6,$fn=6);
+    cylinder(d=4.6,h=6);
+  }
   difference(){
     union(){
       hull(){
         translate([115,side*tc,21])cube([guide_t,guide_t,guide_h],center=true);
         translate([309,side*ec,21])cube([guide_t,guide_t,guide_h],center=true);
       }
-      // Upper flange seats on the upper-deck underside.
-      translate([95,side>0?42.5:-67.5,48])cube([45,25,4]);
-      // Two lower tabs seat on top of the pocket arc, behind the guide line.
-      for(p=[[155,84],[162,90]])hull(){
-        translate([p[0],side*p[1],10])cylinder(d=12,h=5);
-        translate([p[0]-10,side*(p[1]-10),10])cylinder(d=8,h=5);
+      // Upper flange seats on the upper-deck underside and shares the two
+      // M4 holes of the upper bridge, (110,50) and (155,50).
+      translate([0,0,48])linear_extrude(4)hull(){
+        for(p=[[110,50],[155,50]])translate([p[0],side*p[1]])circle(d=16);
+        translate([150,side*68.5])circle(d=5);
+      }
+      // One lower tab seats on the pocket and grows out of the guide wall.
+      translate([0,0,10])linear_extrude(5)difference(){
+        hull(){
+          for(i=[0,1])translate([p108f_pocket_screw(i)[0],side*p108f_pocket_screw(i)[1]])circle(d=14);
+          for(p=[[153,70.46],[180,88.56]])translate([p[0],side*p[1]])circle(d=5);
+        }
+        translate([wheel_x,side*wheel_y])circle(r=arc_r0,$fn=180);
       }
     }
-    for(x=[105,130])translate([x,side*52,47])cylinder(d=4.6,h=7);
-    for(p=[[155,84],[162,90]])translate([p[0],side*p[1],9])cylinder(d=4.6,h=7);
+    for(x=[110,155])translate([x,side*50,47])cylinder(d=4.6,h=7);
+    for(i=[0,1])translate([p108f_pocket_screw(i)[0],side*p108f_pocket_screw(i)[1],9])cylinder(d=4.6,h=7);
+    // 3 mm running clearance to the D200 wheel at the throat; the same cut
+    // keeps the wall out of the nut pocket below (110,50).
+    translate([wheel_x,side*wheel_y,-11])cylinder(r=wheel_d/2+3.05,h=59,$fn=180);
   }
 }
 
@@ -257,7 +283,7 @@ module p108f_stage1_assembly(a=angle,e=explode){p108f_motion_assembly(a);p108f_f
 
 if(part=="upper_deck_L")p108f_upper_deck_L_print();
 else if(part=="upper_deck_R")p108f_upper_deck_half(1);
-else if(part=="lower_pocket_L")p108f_lower_pocket_half();
+else if(part=="lower_pocket_L")mirror([0,1,0])p108f_lower_pocket_half();
 else if(part=="lower_pocket_R")p108f_lower_pocket_half();
 else if(part=="upper_bridge")p108f_upper_bridge();
 else if(part=="frame_standoff")p108f_frame_standoff();
