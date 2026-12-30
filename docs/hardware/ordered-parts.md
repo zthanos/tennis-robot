@@ -240,6 +240,23 @@ Merchandise **€75,78** χωρίς ΦΠΑ (~€94 με ΦΠΑ 24%), FedEx Inter
 
 > Πριν από κόλληση: στεγνή δοκιμή adapter πάνω στο Mega (οριζόντιος, ≥1 mm από USB-B, ICSP ελεύθερα).
 
+## Παραγγελία Amazon.de — 2026-12-30 (μπαταρίες Parkside X20V)
+
+Τιμές και ημερομηνίες από το καλάθι του χρήστη (9:01)· το τελικό ποσό δεν έχει επιβεβαιωθεί.
+
+| # | Part | Κατηγορία | Ποσότητα | Τιμή μονάδας | Σύνολο | Εκτιμώμενη παραλαβή | Κατάσταση |
+|---:|---|---|---:|---:|---:|---|---|
+| B1 | Μπαταρία Parkside X20V Team 4 Ah (αγγελία «Original Battery Pap 204-20V 4Ah», πωλητής VNX Commerce) | Power | 2 | 33,33 € | 66,66 € (+13,86 € μεταφορικά) | 8–14/01/2027 | Παραγγέλθηκε· γνησιότητα προς έλεγχο από την ετικέτα |
+| B2 | Φορτιστής Parkside PLG 20 C3, 4,5 A, 120 W | Power | 1 | 19,28 € | 19,28 € | 08/01/2027 | Παραγγέλθηκε |
+| B3 | Βάση/adapter X20V Team με καλώδια 12 AWG, 140 mm (Yctze) | Power | 2 | 17,19 € | 34,38 € | 08/01/2027 | Παραγγέλθηκε |
+
+> **Πριν τη σύνδεση στο ρομπότ:**
+> - Μέτρηση πολικότητας της βάσης με πολύμετρο, ασφάλεια 20 A κοντά στη βάση, E-stop που κόβει φυσικά το ρεύμα.
+> - Οι δύο μπαταρίες δεν συνδέονται ποτέ απευθείας παράλληλα. Προσωρινό όριο διακοπής ~16 V.
+> - ⚠️ Το **G1** (buck Pi 5, είσοδος έως **14 V**) **δεν συνδέεται σε Parkside** (έως 21 V). Χρειάζεται άλλος μετατροπέας για το Pi.
+> - Το ρελέ 12 V (#24) δεν παίρνει 18–21 V στο πηνίο· τύπος και σύνδεση εκκρεμούν.
+> - Οι διαστάσεις μπαταρίας και βάσης μετριούνται στην παραλαβή, πριν από το CAD των docks.
+
 ## Parts To Order
 
 ### P2-93h — PARKED, επιβεβαιωμένες επιλογές μόνο — **δεν παραγγέλνεται τίποτα**
@@ -350,15 +367,15 @@ Snapshot date: `28/06/2026`
 | 13 | 4-pin connectors/headers για όλους τους encoders της Rev C | Motion + Intake / Board | 6 | ~1 € | ~6 € | TBD | ⏸ Επιβεβαίωσε τον πραγματικό σύνδεσμο των 4 drive και 2 intake encoder πριν την αγορά/κόλληση |
 | 14 | Hookup wire (solid πράσινο + μαύρο) + 65pcs M-M jumpers | Motion / Board | — | — | — | — | ✅ Παραλήφθηκε |
 | 14b | Copper foil tape (shielding/bus, προαιρετικό) | Motion / Board | 1 | — | — | — | ✅ Παραλήφθηκε |
-| 15 | 12V LiFePO4 μπαταρία (~12.8V, **15-20Ah** — όχι 50Ah, βάρος) + connector | Motion / Power | 1 | ~40-70 € | ~40-70 € | TBD | Προς παραγγελία — μαζί με το #25 (φορτιστή) |
+| 15 | 12V LiFePO4 μπαταρία (~12.8V, **15-20Ah** — όχι 50Ah, βάρος) + connector | Motion / Power | 1 | ~40-70 € | ~40-70 € | TBD | ❌ Δεν χρειάζεται — αντικαταστάθηκε από Parkside X20V (B1) |
 | 16 | Main motor fuse 20A + electronics fuse 5A (MINI blade) | Motion / Safety | — | 6,80 € | 6,80 € | Grobotronics | ✅ Kit 100τεμ παραγγέλθηκε (G6) — holders: βλ. #26 |
 | 17 | Emergency stop — NC latching mushroom, twist-release 22mm (SKU `39-00013660`, 1NO+1NC, 10A) | Motion / Safety | 1 | 6,80 € | 6,80 € | Grobotronics | ✅ Παραγγέλθηκε — βλ. G11. Οδηγεί το relay #24 (rating 10A < fuse 20A) |
 | 18 | Main power switch — Toggle missile 20A/12VDC με LED | Motion / Safety | 1 | 3,60 € | 3,60 € | Grobotronics | ✅ Παραγγέλθηκε — βλ. G5 |
 | 19 | 12V/GND distribution — 2x κλέμμα ταχείας 5x0.2-4mm² (OBO, lever) | Motion / Power | 2 | 0,72 € | 1,44 € | Kafkas | 🛒 Στο καλάθι Kafkas |
 | 20 | Start/Arm momentary button — R16-504BD illuminated 16mm | Motion / Safety | 1 | 1,00 € | 1,00 € | Grobotronics | ✅ Παραγγέλθηκε — βλ. G7. LED: D34 + αντίσταση 470Ω (#28) |
-| 21 | 12V→5V buck converter — DC-DC 6-14V 8A fixed 5V out | Motion / Power | 1 | 11,00 € | 11,00 € | Grobotronics | ✅ Παραγγέλθηκε — βλ. G1. ⚠️ Max input 14V: όχι λειτουργία κατά τη φόρτιση (LiFePO4 charge 14.6V). `usb_max_current_enable=1` στο Pi |
+| 21 | 12V→5V buck converter — DC-DC 6-14V 8A fixed 5V out | Motion / Power | 1 | 11,00 € | 11,00 € | Grobotronics | ✅ Παραγγέλθηκε — βλ. G1. ⚠️ Max input 14V: **ΟΧΙ σε Parkside X20V** (έως 21 V). `usb_max_current_enable=1` στο Pi |
 | 24 | Relay αυτοκινήτου 12V/40A + βάση (JD1914 τύπος) — motor power μέσω E-stop | Motion / Safety | 1 | ~3-5 € | ~3-5 € | TBD | Προς παραγγελία |
-| 25 | Φορτιστής LiFePO4 14.6V (όχι μολύβδου!) | Motion / Power | 1 | ~20-40 € | ~20-40 € | TBD | Προς παραγγελία — μαζί με μπαταρία #15 |
+| 25 | Φορτιστής LiFePO4 14.6V (όχι μολύβδου!) | Motion / Power | 1 | ~20-40 € | ~20-40 € | TBD | ❌ Δεν χρειάζεται — βλ. φορτιστή B2 |
 | 26 | 2x Inline ασφαλειοθήκη MINI blade αδιάβροχη (PerVoi) — motor: καλώδιο ≥1.5mm² | Motion / Safety | 2 | ~2-3 € | ~4-6 € | Skroutz | 🛒 Στο καλάθι Skroutz |
 | 27 | Καλώδιο ισχύος πολύκλωνο 1.5-2.5mm² κόκκινο+μαύρο (~2m έκαστο) + USB-C pigtail για buck→Pi | Motion / Wiring | — | ~8-12 € | ~8-12 € | Kafkas/TBD | Προς παραγγελία |
 | 28 | Αντίσταση 470Ω (LED start button) | Motion / Board | 1 | ~0,10 € | ~0,10 € | — | Από απόθεμα ή με επόμενη παραγγελία |
