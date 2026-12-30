@@ -34,7 +34,7 @@ Motion control board + safety chain + drive mechanics. Σύνολο: `€56.20` 
 | G3 | Wheel Adapter HEX 12mm - 6mm Shaft L30mm (`14-00012630`, -50%) | Drive / Wheels | 6 | 0,90 € | 5,40 € | Παραγγέλθηκε |
 | G4 | Gearmotor Mount - 37mm (`19-00037912`) για FIT0403 | Drive / Mechanics | 4 | 2,60 € | 10,40 € | Παραγγέλθηκε |
 | G5 | Toggle Switch with LED and Cover - Red 12V (`39-00013287`) — main switch 20A/12VDC | Motion / Safety | 1 | 3,60 € | 3,60 € | Παραγγέλθηκε |
-| G6 | Car Fuse 19mm Assortment Kit 2-35A MINI 100pcs (`39-00032838`) | Motion / Safety | 1 | 6,80 € | 6,80 € | Παραγγέλθηκε |
+| G6 | Car Fuse 19mm Assortment Kit 2-35A MINI 100pcs (`39-00032838`) | Motion / Safety | 1 | 6,80 € | 6,80 € | Παραλήφθηκε (χρήστης, 30/12/2026) |
 | G7 | Illuminated Push Button - Momentary 16mm White (`29-00011479`, R16-504BD) — start/arm | Motion / Safety | 1 | 1,00 € | 1,00 € | Παραγγέλθηκε |
 | G8 | Pin Header 1x20 Female 2.54mm (`05-00011902`) — για J1-J9 | Motion / Board | 4 | 0,25 € | 1,00 € | Παραγγέλθηκε |
 | G9 | Prototyping Board 80x120mm Double-Sided (`19-00080120`) — motion perfboard | Motion / Board | 1 | 2,90 € | 2,90 € | Παραγγέλθηκε |
@@ -376,7 +376,7 @@ Snapshot date: `28/06/2026`
 | 21 | 12V→5V buck converter — DC-DC 6-14V 8A fixed 5V out | Motion / Power | 1 | 11,00 € | 11,00 € | Grobotronics | ✅ Παραγγέλθηκε — βλ. G1. ⚠️ Max input 14V: **ΟΧΙ σε Parkside X20V** (έως 21 V). `usb_max_current_enable=1` στο Pi |
 | 24 | Relay αυτοκινήτου 12V/40A + βάση (JD1914 τύπος) — motor power μέσω E-stop | Motion / Safety | 1 | ~3-5 € | ~3-5 € | TBD | Προς παραγγελία |
 | 25 | Φορτιστής LiFePO4 14.6V (όχι μολύβδου!) | Motion / Power | 1 | ~20-40 € | ~20-40 € | TBD | ❌ Δεν χρειάζεται — βλ. φορτιστή B2 |
-| 26 | 2x Inline ασφαλειοθήκη MINI blade αδιάβροχη (PerVoi) — motor: καλώδιο ≥1.5mm² | Motion / Safety | 2 | ~2-3 € | ~4-6 € | Skroutz | 🛒 Στο καλάθι Skroutz |
+| 26 | 2x Inline ασφαλειοθήκη MINI blade αδιάβροχη (PerVoi) — motor: καλώδιο ≥1.5mm² | Motion / Safety | 2 | ~2-3 € | ~4-6 € | Skroutz | ✅ Υπάρχουν 2 (χρήστης, 30/12/2026)· διατομή καλωδίου προς έλεγχο |
 | 27 | Καλώδιο ισχύος πολύκλωνο 1.5-2.5mm² κόκκινο+μαύρο (~2m έκαστο) + USB-C pigtail για buck→Pi | Motion / Wiring | — | ~8-12 € | ~8-12 € | Kafkas/TBD | Προς παραγγελία |
 | 28 | Αντίσταση 470Ω (LED start button) | Motion / Board | 1 | ~0,10 € | ~0,10 € | — | Από απόθεμα ή με επόμενη παραγγελία |
 | 29 | Rev C headers: 2+4 θηλυκά ανά BTS, 6× encoder, Mega/IR/USER/IMU/JP/PWR | Motion + Intake / Board | 107 ηλεκτρικές θέσεις διαφόρων τύπων· 24 σίγουρα θηλυκές για τους BTS | TBD | TBD | TBD | Μέτρησε ξεχωριστά τους τύπους των mating harnesses και κάνε dry-fit πριν κολληθούν |
