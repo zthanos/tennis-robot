@@ -235,7 +235,7 @@ Merchandise **€75,78** χωρίς ΦΠΑ (~€94 με ΦΠΑ 24%), FedEx Inter
 | A1 | Oderra θερμοσυστελλόμενο 3:1, 400 τεμ., 7 μεγέθη | 1 | 16,05 € | 18/12 | splices harness |
 | A2 | Kitnelw 128 stackable female headers 2,54 mm (4…40 pin), πόδι 11 mm | 1 | 11,25 € | 21/12 | Mega adapter J101–J103, J106–J108 (5×8 + 1×10) |
 | A3 | Paradisetronic stackable 2×20 (συσκευασία 2), πόδι ~12 mm | 1 | 6,24 € | 7/1 | κόβεται σε **2×18** για J104 (D22–D53)· μέτρηση ποδιού στην παραλαβή |
-| A4 | QUARKZMAN IDC ribbon 50 pin, 1,27 mm, A-type, 30 cm | 2 | 19,76 € + 6,73 € μεταφορικά | 7/1 | J1↔J1 (adapter ↔ κύρια) + εφεδρικό |
+| A4 | QUARKZMAN IDC ribbon 50 pin, 1,27 mm, A-type, 30 cm | 2 | 19,76 € + 6,73 € μεταφορικά | 7/1 | J1↔J1 (adapter ↔ κύρια) + εφεδρικό — ❌ **ΛΑΘΟΣ, 31/12/2026:** βύσμα ~35 mm, δηλαδή επαφές 1,27 mm· το J1 θέλει 2,54 mm. Επιστροφή. Αντικατάσταση: σκέτη ταινία 50 αγωγών, 28 AWG, βήμα αγωγών 1,27 mm (πλάτος ~63,5 mm), ≥1 m, με τα `61205023021` της Mouser |
 | A5 | Someline crimping pliers 0,05–0,5 mm², ratchet, σετ XH/Dupont | 1 | 31,24 € | 22/12 | crimp KK-254 / JST XH / Dupont |
 
 > Πριν από κόλληση: στεγνή δοκιμή adapter πάνω στο Mega (οριζόντιος, ≥1 mm από USB-B, ICSP ελεύθερα).
