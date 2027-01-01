@@ -41,7 +41,7 @@ module p108f_cassette_sweep_local(part_z=0,clear=.4,$fn=36){
   // monotonic 23-degree rotation; both fixed cassettes are included.
   translate([0,0,-part_z])minkowski(){
     hull()for(a=[-4,21],s=[-1,1])
-      rotate([0,a,0])translate([-387,0,-51.837363636])p108f_fixed_cassette(s,false);
+      rotate([0,a,0])translate([-387,0,-51.837363636])p108f_cassette_stage3c_envelope(s);
     sphere(r=clear,$fn=8);
   }
 }

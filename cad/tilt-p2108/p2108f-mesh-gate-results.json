@@ -71,9 +71,9 @@
       "minimum_mm": 5.0,
       "worst": {
         "angle_deg": -4,
-        "a": "shaft_L",
+        "a": "pivot_nut_L",
         "b": "drive_wheel_L",
-        "clearance_mm": 6.5
+        "clearance_mm": 6.9656
       },
       "pass": true
     },
@@ -84,7 +84,7 @@
         "angle_deg": -4,
         "a": "limit_pin_L",
         "b": "drive_wheel_L",
-        "clearance_mm": 12.5106
+        "clearance_mm": 6.5
       },
       "pass": true
     },
@@ -94,8 +94,8 @@
       "worst": {
         "angle_deg": 21,
         "a": "low_switch_terminals",
-        "b": "upper_deck_L",
-        "clearance_mm": 5.8956
+        "b": "wheel_L",
+        "clearance_mm": 3.0777
       },
       "pass": true
     },
@@ -105,8 +105,8 @@
       "worst": {
         "angle_deg": 21,
         "a": "low_switch_screw_b",
-        "b": "upper_deck_L",
-        "clearance_mm": 2.9859
+        "b": "wheel_L",
+        "clearance_mm": 4.7793
       },
       "pass": true
     },
@@ -114,10 +114,10 @@
       "name": "low_switch_fixings_to_cheek",
       "minimum_mm": 1.0,
       "worst": {
-        "angle_deg": 21,
+        "angle_deg": -4,
         "a": "low_switch_screw_b",
         "b": "cheek_L",
-        "clearance_mm": 3.15
+        "clearance_mm": 5.35
       },
       "pass": true
     },
@@ -125,10 +125,10 @@
       "name": "low_switch_to_cheek",
       "minimum_mm": 1.0,
       "worst": {
-        "angle_deg": 20,
+        "angle_deg": -4,
         "a": "microswitch_body_low",
         "b": "cheek_L",
-        "clearance_mm": 8.85
+        "clearance_mm": 11.05
       },
       "pass": true
     },
@@ -150,7 +150,7 @@
         "angle_deg": 21,
         "a": "upper_deck_L",
         "b": "cassette_L",
-        "clearance_mm": 0.9237
+        "clearance_mm": 0.9179
       },
       "pass": true
     },
@@ -161,7 +161,7 @@
         "angle_deg": -4,
         "a": "pulleys_belt",
         "b": "motor_screws",
-        "clearance_mm": 5.522
+        "clearance_mm": 5.5219
       },
       "pass": true
     },
@@ -180,11 +180,154 @@
       "name": "belt_to_cradle",
       "minimum_mm": 2.0,
       "worst": {
-        "angle_deg": -4,
+        "angle_deg": 21,
         "a": "pulleys_belt",
         "b": "cradle",
-        "clearance_mm": 2.125
+        "clearance_mm": 2.1219
       },
+      "pass": true
+    },
+    {
+      "name": "cassette_to_drive_motor",
+      "minimum_mm": 3.0,
+      "worst": {
+        "angle_deg": 0,
+        "a": "cassette_L",
+        "b": "drive_motor_env_L",
+        "clearance_mm": 3.4696
+      },
+      "pass": true
+    },
+    {
+      "name": "low_switch_to_drive_motor",
+      "minimum_mm": 3.0,
+      "worst": {
+        "angle_deg": 0,
+        "a": "microswitch_lever_low",
+        "b": "drive_motor_env_L",
+        "clearance_mm": 27.9905
+      },
+      "pass": true
+    }
+  ],
+  "insertion_paths": [
+    {
+      "name": "cassette_L_from_inboard",
+      "travel_mm": 60,
+      "step_mm": 0.5,
+      "minimum_gap_mm": {
+        "drive_motor_env_L": 3.4696,
+        "drive_motor_d35_L": 5.9981
+      },
+      "maximum_overlap_cm3": {
+        "drive_motor_env_L": 0.0,
+        "drive_motor_d35_L": 0.0,
+        "chassis": 0.0,
+        "arch": 0.0,
+        "console_inboard": 0.0,
+        "console_outboard": 0.0,
+        "console_bolts": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "cassette_R_from_inboard",
+      "travel_mm": 60,
+      "step_mm": 0.5,
+      "minimum_gap_mm": {
+        "drive_motor_env_R": 3.4696,
+        "drive_motor_d35_R": 5.9981
+      },
+      "maximum_overlap_cm3": {
+        "drive_motor_env_R": 0.0,
+        "drive_motor_d35_R": 0.0,
+        "chassis": 0.0,
+        "arch": 0.0
+      },
+      "pass": true
+    }
+  ],
+  "tool_access": [
+    {
+      "name": "m4_bolt_80_socket_7mm",
+      "d_mm": 11,
+      "y_mm": [
+        -196,
+        -130
+      ],
+      "hits_cm3": {},
+      "must_be_removed": [],
+      "pass": true
+    },
+    {
+      "name": "m4_bolt_114_socket_7mm",
+      "d_mm": 11,
+      "y_mm": [
+        -196,
+        -130
+      ],
+      "hits_cm3": {},
+      "must_be_removed": [],
+      "pass": true
+    },
+    {
+      "name": "m4_bolt_80_insert_and_hex_key",
+      "d_mm": 8,
+      "y_mm": [
+        -295,
+        -240.01
+      ],
+      "hits_cm3": {
+        "drive_wheel_L": 1.9798
+      },
+      "must_be_removed": [
+        "drive_wheel_L"
+      ],
+      "pass": true
+    },
+    {
+      "name": "m4_bolt_114_insert_and_hex_key",
+      "d_mm": 8,
+      "y_mm": [
+        -295,
+        -240.01
+      ],
+      "hits_cm3": {
+        "drive_wheel_L": 1.9798
+      },
+      "must_be_removed": [
+        "drive_wheel_L"
+      ],
+      "pass": true
+    },
+    {
+      "name": "low_switch_screw_hex_key",
+      "d_mm": 5,
+      "y_mm": [
+        -210.9,
+        -150
+      ],
+      "hits_cm3": {
+        "wheel_L": 0.6195
+      },
+      "must_be_removed": [
+        "wheel_L"
+      ],
+      "pass": true
+    },
+    {
+      "name": "low_switch_screw_b_hex_key",
+      "d_mm": 5,
+      "y_mm": [
+        -210.9,
+        -150
+      ],
+      "hits_cm3": {
+        "wheel_L": 0.8876
+      },
+      "must_be_removed": [
+        "wheel_L"
+      ],
       "pass": true
     }
   ],
@@ -258,23 +401,23 @@
         "interior_clearances": [
           {
             "angle_deg": -3,
-            "gap_mm": 0.1951
+            "gap_mm": 0.2098
           },
           {
             "angle_deg": 0,
-            "gap_mm": 0.3162
+            "gap_mm": 0.2005
           },
           {
             "angle_deg": 8,
-            "gap_mm": 0.2325
+            "gap_mm": 0.2324
           },
           {
             "angle_deg": 15,
-            "gap_mm": 0.3247
+            "gap_mm": 0.2098
           },
           {
             "angle_deg": 20,
-            "gap_mm": 0.2107
+            "gap_mm": 0.2137
           }
         ],
         "single_side_force_n": 260.0,
@@ -330,27 +473,27 @@
         "limit": "high",
         "side": "L",
         "angle_deg": 21,
-        "contact_gap_mm": 0.0,
+        "contact_gap_mm": 0.0028,
         "interior_clearances": [
           {
             "angle_deg": -3,
-            "gap_mm": 0.1951
+            "gap_mm": 0.2098
           },
           {
             "angle_deg": 0,
-            "gap_mm": 0.3162
+            "gap_mm": 0.2005
           },
           {
             "angle_deg": 8,
-            "gap_mm": 0.2325
+            "gap_mm": 0.2324
           },
           {
             "angle_deg": 15,
-            "gap_mm": 0.3247
+            "gap_mm": 0.2098
           },
           {
             "angle_deg": 20,
-            "gap_mm": 0.2107
+            "gap_mm": 0.2137
           }
         ],
         "single_side_force_n": 260.0,
@@ -409,17 +552,17 @@
         "lever_model": "real bent lever, deflected by the pin",
         "limit": "low",
         "event_angle_deg": -3.5,
-        "event_gap_mm": 0.0209,
+        "event_gap_mm": 0.02,
         "operating_angle_deg": -3,
-        "operating_gap_to_click_mm": 0.4078,
+        "operating_gap_to_click_mm": 0.2493,
         "stop_angle_deg": -4,
-        "click_lever_overlap_at_stop_cm3": 0.001809,
-        "bottomed_lever_gap_at_stop_mm": 1.2227,
+        "click_lever_overlap_at_stop_cm3": 0.000692,
+        "bottomed_lever_gap_at_stop_mm": 1.3953,
         "bottomed_lever_overlap_at_stop_cm3": 0.0,
         "lever_follow_gap_mm": {
-          "-4": 0.0093,
-          "-3.5": 0.0158,
-          "-3": 0.0082
+          "-4": 0.0115,
+          "-3.5": 0.0149,
+          "-3": 0.0013
         },
         "pass": true
       },
@@ -428,11 +571,11 @@
         "lever_model": "undeflected_rest_shape",
         "limit": "high",
         "event_angle_deg": 20.5,
-        "event_gap_mm": 0.0019,
+        "event_gap_mm": 0.0453,
         "operating_angle_deg": 20,
-        "operating_gap_mm": 0.608,
+        "operating_gap_mm": 0.8996,
         "stop_angle_deg": 21,
-        "allowed_rest_lever_overlap_at_stop_cm3": 0.005122,
+        "allowed_rest_lever_overlap_at_stop_cm3": 0.008597,
         "pass": true
       }
     ],
@@ -460,7 +603,7 @@
       "body": "cassette_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        72.748642
+        129.288195
       ],
       "pass": true
     },
@@ -468,7 +611,7 @@
       "body": "cassette_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        82.378734
+        132.920371
       ],
       "pass": true
     },

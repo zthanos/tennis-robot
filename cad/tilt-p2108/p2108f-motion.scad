@@ -208,6 +208,9 @@ module p108f_nut_arm(){
 
 // Stage-2 plate and compact switch brackets are fused to each cassette.
 module p108f_fixed_pivot_pose(a=0){translate(P)rotate([0,-a,0])children();}
+// Y+ switch, stage 3d: slid 28 mm up along the same cheek edge, clear of the
+// front motor bracket.  Same cheek contact angle (+20.5).
+high_sw_c=[-69.24,69.13];high_sw_a=110.5;
 module p108f_arc_sweep(r=48,d=6.4,a0=148.5,a1=173.5,step=2.5,h=12){
   n=ceil((a1-a0)/step);
   for(i=[0:n-1])hull(){
@@ -232,7 +235,10 @@ module p108f_limit_plate_feature(side=1){
 // ---- LOW switch: the user's real one (green 10(3)A 250VAC, bent lever, no
 // roller).  Photo estimates +-1 mm, 2026-12-23.  Switch axes: origin at the body
 // centre, u along the body towards the lever tip, w towards the lever side.
-// In the local frame of p108f_switch_pose(-1): u=+x, w=-z.
+// In the local frame of p108f_low_switch_frame(): u=+x, w=-z.
+// Stage 3d: the switch sits between the stop slot and the pivot, tip up and
+// terminals down, flat on the inner face of the plate; its old place was inside
+// the front drive motor.  The M6 pin still trips it at the same angle.
 low_sw_body=[28,10.3,16];
 low_sw_u=20.5;                // contact point on the bent tip
 low_sw_w_free=15.1;
@@ -243,49 +249,54 @@ low_sw_hinge=[-10.5,8.6];
 low_sw_tip_r=1.5;
 low_sw_blade=[4,.5];          // width in Y, thickness
 low_sw_adjust=1.5;            // slot half travel along w
-low_sw_press=80;              // world X-Z direction in which the pin presses
+low_sw_press=0;               // world X-Z direction in which the pin presses
 low_sw_click_angle=-3.5;
-low_sw_floor=225.2;           // |Y| seat of the body on the cassette
+low_sw_floor=223.0;           // |Y| seat of the body on the cassette
 low_sw_yc=-(low_sw_floor-.05-low_sw_body[1]/2);
 // Offset of the switch in its slots (+ = away from the pin); QA overrides it.
 function p108f_sw_shift()=is_undef($p108f_sw_shift)?0:$p108f_sw_shift;
 function p108f_pin_xz(a)=48*[cos(152.5+a),sin(152.5+a)];
 function p108f_low_sw_c()=let(b=low_sw_press)p108f_pin_xz(low_sw_click_angle)
-  +(3+low_sw_w_click)*[cos(b),sin(b)]-low_sw_u*[sin(b),-cos(b)];
+  +(3+low_sw_w_click)*[cos(b),sin(b)]-low_sw_u*[-sin(b),cos(b)];
 // Pin centre in switch axes [u,w] at tilt angle a.
 function p108f_pin_uw(a)=let(b=low_sw_press,d=p108f_pin_xz(a)-p108f_low_sw_c()-p108f_sw_shift()*[cos(b),sin(b)])
-  [d[0]*sin(b)-d[1]*cos(b),-d[0]*cos(b)-d[1]*sin(b)];
+  [-d[0]*sin(b)+d[1]*cos(b),-d[0]*cos(b)-d[1]*sin(b)];
 // Lever rotation (0 = free) that puts the contact point at height w.
 low_sw_tip0=[low_sw_u,low_sw_w_free-low_sw_tip_r]-low_sw_hinge;
 function p108f_lever_rot(w)=asin((w-low_sw_tip_r-low_sw_hinge[1])/norm(low_sw_tip0))-atan2(low_sw_tip0[1],low_sw_tip0[0]);
-// Contact height imposed by the M6 pin; the lever never rises above free nor
-// sinks below its bottomed height (the gate then reports the overlap).
-function p108f_lever_w(a,w=low_sw_w_free,n=6)=n==0?w:
-  let(r=p108f_lever_rot(w)+atan2(low_sw_tip0[1],low_sw_tip0[0]),
-      q=p108f_pin_uw(a),du=q[0]-low_sw_hinge[0]-norm(low_sw_tip0)*cos(r),
-      R=3+low_sw_tip_r)
-  p108f_lever_w(a,abs(du)>=R?low_sw_w_free:
-    max(low_sw_w_pressed,min(low_sw_w_free,q[1]-sqrt(R*R-du*du)+low_sw_tip_r)),n-1);
+// Contact height imposed by the M6 pin on the whole elbow-tip blade, not only on
+// its tip; the lever never rises above free nor sinks below its bottomed height
+// (the gate then reports the overlap).
+function p108f_lever_pin_gap(w,q)=let(r=p108f_lever_rot(w),
+    e=low_sw_hinge+p108f_rot2(low_sw_elbow-low_sw_hinge,r),t=low_sw_hinge+p108f_rot2(low_sw_tip0,r))
+  min([for(k=[0:.025:1])norm(q-e-k*(t-e))-low_sw_blade[1]/2-k*(low_sw_tip_r-low_sw_blade[1]/2)])-3;
+function p108f_rot2(v,r)=[v[0]*cos(r)-v[1]*sin(r),v[0]*sin(r)+v[1]*cos(r)];
+function p108f_lever_bisect(q,lo,hi,n)=n==0?lo:let(m=(lo+hi)/2)
+  p108f_lever_pin_gap(m,q)>=0?p108f_lever_bisect(q,m,hi,n-1):p108f_lever_bisect(q,lo,m,n-1);
+function p108f_lever_w(a)=let(q=p108f_pin_uw(a))
+  p108f_lever_pin_gap(low_sw_w_free,q)>=0?low_sw_w_free:p108f_lever_bisect(q,low_sw_w_pressed,low_sw_w_free,14);
 
-module p108f_switch_pose(side=1){
-  c=side<0?p108f_low_sw_c():[-59.39,42.92];
-  a=side<0?low_sw_press-90:110.5;
-  translate([P[0]+c[0],0,P[2]+c[1]])rotate([0,-a,0])children();
+module p108f_switch_pose(side=1){ // Y+ high switch only
+  translate([P[0]+high_sw_c[0],0,P[2]+high_sw_c[1]])rotate([0,-high_sw_a,0])children();
+}
+module p108f_low_switch_frame(){
+  c=p108f_low_sw_c();b=low_sw_press;
+  multmatrix([[-sin(b),0,cos(b),P[0]+c[0]],[0,1,0,0],[cos(b),0,sin(b),P[2]+c[1]],[0,0,0,1]])children();
 }
 // Same frame, moved with the switch along its adjustment slots.
-module p108f_low_sw_pose(){p108f_switch_pose(-1)translate([0,0,p108f_sw_shift()])children();}
+module p108f_low_sw_pose(){p108f_low_switch_frame()translate([0,0,p108f_sw_shift()])children();}
 module p108f_uw_box(u,w,y){translate([u[0],-y[1],-w[1]])cube([u[1]-u[0],y[1]-y[0],w[1]-w[0]]);}
 module p108f_switch_pad_feature(side=1){
-  if(side<0)p108f_switch_pose(-1){
-    // Outer plate behind the switch, then a ramp back into both arms: it
-    // replaces the arm material removed for the terminals and connectors.
-    // The end next to the pin stops lower: +21 deg deck clearance.
-    p108f_uw_box([-40,0],[-17,15],[221,233]);
-    p108f_uw_box([-1,16],[-12,15],[221,233]);
-    hull(){
-      p108f_uw_box([-41,-37],[-17,15],[220,233]);
-      p108f_uw_box([-56,-52],[-17,11],[209,217]);
-    }
+  // Y-: the cassette plate itself carries the switch; only its lower corner
+  // is extended so that both slots keep >=2.5 mm around the nut pockets.
+  if(side<0)p108f_xz(-1,223,233)hull(){
+    for(q=[low_switch_a,low_switch_b],t=[-1,1])translate(p108f_low_sw_xz(q+[0,t*low_sw_adjust]))circle(r=6.5);
+    translate([P[0],P[2]])circle(r=17);
+  }
+  // No notch between the stop plate and that corner.
+  if(side<0)p108f_xz(-1,223,233)hull(){
+    translate([344,57])circle(r=9);
+    translate(p108f_low_sw_xz(low_switch_a-[0,low_sw_adjust]))circle(r=6.5);
   }
   else p108f_switch_pose(side)difference(){
     translate([0,228,0])cube([30,10,18],center=true);
@@ -299,15 +310,14 @@ module p108f_switch_pad_feature(side=1){
 // (u +11.1, w -5.1) and (u -11.1, w +5.1).
 low_switch_a=[-11.1,-5.1];
 low_switch_b=[11.1,5.1];
-low_sw_nut_y=228.3;
+low_sw_nut_y=225.95;
+function p108f_low_sw_xz(q)=let(b=low_sw_press,c=p108f_low_sw_c()+q[0]*[-sin(b),cos(b)]+q[1]*[cos(b),sin(b)])[P[0]+c[0],P[2]+c[1]];
 module p108f_low_switch_pockets(){
-  p108f_switch_pose(-1){
+  p108f_low_switch_frame(){
     // Body and rear terminal, terminals + female connectors, lever blade.
     p108f_uw_box([-14.6,14.6],[-16.5,10],[200,low_sw_floor]);
     p108f_uw_box([-36,-14],[-9,9],[200,low_sw_floor]);
     p108f_uw_box([-14,24],[8,17],[200,222.95]);
-    // 0.4 mm step at the pad end: the deck edge passes at |Y|233.8 at +21 deg.
-    p108f_uw_box([12.5,18],[-13,6],[232.6,240]);
     for(q=[low_switch_a,low_switch_b])hull()for(t=[-1,1])translate([q[0],0,q[1]+t*low_sw_adjust]){
       translate([0,-low_sw_nut_y,0])rotate([90,30,0])cylinder(d=5.75/cos(30),h=8,$fn=6);
     }
@@ -378,9 +388,120 @@ module p108f_limit_pin(side=1,a=angle){
   }
 }
 
-// Fixed pivot cassette: the Ø34 boss and 608ZZ sit inboard of each cheek.
+// X-Z profile extruded over |Y| = y0..y1 on the chosen side.
+module p108f_xz(side,y0,y1){translate([0,side>0?y1:-y0,0])rotate([90,0,0])linear_extrude(y1-y0)children();}
+// Stage 3d: silhouette of the front wheel-drive motor in X-Z (FIT0403 envelope
+// D40 at X300/Z85, bracket up to Z101, flange measured at X277) plus 3.5 mm.
+// It is cut through the whole |Y| depth, so the cassette also slides in from
+// inboard with the motor already fitted.
+drive_gap=3.5;
+module p108f_drive_relief_2d(){
+  offset(r=-8)offset(r=8)offset(r=drive_gap){
+    translate([300,85])circle(d=40,$fn=96);
+    translate([277,0])square([43,101]);
+  }
+}
+// M4x40 console bolts: nyloc and washer stand inboard of the console face.
+console_bolts=[[242,131],[242,164],[304,128],[280,166]];
+module p108f_console_bolt(p){
+  color([.70,.72,.75])translate([p[0],0,p[1]]){
+    translate([0,-196.4,0])rotate([90,0,0])cylinder(d=4,h=40);
+    translate([0,-236.4,0])rotate([90,0,0])cylinder(d=7.6,h=2.2);
+    translate([0,-235.6,0])rotate([90,0,0])cylinder(d=9,h=.8);
+    translate([0,-202.55,0])rotate([90,0,0])cylinder(d=9,h=.8);
+    translate([0,-197.55,0])rotate([90,0,0])cylinder(d=8.08,h=5,$fn=6);
+  }
+}
+module p108f_console_bolts(){for(p=console_bolts)p108f_console_bolt(p);}
+
+// Load path: bolt plate, then a beam over the drive motor, then down in front
+// of it to the pivot plate.  The beam lies inboard of the console and the knee.
+cas_in=186;                   // inboard face of the beam
+module p108f_cassette_solid(side){
+  module c(x,z,r)translate([x,z])circle(r=r);
+  // Bolt plate and trunk; seat on the arch at |Y|203.2.
+  p108f_xz(side,cas_in,207)hull(){c(258,80,15);c(258,114,15);}
+  // Beam over the motor.
+  p108f_xz(side,cas_in,207)hull(){c(258,114,15);c(300,128,14);c(318,128,14);}
+  // Slab between motor and console: ties the beam to the pivot plate.
+  p108f_xz(side,200,233)translate([262,104])square([66,15.5]);
+  // Corner block in front of the console, then the leg in front of the motor.
+  p108f_xz(side,cas_in,233)intersection(){
+    hull(){c(318,128,14);c(318,112,13);}
+    translate([314.7,60])square([60,100]);
+  }
+  p108f_xz(side,208,233)hull(){c(327.4,67,3.9);c(330,97,9);c(318,128,14);}
+  // Pivot plate, same outline as before.
+  hull(){p108e_yboss([320,side*228,105],28,10);p108e_yboss([P[0],side*227.5,P[2]],34,9);}
+}
+
+// Fixed pivot cassette: the D34 boss and 608ZZ sit inboard of each cheek.
 // The two sides are mirrored; only Y- retains the actuator-console relief.
 module p108f_fixed_cassette(side=1,stage2_features=true){
+  yc=side*227.5;
+  difference(){
+    union(){
+      difference(){
+        p108f_cassette_solid(side);
+        // Route around every existing printed P2-93 solid; no new arch hole.
+        p293g_arch_assembly();
+        // On Y- the actuator saddle shares the knee.  A real 0.4 mm service
+        // envelope removes the former 3.50 cm3 overlap without moving it.
+        if(side<0)minkowski(){
+          union(){p108f_console_inboard();p108f_console_outboard();}
+          sphere(r=.4,$fn=8);
+        }
+      }
+      // Both hard stops are duplicated left/right; the switch mount is low
+      // on Y- and high on Y+, one purchased switch per limit.
+      if(stage2_features){
+        p108f_fixed_pivot_pose(0)translate([0,side*228,0])p108f_limit_plate_feature(side);
+        p108f_switch_pad_feature(side);
+      }
+    }
+    p108f_xz(side,150,260)p108f_drive_relief_2d();
+    // Wrench room for the two M4 nylocs (nut seat |Y|197, as before), open
+    // towards -X, and pockets over the console nuts, open outboard.
+    for(z=[80,114])p108f_xz(side,150,197)hull()for(x=[230,255])translate([x,z])circle(r=10);
+    p108f_xz(side,150,197)translate([225,114])square([27,30]); // no feather edge above it
+    if(side<0)for(p=console_bolts)p108f_xz(side,195.4,260)translate(p)circle(r=7);
+    // Through the whole cassette (the old |Y|200.8..212.8 bore left the
+    // inboard 3.8 mm closed).
+    for(z=[80,114])p108e_yboss([258,side*215,z],4.6,40);
+    // Fit onto the printed arch: no plug in the two recesses of the knee, no
+    // 0.2 mm film behind its flange, 0.25 mm lateral clearance.
+    // The Y seating faces at |Y|203.2 and 211.6 are untouched.
+    for(z=[80,114])p108e_yboss([258,side*219.2,z],9.2,32);
+    for(t=[[.25,0,0],[-.25,0,0],[0,0,.25],[0,0,-.25],
+           [0,.2,0],[0,.6,0],[0,1.5,0],[0,3,0],[0,5,0],[0,7,0],[0,9,0]])
+      translate([t[0],side*t[1],t[2]])p293g_arch_assembly();
+    // Same for the consoles, installed first: the cassette slides in from
+    // inboard, so nothing may hang outboard of them.
+    if(side<0)for(d=[.2,.6,1.5,3,6,10,20,35])translate([0,-d,0]){p108f_console_inboard();p108f_console_outboard();}
+    // 608ZZ press seat Ø22.2 x7.2 and M8 running/assembly axis.
+    p108e_yboss([P[0],yc,P[2]],22.2,7.2);
+    p108e_yboss([P[0],yc,P[2]],8.4,14);
+    // The low head (ISO 7380 M8, up to Ø14.0) and Ø13 spacer stop on the 608
+    // inner ring; neither may bear on the printed cassette.
+    p108e_yboss([P[0],side*222.25,P[2]],15.0,3.5);
+    p108e_yboss([P[0],side*232.75,P[2]],14.5,3.5);
+    // Repeat the curved slot in the final cassette difference so the legacy
+    // cassette union cannot refill it.  H80 clears the complete Y thickness.
+    p108f_fixed_pivot_pose(0)translate([0,side*228,0])
+      p108f_arc_sweep(48,6.4,148.74,173.26,2.5,80);
+    // Low-switch pockets and slots, also cut last so that neither the arm nor
+    // the plate can refill them.
+    if(stage2_features&&side<0)p108f_low_switch_pockets();
+    // Y+ switch: driver access from inboard through the corner block.
+    if(stage2_features&&side>0)p108f_switch_pose(1)for(q=[[-11.1,-5.1],[11.1,5.1]])
+      hull()for(t=[-1.5,1.5])translate([q[0]+t*.5,222.5,q[1]-t*.8660254])rotate([90,0,0])cylinder(d=6.4,h=70);
+  }
+}
+
+// Cassette shape up to stage 3c, kept ONLY as the cutter for the deck reliefs:
+// upper_deck_L is already printed, so its notch must not follow later cassette
+// changes.  The real cassette is p108f_fixed_cassette() and is gated against it.
+module p108f_cassette_stage3c_envelope(side=1){
   yc=side*227.5;
   difference(){
     union(){
@@ -400,12 +521,6 @@ module p108f_fixed_cassette(side=1,stage2_features=true){
           union(){p108f_console_inboard();p108f_console_outboard();}
           sphere(r=.4,$fn=8);
         }
-      }
-      // Both hard stops are duplicated left/right; the switch mount is low
-      // on Y- and high on Y+, one purchased switch per limit.
-      if(stage2_features){
-        p108f_fixed_pivot_pose(0)translate([0,side*228,0])p108f_limit_plate_feature(side);
-        p108f_switch_pad_feature(side);
       }
     }
     // Through the whole cassette (the old |Y|200.8..212.8 bore left the
@@ -434,9 +549,21 @@ module p108f_fixed_cassette(side=1,stage2_features=true){
     // cassette union cannot refill it.  H80 clears the complete Y thickness.
     p108f_fixed_pivot_pose(0)translate([0,side*228,0])
       p108f_arc_sweep(48,6.4,148.74,173.26,2.5,80);
-    // Low-switch pockets and slots, also cut last so that neither the arm nor
-    // the plate can refill them.
-    if(stage2_features&&side<0)p108f_low_switch_pockets();
+  }
+}
+
+// Stage 3d fit gauge: the cassette silhouette as a flat 4 mm sheet on the same
+// seat as the real part, the inboard face of the arch foot at |Y|203.2.  That
+// plane (|Y|199.2..203.2) cuts through the real motor body (|Y|169..240).
+module p108f_cassette_L_fit_gauge(){
+  difference(){
+    union(){
+      p108f_xz(-1,199.2,203.2)projection(cut=false)rotate([-90,0,0])p108f_fixed_cassette(-1);
+      p108f_xz(-1,199.2,203.2)translate([P[0],P[2]])circle(r=12);
+    }
+    p108e_yboss([P[0],-200,P[2]],8.4,40); // M8 bolt marks the pivot axis
+    for(t=[[0,0,0],[.25,0,0],[-.25,0,0],[0,0,.25],[0,0,-.25]])translate(t)p293g_arch_assembly();
+    for(p=console_bolts)p108f_xz(-1,150,260)translate(p)circle(r=7);
   }
 }
 
@@ -645,6 +772,7 @@ else if(part=="nut_trunnion")translate([20,25,12])p108f_nut_trunnion();
 else if(part=="nut_arm")translate([25,205,-58])p108f_nut_arm();
 else if(part=="fixed_cassette_L")rotate([90,0,0])p108f_fixed_cassette(-1);
 else if(part=="fixed_cassette_R")rotate([-90,0,0])p108f_fixed_cassette(1);
+else if(part=="cassette_L_fit_gauge")p108f_cassette_L_fit_gauge();
 else if(part=="as5600_mount")p108f_as5600_mount();
 else if(part=="magnet_cap")p108f_magnet_cap();
 else if(part=="foot_sleeves")p108f_foot_sleeves_print();

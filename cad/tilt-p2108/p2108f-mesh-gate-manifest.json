@@ -22,6 +22,7 @@
     {"name": "fit0186", "kind": "purchased", "moving": true},
     {"name": "cassette_bolt_80", "kind": "purchased", "moving": false},
     {"name": "cassette_bolt_114", "kind": "purchased", "moving": false},
+    {"name": "console_bolts", "kind": "purchased", "moving": false},
     {"name": "motor_screws", "kind": "purchased", "moving": true},
     {"name": "kfl_screw_plus", "kind": "purchased", "moving": true},
     {"name": "kfl_screw_minus", "kind": "purchased", "moving": true},
@@ -57,8 +58,13 @@
     {"name": "microswitch_lever_high", "kind": "purchased", "moving": false},
     {"name": "a1_L", "kind": "context", "moving": true, "rigid_frame": true, "clearance_only": "40x20x40 box for the M8 head only; wheel_L is the pair-gated A1"},
     {"name": "a1_R", "kind": "context", "moving": true, "rigid_frame": true, "clearance_only": "40x20x40 box for the M8 head only; wheel_R is the pair-gated A1"},
-    {"name": "drive_wheel_L", "kind": "context", "moving": false},
-    {"name": "drive_wheel_R", "kind": "context", "moving": false},
+    {"name": "drive_wheel_L", "kind": "robot", "moving": false},
+    {"name": "drive_wheel_R", "kind": "robot", "moving": false},
+    {"name": "drive_motor_env_L", "kind": "robot", "moving": false},
+    {"name": "drive_motor_env_R", "kind": "robot", "moving": false},
+    {"name": "drive_motor_d35_L", "kind": "robot", "moving": false},
+    {"name": "drive_motor_d35_R", "kind": "robot", "moving": false},
+    {"name": "chassis", "kind": "robot", "moving": false},
     {"name": "upper_deck_L", "kind": "printed", "moving": true, "rigid_frame": true},
     {"name": "upper_deck_R", "kind": "printed", "moving": true, "rigid_frame": true},
     {"name": "lower_pocket_L", "kind": "printed", "moving": true, "rigid_frame": true},
@@ -76,6 +82,26 @@
     {"pair": ["trunnion_pin_plain", "trunnion_nut_plain"], "reason": "M4 thread, purchased/purchased"},
     {"pair": ["trunnion_pin_sensor", "cap_nut"], "reason": "M4 thread, purchased/purchased"},
     {"pair": ["trunnion_pin_plain", "pin_nyloc"], "reason": "M4 thread, purchased/purchased"}
+  ],
+  "drive_clearances": [
+    {"name": "cassette_to_drive_motor", "min_mm": 3.0, "bodies": ["cassette_L", "cassette_R"], "against": ["drive_motor_env_L", "drive_motor_env_R", "drive_motor_d35_L", "drive_motor_d35_R"]},
+    {"name": "low_switch_to_drive_motor", "min_mm": 3.0, "bodies": ["microswitch_body_low", "microswitch_lever_low", "low_switch_terminals", "low_switch_screw", "low_switch_screw_b"], "against": ["drive_motor_env_L", "drive_motor_d35_L"]}
+  ],
+  "insertion_checks": [
+    {"name": "cassette_L_from_inboard", "side": -1, "travel_mm": 60, "step_mm": 0.5,
+     "bodies": ["cassette_L", "microswitch_body_low", "microswitch_lever_low", "low_switch_terminals", "low_switch_screw", "low_switch_screw_b"],
+     "against": {"drive_motor_env_L": 3.0, "drive_motor_d35_L": 3.0, "chassis": 0.0, "arch": 0.0, "console_inboard": 0.0, "console_outboard": 0.0, "console_bolts": 0.0}},
+    {"name": "cassette_R_from_inboard", "side": 1, "travel_mm": 60, "step_mm": 0.5,
+     "bodies": ["cassette_R"],
+     "against": {"drive_motor_env_R": 3.0, "drive_motor_d35_R": 3.0, "chassis": 0.0, "arch": 0.0}}
+  ],
+  "tool_access": [
+    {"name": "m4_bolt_80_socket_7mm", "own": "cassette_bolt_80", "xz": [258, 80], "y": [-196, -130], "d_mm": 11, "not_fitted": []},
+    {"name": "m4_bolt_114_socket_7mm", "own": "cassette_bolt_114", "xz": [258, 114], "y": [-196, -130], "d_mm": 11, "not_fitted": []},
+    {"name": "m4_bolt_80_insert_and_hex_key", "xz": [258, 80], "y": [-295, -240.01], "d_mm": 8, "not_fitted": ["drive_wheel_L"]},
+    {"name": "m4_bolt_114_insert_and_hex_key", "xz": [258, 114], "y": [-295, -240.01], "d_mm": 8, "not_fitted": ["drive_wheel_L"]},
+    {"name": "low_switch_screw_hex_key", "body_axis": "low_switch_screw", "y": [-210.9, -150], "d_mm": 5, "not_fitted": ["wheel_L"]},
+    {"name": "low_switch_screw_b_hex_key", "body_axis": "low_switch_screw_b", "y": [-210.9, -150], "d_mm": 5, "not_fitted": ["wheel_L"]}
   ],
   "minimum_clearances": [
     {"name": "m8_head_to_a1", "min_mm": 2.0, "pairs": [["shaft_L", "a1_L"], ["shaft_R", "a1_R"]]},

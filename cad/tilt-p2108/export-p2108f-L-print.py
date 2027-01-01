@@ -31,6 +31,9 @@ POSE = {
     "lower_pocket_L": (X, Y, Z),
     "guide_L": (X, -Y, -Z),
 }
+# Not a gate body: export it first into GATE_OUT_DIR/bodies/<name>__0.stl with
+# -D 'body="cassette_L_fit_gauge"' p2108f-mesh-gates.scad, then name it here.
+COUPON = {"cassette_L_fit_gauge": (X, -Z, Y)}
 
 
 def clean(mesh):
@@ -48,13 +51,13 @@ def main():
     bad = 0
     for name in sys.argv[2:] or POSE:
         gate = clean(trimesh.load_mesh(src / f"{name}__0.stl"))
-        rot = np.array(POSE[name])
+        rot = np.array({**POSE, **COUPON}[name])
         assert np.linalg.det(rot) > 0.999, name
         solid = gate.transform(np.column_stack([rot, np.zeros(3)]))
         b = solid.bounding_box()
         solid = solid.translate((-b[0], -b[1], -b[2]))
         g = solid.to_mesh()
-        path = out / f"{name}.stl"
+        path = (out.parent / "print-coupons" if name in COUPON else out) / f"{name}.stl"
         trimesh.Trimesh(g.vert_properties[:, :3], g.tri_verts, process=False).export(path)
         m = trimesh.load_mesh(path)
         n, c, a = m.face_normals, m.triangles_center, m.area_faces

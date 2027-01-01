@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import functools
 import hashlib
 import itertools
 import json
@@ -12,6 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import manifold3d
 import numpy as np
 import trimesh
 
@@ -24,6 +26,7 @@ LOW_LEVER_PROBES = ("low_lever_click", "low_lever_pressed")
 SOURCE_FILES = ("p2108f-motion.scad", "p2108f-frame.scad")
 
 
+@functools.lru_cache(maxsize=None)
 def load_mesh(path: Path) -> trimesh.Trimesh:
     value = trimesh.load_mesh(path, process=True)
     mesh = value.to_mesh() if isinstance(value, trimesh.Scene) else value
@@ -42,12 +45,9 @@ def intersection_cm3(a: trimesh.Trimesh, b: trimesh.Trimesh) -> float:
         # OpenSCAD has already certified each exported STL as manifold.  Some
         # exact coplanar mating faces make trimesh's signed-volume precheck
         # pessimistic, so let manifold3d resolve them directly.
-        result = trimesh.boolean.intersection([a, b], engine="manifold", check_volume=False)
+        return abs(float((solid_of(a) ^ solid_of(b)).volume())) / 1000.0
     except Exception as exc:
         raise RuntimeError(f"mesh Boolean failed: {exc}") from exc
-    if result is None:
-        return 0.0
-    return exported_volume_cm3(result)
 
 
 def mesh_clearance_mm(a: trimesh.Trimesh, b: trimesh.Trimesh) -> float:
@@ -55,6 +55,73 @@ def mesh_clearance_mm(a: trimesh.Trimesh, b: trimesh.Trimesh) -> float:
     _, da, _ = trimesh.proximity.closest_point_naive(b, a.vertices)
     _, db, _ = trimesh.proximity.closest_point_naive(a, b.vertices)
     return float(min(np.min(da), np.min(db)))
+
+
+_SOLIDS: dict[int, manifold3d.Manifold] = {}
+
+
+def solid_of(value: trimesh.Trimesh) -> manifold3d.Manifold:
+    if id(value) not in _SOLIDS:  # meshes are kept alive by the load_mesh cache
+        mesh = manifold3d.Mesh(np.asarray(value.vertices, np.float32), np.asarray(value.faces, np.uint32))
+        mesh.merge()
+        solid = manifold3d.Manifold(mesh)
+        if solid.status() != manifold3d.Error.NoError:
+            raise RuntimeError(f"invalid solid: {solid.status()}")
+        _SOLIDS[id(value)] = solid
+    return _SOLIDS[id(value)]
+
+
+def exact_gap_mm(a: trimesh.Trimesh, b: trimesh.Trimesh, search_mm: float = 60.0) -> float:
+    """Exact triangle/triangle distance; 0 on overlap, search_mm when farther."""
+    return float(solid_of(a).min_gap(solid_of(b), search_mm))
+
+
+def insertion_row(check: dict, mesh_of) -> dict:
+    """Slide the bodies from inboard to their seat past the fitted neighbours."""
+    worst, overlap = {}, {}
+    steps = np.arange(0.0, check["travel_mm"] + 1e-9, check["step_mm"])
+    for other, minimum in check["against"].items():
+        fixed = solid_of(mesh_of(other))
+        box = fixed.bounding_box()
+        for name in check["bodies"]:
+            part = solid_of(mesh_of(name))
+            for step in steps:
+                posed = part.translate((0.0, -check["side"] * float(step), 0.0))
+                b = posed.bounding_box()
+                if any(b[i] - box[i + 3] > 10 or box[i] - b[i + 3] > 10 for i in range(3)):
+                    continue
+                if minimum:
+                    gap = float(posed.min_gap(fixed, 10.0))
+                    worst[other] = min(worst.get(other, 10.0), gap)
+                overlap[other] = max(overlap.get(other, 0.0), (posed ^ fixed).volume() / 1000.0)
+    return {
+        "name": check["name"], "travel_mm": check["travel_mm"], "step_mm": check["step_mm"],
+        "minimum_gap_mm": {k: round(v, 4) for k, v in worst.items()},
+        "maximum_overlap_cm3": {k: round(v, 6) for k, v in overlap.items()},
+        "pass": all(v <= COLLISION_EPS_CM3 for v in overlap.values())
+        and all(worst.get(k, 10.0) + 1e-4 >= v for k, v in check["against"].items() if v),
+    }
+
+
+def tool_row(check: dict, body_rows: list[dict], mesh_of) -> dict:
+    """Straight tool cylinder along Y at 0 degrees against every other body."""
+    if "xz" in check:
+        x, z = check["xz"]
+    else:
+        box = mesh_of(check["body_axis"]).bounds
+        x, z = float(box[:, 0].mean()), float(box[:, 2].mean())
+    y0, y1 = check["y"]
+    tool = manifold3d.Manifold.cylinder(y1 - y0, check["d_mm"] / 2, -1, 48).rotate((-90, 0, 0)).translate((x, y0, z))
+    hits = {}
+    for row in body_rows:
+        if row.get("clearance_only") or row["name"] == check.get("own"):
+            continue
+        volume = (tool ^ solid_of(mesh_of(row["name"]))).volume() / 1000.0
+        if volume > COLLISION_EPS_CM3:
+            hits[row["name"]] = round(volume, 4)
+    blocking = [name for name in hits if name not in check["not_fitted"]]
+    return {"name": check["name"], "d_mm": check["d_mm"], "y_mm": check["y"], "hits_cm3": hits,
+            "must_be_removed": [n for n in check["not_fitted"] if n in hits], "pass": not blocking}
 
 
 def git_blob_hash(root: Path, ref: str, relative: str) -> str:
@@ -180,6 +247,11 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
             # moving frame, but every moving/fixed context pair is still gated.
             if moving[a] == moving[b] and "context" in (kinds[a], kinds[b]):
                 continue
+            # The drive train and chassis are built and frozen: they are gated
+            # against every tilt body, moving or fixed, but not against each
+            # other (envelope and D35 body model the same motor twice).
+            if kinds[a] == "robot" and kinds[b] == "robot":
+                continue
             if not (moving[a] or moving[b]) and angle != manifest["angles_deg"][0]:
                 continue
             ma = mesh_cache[(a, angle if moving[a] else 0)]
@@ -235,7 +307,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         rows = []
         for angle in manifest["angles_deg"]:
             for left, right in check["pairs"]:
-                clearance = mesh_clearance_mm(
+                clearance = exact_gap_mm(
                     mesh_for(out, moving, left, angle), mesh_for(out, moving, right, angle)
                 )
                 rows.append({"angle_deg": angle, "a": left, "b": right, "clearance_mm": round(clearance, 4)})
@@ -246,6 +318,23 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
             "worst": worst,
             "pass": worst["clearance_mm"] + 1e-4 >= check["min_mm"],
         })
+
+    for check in manifest.get("drive_clearances", []):
+        rows = []
+        for name in check["bodies"]:
+            for other in check["against"]:
+                for angle in manifest["angles_deg"] if moving[name] else [0]:
+                    gap = exact_gap_mm(mesh_for(out, moving, name, angle), mesh_for(out, moving, other, angle))
+                    rows.append({"angle_deg": angle, "a": name, "b": other, "clearance_mm": round(gap, 4)})
+        worst = min(rows, key=lambda row: row["clearance_mm"])
+        clearance_gates.append({
+            "name": check["name"], "minimum_mm": check["min_mm"], "worst": worst,
+            "pass": worst["clearance_mm"] + 1e-4 >= check["min_mm"],
+        })
+
+    at_zero = lambda name: mesh_for(out, moving, name, 0)
+    insertions = [insertion_row(check, at_zero) for check in manifest.get("insertion_checks", [])]
+    tools = [tool_row(check, body_rows, at_zero) for check in manifest.get("tool_access", [])]
 
     # Stage-2 pin strength is derived from annular exported probes. Probe
     # intersection volume divided by its annular area gives real mesh bearing
@@ -407,6 +496,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         and not collisions
         and worst_basket["clearance_mm"] >= 15.0
         and all(row["pass"] for row in clearance_gates)
+        and all(row["pass"] for row in insertions + tools)
         and stage2_pass
     ) else "FAIL"
     frame_names = ("upper_deck_L", "upper_deck_R", "lower_pocket_L", "lower_pocket_R", "guide_L", "guide_R", "cheek_L", "cheek_R", "upper_bridge")
@@ -454,6 +544,8 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         "nominal_exclusions": manifest["nominal_exclusions"],
         "collision_exclusions": manifest["collision_exclusions"],
         "clearance_gates": clearance_gates,
+        "insertion_paths": insertions,
+        "tool_access": tools,
         "stage2": {
             "pin_bearing_strength": bearing_rows,
             "pin_locking": lock_rows,
@@ -520,6 +612,9 @@ def main() -> int:
     for row in result["clearance_gates"]:
         if not row["pass"]:
             print(f"FAIL clearance {row['name']}: {row['worst']['clearance_mm']} < {row['minimum_mm']} mm")
+    for row in result["insertion_paths"] + result["tool_access"]:
+        if not row["pass"]:
+            print(f"FAIL path {row}")
     for row in result["printed_components"]:
         if not row["pass"]:
             print(f"FAIL components {row['body']}: {row['connected_components']}")
