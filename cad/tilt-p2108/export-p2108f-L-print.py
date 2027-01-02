@@ -19,6 +19,7 @@ N = np.array([-U[2], 0.0, U[0]])
 # rows = installed directions that become print X, Y, Z (right-handed)
 POSE = {
     "cassette_L": (X, -Z, Y),
+    "bearing_retainer_L": (X, Z, -Y),
     "cheek_L": (X, Z, -Y),
     "console_inboard": (X, -Z, Y),
     "console_outboard": (X, -Z, Y),
@@ -33,7 +34,7 @@ POSE = {
 }
 # Not a gate body: export it first into GATE_OUT_DIR/bodies/<name>__0.stl with
 # -D 'body="cassette_L_fit_gauge"' p2108f-mesh-gates.scad, then name it here.
-COUPON = {"cassette_L_fit_gauge": (X, -Z, Y)}
+COUPON = {"cassette_L_fit_gauge": (X, -Z, Y), "bearing_seat_coupon": (X, Y, Z)}
 
 
 def clean(mesh):

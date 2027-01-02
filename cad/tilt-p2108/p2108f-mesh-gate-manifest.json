@@ -17,6 +17,10 @@
     {"name": "as5600_board", "kind": "purchased", "moving": true, "rigid_frame": true},
     {"name": "bearing_L", "kind": "purchased", "moving": false},
     {"name": "bearing_R", "kind": "purchased", "moving": false},
+    {"name": "bearing_retainer_L", "kind": "printed", "moving": false},
+    {"name": "bearing_retainer_R", "kind": "printed", "moving": false},
+    {"name": "retainer_screws_L", "kind": "purchased", "moving": false},
+    {"name": "retainer_screws_R", "kind": "purchased", "moving": false},
     {"name": "cradle", "kind": "printed", "moving": true},
     {"name": "kfl08", "kind": "purchased", "moving": true},
     {"name": "fit0186", "kind": "purchased", "moving": true},
@@ -89,11 +93,17 @@
   ],
   "insertion_checks": [
     {"name": "cassette_L_from_inboard", "side": -1, "travel_mm": 60, "step_mm": 0.5,
-     "bodies": ["cassette_L", "microswitch_body_low", "microswitch_lever_low", "low_switch_terminals", "low_switch_screw", "low_switch_screw_b"],
+     "bodies": ["cassette_L", "microswitch_body_low", "microswitch_lever_low", "low_switch_terminals", "low_switch_screw", "low_switch_screw_b", "bearing_L", "bearing_retainer_L", "retainer_screws_L"],
      "against": {"drive_motor_env_L": 3.0, "drive_motor_d35_L": 3.0, "chassis": 0.0, "arch": 0.0, "console_inboard": 0.0, "console_outboard": 0.0, "console_bolts": 0.0}},
     {"name": "cassette_R_from_inboard", "side": 1, "travel_mm": 60, "step_mm": 0.5,
-     "bodies": ["cassette_R"],
-     "against": {"drive_motor_env_R": 3.0, "drive_motor_d35_R": 3.0, "chassis": 0.0, "arch": 0.0}}
+     "bodies": ["cassette_R", "bearing_R", "bearing_retainer_R", "retainer_screws_R"],
+     "against": {"drive_motor_env_R": 3.0, "drive_motor_d35_R": 3.0, "chassis": 0.0, "arch": 0.0}},
+    {"name": "bearing_L_into_seat", "side": -1, "travel_mm": 40, "step_mm": 0.25,
+     "bodies": ["bearing_L"], "note": "bearing goes in before the switch: its rear-terminal reserve covers 0.9 mm of the seat", "against": {"cassette_L": 0.0}},
+    {"name": "bearing_R_into_seat", "side": 1, "travel_mm": 40, "step_mm": 0.25, "bodies": ["bearing_R"], "against": {"cassette_R": 0.0}},
+    {"name": "retainer_L_onto_plate", "side": -1, "travel_mm": 40, "step_mm": 0.25,
+     "bodies": ["bearing_retainer_L"], "against": {"cassette_L": 0.0, "bearing_L": 0.0, "microswitch_body_low": 0.0, "low_switch_terminals": 0.0, "low_switch_screw": 0.0, "low_switch_screw_b": 0.0}},
+    {"name": "retainer_R_onto_plate", "side": 1, "travel_mm": 40, "step_mm": 0.25, "bodies": ["bearing_retainer_R"], "against": {"cassette_R": 0.0, "bearing_R": 0.0}}
   ],
   "tool_access": [
     {"name": "m4_bolt_80_socket_7mm", "own": "cassette_bolt_80", "xz": [258, 80], "y": [-196, -130], "d_mm": 11, "not_fitted": []},
@@ -101,9 +111,20 @@
     {"name": "m4_bolt_80_insert_and_hex_key", "xz": [258, 80], "y": [-295, -240.01], "d_mm": 8, "not_fitted": ["drive_wheel_L"]},
     {"name": "m4_bolt_114_insert_and_hex_key", "xz": [258, 114], "y": [-295, -240.01], "d_mm": 8, "not_fitted": ["drive_wheel_L"]},
     {"name": "low_switch_screw_hex_key", "body_axis": "low_switch_screw", "y": [-210.9, -150], "d_mm": 5, "not_fitted": ["wheel_L"]},
-    {"name": "low_switch_screw_b_hex_key", "body_axis": "low_switch_screw_b", "y": [-210.9, -150], "d_mm": 5, "not_fitted": ["wheel_L"]}
+    {"name": "low_switch_screw_b_hex_key", "body_axis": "low_switch_screw_b", "y": [-210.9, -150], "d_mm": 5, "not_fitted": ["wheel_L"]},
+    {"name": "retainer_screw_up_hex_key", "own": "retainer_screws_L", "xz": [384.343, 66.905], "y": [-218.3, -150], "d_mm": 5, "not_fitted": ["wheel_L"]},
+    {"name": "retainer_screw_down_hex_key", "own": "retainer_screws_L", "xz": [384.343, 36.770], "y": [-218.3, -150], "d_mm": 5, "not_fitted": ["wheel_L"]},
+    {"name": "m8_hex_key", "own": "shaft_L", "xz": [387, 51.837], "y": [-219.5, -150], "d_mm": 8, "not_fitted": ["wheel_L"]}
+  ],
+  "press_checks": [
+    {"body": "bearing_retainer_L", "against": "bearing_L", "push": [0, -0.15, 0], "contact_d_mm": [19.2, 22.0]},
+    {"body": "bearing_retainer_R", "against": "bearing_R", "push": [0, 0.15, 0], "contact_d_mm": [19.2, 22.0]}
   ],
   "minimum_clearances": [
+    {"name": "retainer_to_real_a1", "min_mm": 1.5, "pairs": [["bearing_retainer_L", "wheel_L"], ["retainer_screws_L", "wheel_L"], ["bearing_retainer_R", "wheel_R"], ["retainer_screws_R", "wheel_R"]]},
+    {"name": "retainer_to_m8_head", "min_mm": 1.0, "pairs": [["bearing_retainer_L", "shaft_L"], ["retainer_screws_L", "shaft_L"], ["bearing_retainer_R", "shaft_R"], ["retainer_screws_R", "shaft_R"]]},
+    {"name": "retainer_to_low_switch_and_stop_pin", "min_mm": 1.0, "pairs": [["bearing_retainer_L", "microswitch_body_low"], ["bearing_retainer_L", "low_switch_terminals"], ["retainer_screws_L", "microswitch_body_low"], ["retainer_screws_L", "low_switch_terminals"], ["retainer_screws_L", "low_switch_screw"], ["retainer_screws_L", "low_switch_screw_b"], ["bearing_retainer_L", "limit_pin_L"], ["retainer_screws_L", "limit_pin_L"], ["bearing_retainer_R", "limit_pin_R"], ["retainer_screws_R", "limit_pin_R"]]},
+    {"name": "retainer_screws_to_cheek", "min_mm": 1.0, "pairs": [["retainer_screws_L", "cheek_L"], ["retainer_screws_R", "cheek_R"]]},
     {"name": "m8_head_to_a1", "min_mm": 2.0, "pairs": [["shaft_L", "a1_L"], ["shaft_R", "a1_R"]]},
     {"name": "fixed_to_drive_wheel", "min_mm": 5.0, "pairs": [["shaft_L", "drive_wheel_L"], ["shaft_R", "drive_wheel_R"], ["pivot_spacer_L", "drive_wheel_L"], ["pivot_spacer_R", "drive_wheel_R"], ["pivot_nut_L", "drive_wheel_L"], ["pivot_nut_R", "drive_wheel_R"], ["cassette_L", "drive_wheel_L"], ["cassette_R", "drive_wheel_R"], ["bearing_L", "drive_wheel_L"], ["bearing_R", "drive_wheel_R"], ["as5600_mount", "drive_wheel_L"], ["as5600_board", "drive_wheel_L"]]},
     {"name": "limit_head_to_drive_wheel", "min_mm": 5.0, "pairs": [["limit_pin_L", "drive_wheel_L"], ["limit_pin_R", "drive_wheel_R"]]},

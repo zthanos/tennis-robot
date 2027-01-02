@@ -58,6 +58,11 @@ module mg_body(name,a=angle){
   else if(name=="as5600_board")mg_moving(a)translate([0,-222.1,110])rotate([-90,0,0])p108e_as5600_board();
   else if(name=="bearing_L")translate([P[0],-227.5,P[2]])rotate([90,0,0])p108f_608();
   else if(name=="bearing_R")translate([P[0],227.5,P[2]])rotate([90,0,0])p108f_608();
+  else if(name=="bearing_retainer_L")p108f_bearing_retainer(-1);
+  else if(name=="bearing_retainer_R")p108f_bearing_retainer(1);
+  else if(name=="retainer_screws_L")p108f_bearing_retainer_screws(-1);
+  else if(name=="retainer_screws_R")p108f_bearing_retainer_screws(1);
+  else if(name=="bearing_seat_coupon")p108f_bearing_seat_coupon(); // print coupon: not in the manifest
   else if(name=="cradle")p108f_screw_pose(a)p108f_cradle();
   else if(name=="kfl08")p108f_screw_pose(a)p108f_kfl08();
   else if(name=="kfl_screw_plus")p108f_screw_pose(a)p108f_kfl_screw(1);

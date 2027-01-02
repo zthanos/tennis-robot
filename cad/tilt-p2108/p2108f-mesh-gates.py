@@ -124,6 +124,18 @@ def tool_row(check: dict, body_rows: list[dict], mesh_of) -> dict:
             "must_be_removed": [n for n in check["not_fitted"] if n in hits], "pass": not blocking}
 
 
+def press_row(check: dict, mesh_of) -> dict:
+    """Push a part past its float onto a bearing; only the outer ring may be touched."""
+    bearing = mesh_of(check["against"])
+    hit = solid_of(mesh_of(check["body"])).translate(tuple(check["push"])) ^ solid_of(bearing)
+    centre = bearing.bounds.mean(axis=0)
+    points = hit.to_mesh().vert_properties[:, :3] - centre
+    radii = np.hypot(points[:, 0], points[:, 2]) if len(points) else np.array([0.0])
+    low, high = (float(v) * 2 for v in (radii.min(), radii.max()))
+    return {"name": f"{check['body']}_on_{check['against']}", "contact_d_mm": [round(low, 3), round(high, 3)],
+            "pass": low >= check["contact_d_mm"][0] and high <= check["contact_d_mm"][1]}
+
+
 def git_blob_hash(root: Path, ref: str, relative: str) -> str:
     if ref == "WORKTREE":
         return worktree_hash(root / "cad/tilt-p2108" / relative)
@@ -336,6 +348,8 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
     insertions = [insertion_row(check, at_zero) for check in manifest.get("insertion_checks", [])]
     tools = [tool_row(check, body_rows, at_zero) for check in manifest.get("tool_access", [])]
 
+    presses = [press_row(check, at_zero) for check in manifest.get("press_checks", [])]
+
     # Stage-2 pin strength is derived from annular exported probes. Probe
     # intersection volume divided by its annular area gives real mesh bearing
     # thickness at each trunnion/arm ear.
@@ -496,7 +510,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         and not collisions
         and worst_basket["clearance_mm"] >= 15.0
         and all(row["pass"] for row in clearance_gates)
-        and all(row["pass"] for row in insertions + tools)
+        and all(row["pass"] for row in insertions + tools + presses)
         and stage2_pass
     ) else "FAIL"
     frame_names = ("upper_deck_L", "upper_deck_R", "lower_pocket_L", "lower_pocket_R", "guide_L", "guide_R", "cheek_L", "cheek_R", "upper_bridge")
@@ -546,6 +560,7 @@ def evaluate(root: Path, out: Path, manifest: dict, source_ref: str) -> dict:
         "clearance_gates": clearance_gates,
         "insertion_paths": insertions,
         "tool_access": tools,
+        "press_contacts": presses,
         "stage2": {
             "pin_bearing_strength": bearing_rows,
             "pin_locking": lock_rows,
@@ -612,7 +627,7 @@ def main() -> int:
     for row in result["clearance_gates"]:
         if not row["pass"]:
             print(f"FAIL clearance {row['name']}: {row['worst']['clearance_mm']} < {row['minimum_mm']} mm")
-    for row in result["insertion_paths"] + result["tool_access"]:
+    for row in result["insertion_paths"] + result["tool_access"] + result["press_contacts"]:
         if not row["pass"]:
             print(f"FAIL path {row}")
     for row in result["printed_components"]:

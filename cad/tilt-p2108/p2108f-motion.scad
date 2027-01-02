@@ -435,6 +435,82 @@ module p108f_cassette_solid(side){
   hull(){p108e_yboss([320,side*228,105],28,10);p108e_yboss([P[0],side*227.5,P[2]],34,9);}
 }
 
+// ---- 608ZZ seat, open from inboard (2027-01-02).  The bearing is pushed in
+// after printing, against the printed outboard lip, and is held by a screwed
+// C-shaped plate.  Bearing at |Y|224..231 as before; 0.1 mm float on each side.
+bearing_seat_d=22.2;          // real bearing not measured yet: prove it on the coupon
+bearing_lead_in=.6;
+bearing_lip_y=231.1;          // outboard lip, Ø14.5 opening
+ret_face=223;                 // inboard face of the pivot plate
+ret_t=3;                      // ring thickness, heads stay clear of the A1 wheel
+ret_r=15.3;ret_a=[100,260];   // M3 stations; +X is closed by the A1 wheel
+ret_press_d=[19.4,21.6];      // contact on the outer ring only
+ret_clear_x=7.6;
+function p108f_ret_xz(i)=ret_r*[cos(ret_a[i]),sin(ret_a[i])];
+module p108f_bearing_seat_cut(side){
+  translate([P[0],0,P[2]])rotate([side>0?-90:90,0,0])
+    rotate_extrude($fn=180)polygon([[0,ret_face-15],[bearing_seat_d/2+bearing_lead_in,ret_face-15],
+      [bearing_seat_d/2+bearing_lead_in,ret_face],[bearing_seat_d/2,ret_face+bearing_lead_in],
+      [bearing_seat_d/2,bearing_lip_y],[0,bearing_lip_y]]);
+}
+// Ruthex RX-M3x5.7 from inboard (hole Ø4.0, 6.7 deep), then Ø3.4 right through
+// so that M3x8, x10 or x12 all fit without bottoming.
+module p108f_retainer_holes(side){
+  for(i=[0,1])translate([P[0],0,P[2]])translate([p108f_ret_xz(i)[0],0,p108f_ret_xz(i)[1]]){
+    p108e_yboss([0,side*(ret_face+6.7/2-.5),0],4.0,7.7);
+    p108e_yboss([0,side*(ret_face+6),0],3.4,14);
+  }
+}
+module p108f_retainer_lugs(side){
+  p108f_xz(side,ret_face,233)translate([P[0],P[2]])for(i=[0,1])hull(){circle(r=12);translate(p108f_ret_xz(i))circle(r=5);}
+  p108f_xz(side,ret_face,233)translate([P[0],P[2]])circle(r=17);
+}
+module p108f_bearing_retainer(side=-1){
+  color([.30,.55,.75])difference(){
+    union(){
+      p108f_xz(side,ret_face-ret_t,ret_face)translate([P[0],P[2]])
+        for(i=[0,1])hull(){circle(r=13,$fn=96);translate(p108f_ret_xz(i))circle(r=4);}
+      // Presses above and below only, next to the screws: the thin +X side
+      // carries no bearing load.
+      p108f_xz(side,ret_face-.1,ret_face+.9)translate([P[0],P[2]])intersection(){
+        circle(d=ret_press_d[1],$fn=180);square([2*ret_clear_x,40],center=true);
+      }
+    }
+    // Shield, inner ring and the turning M8 head stay free.
+    p108f_xz(side,ret_face-.2,ret_face+2)translate([P[0],P[2]])circle(d=ret_press_d[0],$fn=180);
+    p108f_xz(side,ret_face-9,ret_face+2)translate([P[0],P[2]])circle(d=16,$fn=96);
+    for(i=[0,1])p108f_xz(side,ret_face-9,ret_face+2)translate([P[0],P[2]]+p108f_ret_xz(i))circle(d=3.4);
+    // Open towards the switch: its rear terminal reaches x-8.64 at the +1.5
+    // end of the adjustment.
+    p108f_xz(side,ret_face-9,ret_face+2)translate([P[0]-ret_clear_x-20,P[2]-30])square([20,60]);
+    // 1.6 mm from the A1 wheel over the whole tilt travel.
+    for(a=[-4:1.25:21])p108f_moving(a)translate([55,side*129,0])cylinder(r=101.6,h=60,center=true,$fn=240);
+  }
+}
+module p108f_bearing_retainer_screws(side=-1){ // 2x M3x8 button head + 2x RX-M3x5.7
+  color([.70,.72,.75])for(i=[0,1])translate([P[0]+p108f_ret_xz(i)[0],0,P[2]+p108f_ret_xz(i)[1]]){
+    p108e_yboss([0,side*(ret_face-ret_t+4),0],3,8);
+    p108e_yboss([0,side*(ret_face-ret_t-1.65/2),0],5.7,1.65);
+    p108e_yboss([0,side*(ret_face+.02+5.7/2),0],3.98,5.7);
+  }
+}
+// Seat coupon: same lip, lead-in and print direction, only 6 mm high.
+bearing_coupon_d=[22.1,22.2,22.3];
+module p108f_bearing_seat_coupon(){
+  difference(){
+    union(){
+      hull()for(i=[0,2])translate([i*29,0,0])cylinder(r=15,h=6);
+      translate([-12,-21,0])cube([82,10,6]);
+    }
+    for(i=[0:2])translate([i*29,0,0]){
+      translate([0,0,-1])cylinder(d=14.5,h=9,$fn=96);
+      translate([0,0,1.2])cylinder(d=bearing_coupon_d[i],h=9,$fn=180);
+      translate([0,0,6-bearing_lead_in])cylinder(d1=bearing_coupon_d[i],d2=bearing_coupon_d[i]+2*bearing_lead_in+.2,h=bearing_lead_in+.1,$fn=180);
+      translate([0,-18,5.2])linear_extrude(2)text(str(bearing_coupon_d[i]),size=5.5,halign="center",valign="center",font="DejaVu Sans:style=Bold");
+    }
+  }
+}
+
 // Fixed pivot cassette: the D34 boss and 608ZZ sit inboard of each cheek.
 // The two sides are mirrored; only Y- retains the actuator-console relief.
 module p108f_fixed_cassette(side=1,stage2_features=true){
@@ -457,6 +533,7 @@ module p108f_fixed_cassette(side=1,stage2_features=true){
       if(stage2_features){
         p108f_fixed_pivot_pose(0)translate([0,side*228,0])p108f_limit_plate_feature(side);
         p108f_switch_pad_feature(side);
+        p108f_retainer_lugs(side);
       }
     }
     p108f_xz(side,150,260)p108f_drive_relief_2d();
@@ -478,12 +555,11 @@ module p108f_fixed_cassette(side=1,stage2_features=true){
     // Same for the consoles, installed first: the cassette slides in from
     // inboard, so nothing may hang outboard of them.
     if(side<0)for(d=[.2,.6,1.5,3,6,10,20,35])translate([0,-d,0]){p108f_console_inboard();p108f_console_outboard();}
-    // 608ZZ press seat Ø22.2 x7.2 and M8 running/assembly axis.
-    p108e_yboss([P[0],yc,P[2]],22.2,7.2);
+    // 608ZZ seat, open to the robot centre, and M8 running/assembly axis.
+    p108f_bearing_seat_cut(side);
+    p108f_retainer_holes(side);
     p108e_yboss([P[0],yc,P[2]],8.4,14);
-    // The low head (ISO 7380 M8, up to Ø14.0) and Ø13 spacer stop on the 608
-    // inner ring; neither may bear on the printed cassette.
-    p108e_yboss([P[0],side*222.25,P[2]],15.0,3.5);
+    // The Ø13 spacer stops on the 608 inner ring, never on the printed lip.
     p108e_yboss([P[0],side*232.75,P[2]],14.5,3.5);
     // Repeat the curved slot in the final cassette difference so the legacy
     // cassette union cannot refill it.  H80 clears the complete Y thickness.
@@ -555,6 +631,7 @@ module p108f_cassette_stage3c_envelope(side=1){
 // Stage 3d fit gauge: the cassette silhouette as a flat 4 mm sheet on the same
 // seat as the real part, the inboard face of the arch foot at |Y|203.2.  That
 // plane (|Y|199.2..203.2) cuts through the real motor body (|Y|169..240).
+// Printed 2027-01; a new export would also show the later bearing-retainer lugs.
 module p108f_cassette_L_fit_gauge(){
   difference(){
     union(){
@@ -730,6 +807,7 @@ module p108f_pivot_assembly(a=angle){
   p108f_low_switch_screw();p108f_low_switch_screw_b();p108f_low_switch_terminals();
   color([.45,.47,.50])for(s=[-1,1])translate([P[0],s*227.5,P[2]])rotate([90,0,0])p108f_608();
   for(s=[-1,1])p108f_m8_shaft(s);
+  for(s=[-1,1]){p108f_bearing_retainer(s);p108f_bearing_retainer_screws(s);}
 }
 
 module p108f_actuator(a=angle){

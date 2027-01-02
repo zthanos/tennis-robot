@@ -56,6 +56,50 @@
   ],
   "clearance_gates": [
     {
+      "name": "retainer_to_real_a1",
+      "minimum_mm": 1.5,
+      "worst": {
+        "angle_deg": -3,
+        "a": "bearing_retainer_L",
+        "b": "wheel_L",
+        "clearance_mm": 1.9418
+      },
+      "pass": true
+    },
+    {
+      "name": "retainer_to_m8_head",
+      "minimum_mm": 1.0,
+      "worst": {
+        "angle_deg": -3,
+        "a": "bearing_retainer_L",
+        "b": "shaft_L",
+        "clearance_mm": 1.2457
+      },
+      "pass": true
+    },
+    {
+      "name": "retainer_to_low_switch_and_stop_pin",
+      "minimum_mm": 1.0,
+      "worst": {
+        "angle_deg": -4,
+        "a": "bearing_retainer_L",
+        "b": "low_switch_terminals",
+        "clearance_mm": 2.544
+      },
+      "pass": true
+    },
+    {
+      "name": "retainer_screws_to_cheek",
+      "minimum_mm": 1.0,
+      "worst": {
+        "angle_deg": -4,
+        "a": "retainer_screws_L",
+        "b": "cheek_L",
+        "clearance_mm": 5.28
+      },
+      "pass": true
+    },
+    {
       "name": "m8_head_to_a1",
       "minimum_mm": 2.0,
       "worst": {
@@ -245,6 +289,51 @@
         "arch": 0.0
       },
       "pass": true
+    },
+    {
+      "name": "bearing_L_into_seat",
+      "travel_mm": 40,
+      "step_mm": 0.25,
+      "minimum_gap_mm": {},
+      "maximum_overlap_cm3": {
+        "cassette_L": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "bearing_R_into_seat",
+      "travel_mm": 40,
+      "step_mm": 0.25,
+      "minimum_gap_mm": {},
+      "maximum_overlap_cm3": {
+        "cassette_R": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "retainer_L_onto_plate",
+      "travel_mm": 40,
+      "step_mm": 0.25,
+      "minimum_gap_mm": {},
+      "maximum_overlap_cm3": {
+        "cassette_L": 0.0,
+        "bearing_L": 0.0,
+        "microswitch_body_low": 0.0,
+        "low_switch_terminals": 0.0,
+        "low_switch_screw_b": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "retainer_R_onto_plate",
+      "travel_mm": 40,
+      "step_mm": 0.25,
+      "minimum_gap_mm": {},
+      "maximum_overlap_cm3": {
+        "cassette_R": 0.0,
+        "bearing_R": 0.0
+      },
+      "pass": true
     }
   ],
   "tool_access": [
@@ -327,6 +416,69 @@
       },
       "must_be_removed": [
         "wheel_L"
+      ],
+      "pass": true
+    },
+    {
+      "name": "retainer_screw_up_hex_key",
+      "d_mm": 5,
+      "y_mm": [
+        -218.3,
+        -150
+      ],
+      "hits_cm3": {
+        "wheel_L": 1.1795
+      },
+      "must_be_removed": [
+        "wheel_L"
+      ],
+      "pass": true
+    },
+    {
+      "name": "retainer_screw_down_hex_key",
+      "d_mm": 5,
+      "y_mm": [
+        -218.3,
+        -150
+      ],
+      "hits_cm3": {
+        "wheel_L": 1.1795
+      },
+      "must_be_removed": [
+        "wheel_L"
+      ],
+      "pass": true
+    },
+    {
+      "name": "m8_hex_key",
+      "d_mm": 8,
+      "y_mm": [
+        -219.5,
+        -150
+      ],
+      "hits_cm3": {
+        "wheel_L": 3.1127
+      },
+      "must_be_removed": [
+        "wheel_L"
+      ],
+      "pass": true
+    }
+  ],
+  "press_contacts": [
+    {
+      "name": "bearing_retainer_L_on_bearing_L",
+      "contact_d_mm": [
+        19.398,
+        21.6
+      ],
+      "pass": true
+    },
+    {
+      "name": "bearing_retainer_R_on_bearing_R",
+      "contact_d_mm": [
+        19.398,
+        21.6
       ],
       "pass": true
     }
@@ -603,7 +755,7 @@
       "body": "cassette_L",
       "connected_components": 1,
       "component_volumes_cm3": [
-        129.288195
+        129.085909
       ],
       "pass": true
     },
@@ -611,7 +763,7 @@
       "body": "cassette_R",
       "connected_components": 1,
       "component_volumes_cm3": [
-        132.920371
+        133.244021
       ],
       "pass": true
     },
@@ -620,6 +772,22 @@
       "connected_components": 1,
       "component_volumes_cm3": [
         0.501949
+      ],
+      "pass": true
+    },
+    {
+      "body": "bearing_retainer_L",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        1.045999
+      ],
+      "pass": true
+    },
+    {
+      "body": "bearing_retainer_R",
+      "connected_components": 1,
+      "component_volumes_cm3": [
+        1.045999
       ],
       "pass": true
     },
