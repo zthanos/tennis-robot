@@ -438,7 +438,7 @@ module p108f_cassette_solid(side){
 // ---- 608ZZ seat, open from inboard (2027-01-02).  The bearing is pushed in
 // after printing, against the printed outboard lip, and is held by a screwed
 // C-shaped plate.  Bearing at |Y|224..231 as before; 0.1 mm float on each side.
-bearing_seat_d=22.2;          // real bearing not measured yet: prove it on the coupon
+bearing_seat_d=22.2;          // real 608ZZ confirmed 22.0 x 7.0 by the user; printed fit: see coupon
 bearing_lead_in=.6;
 bearing_lip_y=231.1;          // outboard lip, Ø14.5 opening
 ret_face=223;                 // inboard face of the pivot plate
